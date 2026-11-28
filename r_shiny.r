@@ -55,7 +55,28 @@ df_phynotype_statistical_scores <- data.frame(
                 0.33,   0.81,  0.02,  0.49,  0.0005, 0.007, 0.62,  0.95,  0.18,  0.41),
     knockout = rep(c("Mouse1", "Mouse2", "Mouse3", "Mouse4"), each = 10)
   )
- # df_phynotype_statistical_scores <- RMariaDB::dbConnect()
+ 
+ 
+MySQL <- dbConnect(MariaDB(), # this is a local test
+                   host     =  "127.0.0.1",
+                   port     = 3306,
+                   user     = "hiro",
+                   #password = Sys.getenv("MYSQL_PWD"),
+                   dbname   = "gr11")
+
+onStop(function() dbDisconnect(MySQL))
+
+df_phynotype_statistical_scores <- dbGetQuery(MySQL, "
+SELECT pg.grouping_name as phenotype,
+MIN(a.p_value) AS p_value,
+g.gene_symbol AS knockout
+FROM analysis a
+JOIN parameter_groupings pg ON pg.parameter_id = a.parameter_id
+JOIN mouse_mgi_gene_symbol g ON g.mouse_mgi_id = a.mouse_mgi_id
+WHERE a.p_value IS NOT NULL
+GROUP BY pg.grouping_name, g.gene_symbol
+")
+
 
   updateSelectInput(session, "knockout_mouse", choices = unique( df_phynotype_statistical_scores$knockout ) )
   updateSelectInput(session, "phenotype", choices = unique( df_phynotype_statistical_scores$phenotype ) )

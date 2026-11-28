@@ -106,5 +106,3 @@ parameter_id varchar(20),
 grouping_name varchar(255), 
 grouping_name_id int AUTO_INCREMENT PRIMARY KEY
 );
-
-
