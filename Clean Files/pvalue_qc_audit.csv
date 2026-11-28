@@ -1,0 +1,12 @@
+analysis_id,gene_symbol,gene_accession_id,parameter_id,pvalue,pvalue_valid,pvalue_qc_status
+3h1d7o8bgf8hq3t,Ica1,MGI:96391,IMPC_XRY_033_001,-0.4978303,FALSE,Source value outside expected range
+n9pd91v69re9oj6,Lpcat1,MGI:2384812,CCP_XRY_060_001,-0.1280246,FALSE,Source value outside expected range
+bdpnv4q84t6ec0s,Lpcat1,MGI:2384812,IMPC_GRS_010_001,1.058131,FALSE,Source value outside expected range
+b06z7492e98m6qm,Dclk1,MGI:1330861,IMPC_DXA_007_001,1.066407,FALSE,Source value outside expected range
+881l2wu6035atf3,Ica1,MGI:96391,ESLIM_011_001_008,1.077988,FALSE,Source value outside expected range
+capch7f4vc9ms66,Ica1,MGI:96391,JAX_OFD_013_001,1.082279,FALSE,Source value outside expected range
+sch54713610nbh9,Ica1,MGI:96391,IMPC_GPO_003_001,1.112347,FALSE,Source value outside expected range
+b22fu6gr092ezcu,Irag2,MGI:108424,IMPC_EYE_013_001,1.202989,FALSE,Source value outside expected range
+6ftz227vy97fizh,Irag2,MGI:108424,IMPC_CSD_028_001,1.329616,FALSE,Source value outside expected range
+agvuyjbvehs980c,Ica1,MGI:96391,IMPC_GEO_064_001,1.41941,FALSE,Source value outside expected range
+1aw47kv1fdt4i9c,Ica1,MGI:96391,IMPC_GEP_005_002,1.499427,FALSE,Source value outside expected range

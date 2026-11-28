@@ -1,0 +1,12 @@
+gene_accession_id,gene_symbol,mouse_strain,mouse_life_stage,parameter_id,pvalue,parameter_name,analysis_id
+MGI:1330861,Dclk1,C55BL,Early adult,IMPC_OFD_007_001,0.5459181,Whole arena resting time,13bpw75yu1p8pk6
+MGI:1330861,Dclk1,C59BL,Early adult,IMPC_EYE_056_001,0.4657469,Mean left eye lens density,18hhv0rah8qnqc4
+MGI:2384812,Lpcat1,C54BL,Early adult,IMPC_CSD_033_001,0.7068535,Gait,40xl2ana75qbc1p
+MGI:96391,Ica1,C58BL,Early adult,JAXLA_CSD_008_001,0.7679971,Coat - color pattern - back,j34122t41n5f359
+MGI:1330861,Dclk1,C56BL,Early adult,ESLIM_011_001_007,0.9667895,PP1 + pulse startle magnitude,lkf0w2s108kl846
+MGI:2384812,Lpcat1,C55BL,Early adult,IMPC_IPG_011_001,0.9441991,Initial response to glucose challenge,mh20qf2dh881527
+MGI:96391,Ica1,C52BL,Early adult,HRWL_OWT_001_001,0.2221407,Spleen weight,n6yb0k0e6il6yf1
+MGI:108424,Irag2,C52BL,Early adult,IMPC_EYE_017_001,0.1902112,Lens Opacity,ok0st2296s3k228
+MGI:1330861,Dclk1,C50BL,Early adult,ESLIM_011_001_705,0.9304587,Global prepulse inhibition,rpq9ur7795qnj7t
+MGI:2384812,Lpcat1,C53BL,Early adult,CCP_XRY_064_001,0.8602443,Thoracic processes,sug49235136hu21
+MGI:108424,Irag2,C58BL,Early adult,IMPC_EYE_007_001,0.8818858,Cornea,wte4c8n8ozl49pr
