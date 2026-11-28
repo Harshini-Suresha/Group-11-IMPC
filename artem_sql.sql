@@ -4,7 +4,7 @@ USE gr11;
 
 
 CREATE TABLE mouse (
-mouse_id int AUTO_INCREMENT PRIMARY KEY,
+mouse_id int PRIMARY KEY,
 strain varchar(5) NOT NULL, 
 CONSTRAINT min_length_strain CHECK (CHAR_LENGTH(strain)>=3),
 life_stage varchar(17),
@@ -18,7 +18,7 @@ CONSTRAINT min_length_mouse_mgi_id CHECK (CHAR_LENGTH(mouse_mgi_id)>=9)
 
 CREATE TABLE original_parameter (
 original_parameter_id int PRIMARY KEY,
-original_description varchar(500),
+original_description TEXT,
 original_name varchar(255)
 );
 
@@ -26,8 +26,9 @@ original_name varchar(255)
 CREATE TABLE parameter (
 parameter_id varchar(20) PRIMARY KEY,
 CONSTRAINT min_length_parameter_id CHECK (CHAR_LENGTH(parameter_id)>=15),
-parameter_description varchar(500),
-parameter_name varchar(74) NOT NULL,
+parameter_description TEXT,
+parameter_is_mandatory bool,
+parameter_name varchar(150) NOT NULL,
 CONSTRAINT min_length_parameter_name CHECK (CHAR_LENGTH(parameter_name)>=2),
 original_parameter_id int UNIQUE,
     CONSTRAINT fk_original_parameter
@@ -39,7 +40,7 @@ original_parameter_id int UNIQUE,
 CREATE TABLE analysis (
 analysis_id varchar(15) PRIMARY KEY,
 CONSTRAINT min_length_analysis_id CHECK (CHAR_LENGTH(analysis_id)>=15),
-p_value double NOT NULL,
+p_value double,
 CONSTRAINT check_p_value CHECK (p_value BETWEEN 0 and 1),
 mouse_mgi_id varchar(11) NOT NULL,
     CONSTRAINT fk_mouse_mgi1
@@ -70,7 +71,7 @@ disease_name varchar(255)
 
 
 CREATE TABLE mouse_mgi_gene_symbol (
-mouse_mgi_gene_symbol_id int AUTO_INCREMENT PRIMARY KEY,
+mouse_mgi_gene_symbol_id int PRIMARY KEY,
 gene_symbol varchar(13) NOT NULL,
 CONSTRAINT min_length_gene_symbol CHECK (CHAR_LENGTH(gene_symbol)>=1),
 mouse_mgi_id varchar(11) NOT NULL,
@@ -81,7 +82,7 @@ CONSTRAINT fk_mouse_mgi2
 
 
 CREATE TABLE mouse_mgi_omim_do_disease (
-mouse_mgi_omim_do_disease_id int AUTO_INCREMENT PRIMARY KEY,
+mouse_mgi_omim_do_disease_id int PRIMARY KEY,
 mouse_mgi_id varchar(11) NOT NULL,
     CONSTRAINT fk_mouse_mgi3
     FOREIGN KEY (mouse_mgi_id)
