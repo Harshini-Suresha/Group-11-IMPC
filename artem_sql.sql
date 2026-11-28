@@ -1,4 +1,5 @@
-CREATE DATABASE IF NOT EXISTS gr11;
+DROP DATABASE IF EXISTS gr11;
+CREATE DATABASE gr11;
 USE gr11;
 
 
@@ -6,7 +7,7 @@ CREATE TABLE mouse (
 mouse_id int AUTO_INCREMENT PRIMARY KEY,
 strain varchar(5) NOT NULL, 
 CONSTRAINT min_length_strain CHECK (CHAR_LENGTH(strain)>=3),
-life_stage varchar(17) NOT NULL,
+life_stage varchar(17),
 CONSTRAINT min_length_life_stage CHECK (CHAR_LENGTH(life_stage)>=4)
 );
 
