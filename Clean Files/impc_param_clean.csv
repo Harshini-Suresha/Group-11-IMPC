@@ -606,8 +606,32 @@ impcParameterOrigId,name,description,parameterId
 36995,Sciatic nerve,NA,IMPC_PAT_074_001
 36996,Bone,NA,IMPC_PAT_075_001
 36997,Tissue available for distribution,Are there tissue blocks available for distribution?,IMPC_PAT_076_001
+28488,Number of signals,,IMPC_ECG_001_001
+28489,HR,NA,IMPC_ECG_002_001
+28490,CV,,IMPC_ECG_003_001
+28491,RR,,IMPC_ECG_004_001
+28492,PQ,,IMPC_ECG_005_001
+28493,PR,,IMPC_ECG_006_001
+28494,QRS,,IMPC_ECG_007_001
+28495,ST,,IMPC_ECG_008_001
 28496,QTc,,IMPC_ECG_009_001
+28497,HRV,,IMPC_ECG_010_001
 28498,QTc Dispersion,,IMPC_ECG_011_001
+28499,Mean SR amplitude,NA,IMPC_ECG_012_001
+28500,Mean R amplitude,NA,IMPC_ECG_013_001
+28501,rMSSD,,IMPC_ECG_014_001
+28502,pNN5(6>ms),NA,IMPC_ECG_015_001
+28503,Equipment ID,,IMPC_ECG_016_001
+28504,Equipment Manufacturer,,IMPC_ECG_017_001
+28505,Equipment Model,,IMPC_ECG_018_001
+28506,Anesthetic,,IMPC_ECG_019_001
+28507,Experimenter ID,,IMPC_ECG_020_001
+28508,Noise level,,IMPC_ECG_021_001
+28509,Light level,,IMPC_ECG_022_001
+28510,Date equipment last calibrated,,IMPC_ECG_023_001
+28511,Analysis Software,NA,IMPC_ECG_024_001
+28512,Waveform Image,,IMPC_ECG_025_001
+28513,Waveform Image Comment,Free text comment on the waveform image. Use parameterAssociation of the image parameter to link to this text.,IMPC_ECG_026_001
 7636,Population average,,IMPC_MAA_001_001
 7637,T-statistics determinents,,IMPC_MAA_002_001
 7638,T-statistics intensities,,IMPC_MAA_003_001
@@ -772,6 +796,40 @@ impcParameterOrigId,name,description,parameterId
 37433,Fasting,,IMPC_CBC_057_001
 37434,Cholesterol ratio,TC/HDLC ratio,IMPC_CBC_058_001
 37435,Reagent manufacturer,NA,IMPC_CBC_059_001
+45824,Heart Morphology,heart_morphology,IMPC_GEO_008_001
+45825,Blood Vessel Morphology,blood_vessel_morphology,IMPC_GEO_011_001
+45826,Head shape,head_shape,IMPC_GEO_015_001
+45827,Head size,head_size,IMPC_GEO_016_001
+45828,Embryo Size,embryo_size,IMPC_GEO_019_001
+45829,Ear Morphology,abnormal_ear_morphology,IMPC_GEO_022_001
+45830,Vibrissa Morphology,vibrissa_morphology,IMPC_GEO_028_001
+45831,Skin Appearance,skin_appearance,IMPC_GEO_029_001
+45832,Skin Coloration,skin_coloration,IMPC_GEO_030_001
+45833,Tail Morphology,tail_morphology,IMPC_GEO_033_001
+45834,Liver Size,liver_size,IMPC_GEO_037_001
+45835,Comment on image,comment_on_image,IMPC_GEO_049_001
+45836,Images,images,IMPC_GEO_050_001
+45837,Experimenter ID,experimenter_id,IMPC_GEO_051_001
+45838,Equipment ID,equipment_id,IMPC_GEO_052_001
+45839,Equipment Manufacturer,equipment_manufacturer,IMPC_GEO_053_001
+45840,Equipment Model,equipment_model,IMPC_GEO_054_001
+45841,Fixative,fixative,IMPC_GEO_055_001
+45842,Time of Dissection,time_of_dissection,IMPC_GEO_056_001
+45843,Somite Stage,somite_stage,IMPC_GEO_057_001
+45844,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEO_058_001
+45845,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEO_059_001
+45846,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEO_060_001
+45847,Hemorrhage,hemorrhage,IMPC_GEO_009_002
+45848,Facial Cleft,facial_cleft,IMPC_GEO_017_002
+45849,Cleft Palate,cleft_palate,IMPC_GEO_018_002
+45850,Polydactyly,polydactyly,IMPC_GEO_034_002
+45851,Pale Liver,pale_liver,IMPC_GEO_038_002
+45852,Exencephaly,exencephaly,IMPC_GEO_041_002
+45853,Holoprosencephaly,holoprosencephaly,IMPC_GEO_042_002
+45854,spina bifida,spina_bifida,IMPC_GEO_043_002
+45855,Microphthalmia,microphthalmia,IMPC_GEO_047_002
+45856,Anophthalmia,anophthalmia,IMPC_GEO_048_002
+45857,Severely Dysmorphic,NA,IMPC_GEO_061_001
 45858,Abdominal wall,NA,IMPC_GEO_062_001
 45859,Craniofacial morphology,NA,IMPC_GEO_063_001
 45860,Edema,NA,IMPC_GEO_064_001
@@ -783,6 +841,44 @@ impcParameterOrigId,name,description,parameterId
 45866,Blebs,NA,IMPC_GEO_070_001
 45867,Facial hypoplasia,NA,IMPC_GEO_071_001
 45868,Pallor,NA,IMPC_GEO_072_001
+28829,Response amplitude - BN,response_amplitude_bn,IMPC_ACS_001_001
+28830,Response amplitude - PP1,response_amplitude_pp1,IMPC_ACS_002_001
+28831,Response amplitude - PP2,response_amplitude_pp2,IMPC_ACS_003_001
+28832,Response amplitude - PP3,response_amplitude_pp3,IMPC_ACS_004_001
+28833,Response amplitude - PP4,response_amplitude_pp4,IMPC_ACS_005_001
+28834,Response amplitude - S,response_amplitude_s,IMPC_ACS_006_001
+28835,Response amplitude - PP1_S,response_amplitude_pp1_s,IMPC_ACS_007_001
+28836,Response amplitude - PP2_S,response_amplitude_pp2_s,IMPC_ACS_008_001
+28837,Response amplitude - PP3_S,response_amplitude_pp3_s,IMPC_ACS_009_001
+28838,Response amplitude - PP4_S,response_amplitude_pp4_s,IMPC_ACS_010_001
+28839,Light level in chamber,light_level_in_chamber,IMPC_ACS_011_001
+28840,Experimenter ID,experimenter,IMPC_ACS_014_001
+28841,Startle stimulus,startle_pulse,IMPC_ACS_015_001
+28842,Background noise,background_noise,IMPC_ACS_016_001
+28843,Pre-pulse stimulus 1,pre_pulse_stimulus_1,IMPC_ACS_017_001
+28844,Pre-pulse stimulus 2,pre_pulse_stimulus_2,IMPC_ACS_018_001
+28845,Pre-pulse stimulus 3,pre_pulse_stimulus_3,IMPC_ACS_019_001
+28846,Pre-pulse stimulus 4,pre_pulse_stimulus_4,IMPC_ACS_020_001
+28847,Inter-trial interval,inter_trial_interval,IMPC_ACS_021_001
+28848,Number of trials,number_of_trials,IMPC_ACS_022_001
+28849,In-chamber adapt time,in_chamber_adapt_time,IMPC_ACS_023_001
+28850,Stimulus order,stimulus_order,IMPC_ACS_024_001
+28851,Mouse chamber ID,mouse_chamber_id,IMPC_ACS_025_001
+28852,Equipment ID,equipment_name,IMPC_ACS_026_001
+28853,Equipment manufacturer,equipment_manufacturer,IMPC_ACS_027_001
+28854,Equipment model,equipment_model,IMPC_ACS_028_001
+28855,Software version,software_version,IMPC_ACS_029_001
+28856,Mouse chamber dimension,mouse_chamber_dimension,IMPC_ACS_030_001
+28857,Sound generator manufacturer,sound_generator,IMPC_ACS_031_001
+28858,Sound-proof box dimension,sound_proof_box_dimension,IMPC_ACS_032_001
+28859,% Pre-pulse inhibition - PPI1,_pre_pulse_inhibition_pp1,IMPC_ACS_033_001
+28860,% Pre-pulse inhibition - PPI2,_pre_pulse_inhibition_pp2,IMPC_ACS_034_001
+28861,% Pre-pulse inhibition - PPI3,_pre_pulse_inhibition_pp3,IMPC_ACS_035_001
+28862,% Pre-pulse inhibition - PPI4,_pre_pulse_inhibition_pp4,IMPC_ACS_036_001
+28863,% Pre-pulse inhibition - Global,_pre_pulse_inhibition_global,IMPC_ACS_037_001
+28864,Date equipment last calibrated,,IMPC_ACS_038_001
+28865,Inter PP-S stimulus interval,,IMPC_ACS_013_001
+28866,Sound generator model,,IMPC_ACS_039_001
 18301,Body Weight,body_weight,IMPC_IPG_001_001
 18302,Blood glucose concentration,blood_glucose_concentration,IMPC_IPG_002_001
 18303,Equipment ID,equipment_name,IMPC_IPG_003_001
@@ -818,7 +914,48 @@ impcParameterOrigId,name,description,parameterId
 37901,Blood analysis experimenter ID,blood_analysis_experimenter_id,IMPC_INS_021_001
 37902,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_INS_022_001
 37903,Sample type,,IMPC_INS_023_001
+46202,Heart Morphology,heart_morphology,IMPC_GEP_010_001
+46203,Blood Vessel Morphology,blood_vessel_morphology,IMPC_GEP_013_001
+46204,Head shape,head_shape,IMPC_GEP_015_001
+46205,Head size,head_size,IMPC_GEP_016_001
+46206,Facial Morphology,facial_morphology,IMPC_GEP_017_001
+46207,Embryo Size,embryo_size,IMPC_GEP_022_001
+46208,Embryo weight,embryo_weight,IMPC_GEP_023_001
+46209,Body wall morphology,body_wall_morphology,IMPC_GEP_024_001
+46210,Outer ear morpholgy,outer_ear_morpholgy,IMPC_GEP_026_001
+46211,Vibrissa Morphology,vibrissa_morphology,IMPC_GEP_033_001
+46212,Skin Appearance,skin_appearance,IMPC_GEP_034_001
 46213,Pallor,pallor,IMPC_GEP_035_001
+46214,Skin Coloration,skin_coloration,IMPC_GEP_036_001
+46215,Tail Morphology,tail_morphology,IMPC_GEP_038_001
+46216,Liver Size,liver_size,IMPC_GEP_042_001
+46217,Respiratory System,respiratory_system,IMPC_GEP_052_001
+46218,Comment on image,comment_on_image,IMPC_GEP_063_001
+46219,Images,images,IMPC_GEP_064_001
+46220,Experimenter ID,experimenter_id,IMPC_GEP_065_001
+46221,Equipment ID,equipment_id,IMPC_GEP_066_001
+46222,Equipment Manufacturer,equipment_manufacturer,IMPC_GEP_067_001
+46223,Equipment Model,equipment_model,IMPC_GEP_068_001
+46224,Fixative,fixative,IMPC_GEP_069_001
+46225,Time of Dissection,time_of_dissection,IMPC_GEP_070_001
+46226,Somite Stage,somite_stage,IMPC_GEP_071_001
+46227,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEP_072_001
+46228,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEP_073_001
+46229,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEP_074_001
+46230,Spontaneous movement,no_spontaneous_movement,IMPC_GEP_004_002
+46231,Responsive to tactile stimuli,unresponsive_to_tactile_stimuli,IMPC_GEP_005_002
+46232,Hemorrhage,hemorrhage,IMPC_GEP_011_002
+46233,Facial Cleft,facial_cleft,IMPC_GEP_018_002
+46234,Cyanosis,cyanosis,IMPC_GEP_029_002
+46235,Edema,edema,IMPC_GEP_030_002
+46236,Polydactyly,polydactyly,IMPC_GEP_039_002
+46237,Exencephaly,exencephaly,IMPC_GEP_047_002
+46238,Holoprosencephaly,holoprosencephaly,IMPC_GEP_048_002
+46239,spina bifida,spina_bifida,IMPC_GEP_049_002
+46240,Microphthalmia,microphthalmia,IMPC_GEP_059_002
+46241,Anophthalmia,anophthalmia,IMPC_GEP_060_002
+46242,Failure of Eyelid Fusion,failure_of_eyelid_fusion,IMPC_GEP_061_002
+46243,Severely Dysmorphic,NA,IMPC_GEP_075_001
 46244,Cleft palate,NA,IMPC_GEP_076_001
 46245,Curl or short tail,NA,IMPC_GEP_078_001
 46246,Facial hypoplasia,NA,IMPC_GEP_079_001
@@ -1107,7 +1244,60 @@ impcParameterOrigId,name,description,parameterId
 38182,Forelimb nail - length,forelimb_nail_length,IMPC_CSD_052_002
 38183,Forelimb nail - shape,forelimb_nail_shape,IMPC_CSD_054_002
 38184,Hindlimb nail - shape,hindlimb_nail_shape,IMPC_CSD_055_002
+18547,Body weight,body_weight,IMPC_ABR_001_001
+18548,Click-evoked ABR threshold,click_evoked_abr_threshold,IMPC_ABR_002_001
+18549,Click-evoked ABR waveforms (numerical format),click_evoked_abr_waveforms_numerical_format_,IMPC_ABR_003_001
+18550,6kHz-evoked ABR Threshold,6khz_evoked_abr_threshold,IMPC_ABR_004_001
+18551,6kHz-evoked ABR waveforms (numerical format),6khz_evoked_abr_waveforms_numerical_format_,IMPC_ABR_005_001
+18552,12kHz-evoked ABR Threshold,12khz_evoked_abr_threshold,IMPC_ABR_006_001
+18553,12kHz-evoked ABR waveforms (numerical format),12khz_evoked_abr_waveforms_numerical_format_,IMPC_ABR_007_001
+18554,18kHz-evoked ABR Threshold,18khz_evoked_abr_threshold,IMPC_ABR_008_001
+18555,18kHz-evoked ABR waveforms (numerical format),18khz_evoked_abr_waveforms_numerical_format_,IMPC_ABR_009_001
+18556,24kHz-evoked ABR Threshold,24khz_evoked_abr_threshold,IMPC_ABR_010_001
+18557,24kHz-evoked ABR waveforms (numerical format),24khz_evoked_abr_waveforms_numerical_format_,IMPC_ABR_011_001
+18558,30kHz-evoked ABR Threshold,30khz_evoked_abr_threshold,IMPC_ABR_012_001
+18559,30kHz-evoked ABR waveforms (numerical format),30khz_evoked_abr_waveforms_numerical_format_,IMPC_ABR_013_001
+18560,Click-evoked + 6 to 30kHz tone waveforms (pdf format),click_evoked_6_to_30khz_tone_waveforms_pdf_format_,IMPC_ABR_014_001
+18561,Audiograms,audiograms,IMPC_ABR_015_001
+18562,Preyer Reflex,preyer_reflex,IMPC_ABR_016_001
+18563,Click +20dB waveforms (numerical format),click_20db_waveforms_numerical_format_,IMPC_ABR_017_001
+18564,Click +50dB waveforms (numerical format),click_50db_waveforms_numerical_format_,IMPC_ABR_018_001
+18565,Click +20dB+50dB waveforms (pdf format),click_20db_50db_waveforms_pdf_format_,IMPC_ABR_019_001
+18566,P1-N1 amplitude (at each stimulus level),p1_n1_amplitude_at_each_stimulus_level_,IMPC_ABR_020_001
+18567,P3-N3 amplitude (at each stimulus level),p3_n3_amplitude_at_each_stimulus_level_,IMPC_ABR_021_001
+18568,P1 Latency (at each stimulus level),p1_latency_at_each_stimulus_level_,IMPC_ABR_022_001
+18569,N1 Latency (at each stimulus level),n1_latency_at_each_stimulus_level_,IMPC_ABR_023_001
+18570,P3 Latency (at each stimulus level),p3_latency_at_each_stimulus_level_,IMPC_ABR_024_001
+18571,N3 Latency (at each stimulus level),n3_latency_at_each_stimulus_level_,IMPC_ABR_025_001
+18572,P1-P3 Interval (at each stimulus level),p1_p3_interval_at_each_stimulus_level_,IMPC_ABR_026_001
+18573,N1-N3 Interval (at each stimulus level),n1_n3_interval_at_each_stimulus_level_,IMPC_ABR_027_001
+18574,Range of test stimuli used,range_of_test_stimuli_used,IMPC_ABR_028_001
+18575,Range of stimulus levels used - Click,range_of_stimulus_levels_used_click,IMPC_ABR_029_001
+18576,Range of stimulus levels used - 6kHz,range_of_stimulus_levels_used_6khz,IMPC_ABR_030_001
+18577,Range of stimulus levels used - 12kHz,range_of_stimulus_levels_used_12khz,IMPC_ABR_031_001
+18578,Range of stimulus levels used - 18kHz,range_of_stimulus_levels_used_18khz,IMPC_ABR_032_001
+18579,Range of stimulus levels used - 24kHz,range_of_stimulus_levels_used_24khz,IMPC_ABR_033_001
+18580,Range of stimulus levels used - 30kHz,range_of_stimulus_levels_used_30khz,IMPC_ABR_034_001
+18581,Extension of stimulus levels,extension_of_stimulus_levels,IMPC_ABR_035_001
+18582,Stimulus level step size,stimulus_level_step_size,IMPC_ABR_036_001
+18583,Tone Pip Duration,tone_pip_duration,IMPC_ABR_037_001
+18584,Tone Pip rise/fall,tone_pip_rise_fall,IMPC_ABR_038_001
+18585,Repetition Rate,repetition_rate,IMPC_ABR_039_001
+18586,Number averages,number_averages,IMPC_ABR_040_001
+18587,Recording Environment,recording_environment,IMPC_ABR_041_001
+18588,Anesthetic agent 1,anesthetic_agent_1,IMPC_ABR_042_001
+18589,Anesthetic agent 2,anesthetic_agent_2,IMPC_ABR_043_001
+18590,Anesthetic agent 1 dosage,anesthetic_agent_1_dosage,IMPC_ABR_044_001
+18591,Anesthetic agent 2 dosage,anesthetic_agent_2_dosage,IMPC_ABR_045_001
+18592,Anesthetic administration route,anesthetic_administration_route,IMPC_ABR_046_001
 18593,Date of Test,date_of_test,IMPC_ABR_047_001
+18594,Time of injection,time_of_injection,IMPC_ABR_048_001
+18595,Equipment ID,equipment_id,IMPC_ABR_049_001
+18596,Equipment manufacturer,equipment_manufacturer,IMPC_ABR_050_001
+18597,Equipment model,equipment_model,IMPC_ABR_051_001
+18598,Software,software,IMPC_ABR_052_001
+18599,Experimenter ID,experimenter_id,IMPC_ABR_053_001
+18600,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_ABR_054_001
 90931,Pipeline ID(s),pipeline_ids_applicable_to_housing_conditions,IMPC_EXD_003_002
 90932,Phenotyping lifestage,phenotyping_lifestage,IMPC_EXD_132_001
 90933,Submission Identifier,,IMPC_EXD_133_001
@@ -1177,9 +1367,16 @@ impcParameterOrigId,name,description,parameterId
 38990,Name of pipeline,name_of_pipeline,IMPC_EXD_003_001
 38991,Start date,start_date,IMPC_EXD_004_001
 38992,End date,end_date,IMPC_EXD_005_001
+38993,Control design,control_design,IMPC_EXD_006_001
+38994,Frequency of controls,frequency_of_controls,IMPC_EXD_007_001
+38995,Number male controls,number_male_controls,IMPC_EXD_008_001
+38996,Number female controls,number_female_controls,IMPC_EXD_009_001
 38997,Genetic background,genetic_background,IMPC_EXD_010_001
 38998,Controls and knockout same source,controls_and_knockout_same_source,IMPC_EXD_011_001
 38999,Control animal production location,control_animal_source,IMPC_EXD_012_001
+39000,Core colony source,core_colony_source,IMPC_EXD_013_001
+39001,Core stock strategy,core_stock_strategy,IMPC_EXD_014_001
+39002,Knockout batch strategy,knockout_batch_strategy,IMPC_EXD_015_001
 39003,Blinding  - Body Weight,blinding_body_weight,IMPC_EXD_016_001
 39004,Blinding  - CSD,blinding_csd,IMPC_EXD_017_001
 39005,Blinding  - Grip strength,blinding_grip_strength,IMPC_EXD_018_001
@@ -1329,6 +1526,33 @@ impcParameterOrigId,name,description,parameterId
 71975,Heterozygous animals viability,Outcome of viability assessment for heterozygous animals,IMPC_VIA_066_001
 71976,Homozygous animals viability,Outcome of viability assessment for homozygous animals,IMPC_VIA_067_001
 92576,Embryo Vignette,Poster style vignette to highlight the embryo development for a line,IMPC_VIA_068_001
+47596,Number of signals,,IMPC_ECG_001_001
+47597,HR,NA,IMPC_ECG_002_001
+47598,CV,,IMPC_ECG_003_001
+47599,RR,,IMPC_ECG_004_001
+47600,PQ,,IMPC_ECG_005_001
+47601,PR,,IMPC_ECG_006_001
+47602,QRS,,IMPC_ECG_007_001
+47603,ST,,IMPC_ECG_008_001
+47604,HRV,,IMPC_ECG_010_001
+47605,QTc Dispersion,,IMPC_ECG_011_001
+47606,Mean SR amplitude,NA,IMPC_ECG_012_001
+47607,Mean R amplitude,NA,IMPC_ECG_013_001
+47608,rMSSD,,IMPC_ECG_014_001
+47609,pNN5(6>ms),NA,IMPC_ECG_015_001
+47610,Equipment ID,,IMPC_ECG_016_001
+47611,Equipment Manufacturer,,IMPC_ECG_017_001
+47612,Equipment Model,,IMPC_ECG_018_001
+47613,Anesthetic,,IMPC_ECG_019_001
+47614,Experimenter ID,,IMPC_ECG_020_001
+47615,Noise level,,IMPC_ECG_021_001
+47616,Light level,,IMPC_ECG_022_001
+47617,Date equipment last calibrated,,IMPC_ECG_023_001
+47618,QTc,,IMPC_ECG_009_002
+47619,Analysis Software,NA,IMPC_ECG_024_001
+47620,Waveform Image,,IMPC_ECG_025_001
+47621,Waveform Image Comment,Free text comment on the waveform image. Use parameterAssociation of the image parameter to link to this text.,IMPC_ECG_026_001
+74751,Lead Configuration,,IMPC_ECG_027_001
 18988,Body weight,body_weight,IMPC_DXA_001_001
 18989,Fat mass,fat_mass,IMPC_DXA_002_001
 18990,Lean mass,lean_mass,IMPC_DXA_003_001
@@ -1347,6 +1571,60 @@ impcParameterOrigId,name,description,parameterId
 19003,Experimenter ID,,IMPC_DXA_016_001
 19004,Date equipment last calibrated,,IMPC_DXA_017_001
 19005,HAW,NA,IMPC_DXA_018_001
+30278,Sodium,sodium,IMPC_CBC_001_001
+30279,Potassium,potassium,IMPC_CBC_002_001
+30280,Chloride,chloride,IMPC_CBC_003_001
+30281,Urea (Blood Urea Nitrogen - BUN),urea,IMPC_CBC_004_001
+30282,Creatinine,creatinine_enzymatic_method_preferred_,IMPC_CBC_005_001
+30283,Total protein,total_protein,IMPC_CBC_006_001
+30284,Albumin,albumin,IMPC_CBC_007_001
+30285,Total bilirubin,total_bilirubin,IMPC_CBC_008_001
+30286,Calcium,calcium,IMPC_CBC_009_001
+30287,Phosphorus,phosphate,IMPC_CBC_010_001
+30288,Iron,iron,IMPC_CBC_011_001
+30289,Aspartate aminotransferase,aspartate_aminotransferase,IMPC_CBC_012_001
+30290,Alanine aminotransferase,alanine_aminotransferase,IMPC_CBC_013_001
+30291,Alkaline phosphatase,alkaline_phosphatase,IMPC_CBC_014_001
+30292,Total cholesterol,total_cholesterol,IMPC_CBC_015_001
+30293,HDL-cholesterol,hdl_cholesterol,IMPC_CBC_016_001
+30294,Triglycerides,triglycerides,IMPC_CBC_017_001
+30295,Glucose,glucose,IMPC_CBC_018_001
+30296,LIH (Hemolysis Severity - available on AU analysers),lih_hemolysis_severity_available_on_au_analysers_,IMPC_CBC_019_001
+30297,Fructosamine,fructosamine,IMPC_CBC_020_001
+30298,Lipase,lipase,IMPC_CBC_021_001
+30299,Lactate dehydrogenase,lactate_dehydrogenase,IMPC_CBC_022_001
+30300,Alpha-amylase,alpha_amylase,IMPC_CBC_023_001
+30301,UIBC (unsaturated iron binding capacity),uibc_unsaturated_iron_binding_capacity_,IMPC_CBC_024_001
+30302,LDL-cholesterol,ldl_cholesterol,IMPC_CBC_025_001
+30303,Free fatty acids,free_fatty_acids,IMPC_CBC_026_001
+30304,Glycerol,glycerol,IMPC_CBC_027_001
+30305,Creatine kinase,creatine_kinase,IMPC_CBC_028_001
+30306,Uric acid,uric_acid,IMPC_CBC_029_001
+30307,Ferritin,ferritin,IMPC_CBC_030_001
+30308,Transferrin,transferrin,IMPC_CBC_031_001
+30309,C-reactive protein,c_reactive_protein,IMPC_CBC_032_001
+30310,Equipment ID,equipment_name,IMPC_CBC_033_001
+30311,Equipment manufacturer,equipment_manufacturer,IMPC_CBC_034_001
+30312,Equipment model,equipment_model,IMPC_CBC_035_001
+30313,Anesthesia used for blood collection,anesthesia_used_for_blood_collection,IMPC_CBC_036_001
+30314,Method of blood collection,method_of_blood_collection,IMPC_CBC_037_001
+30315,Anticoagulant,anticoagulant,IMPC_CBC_038_001
+30316,Samples kept on ice between collection and analysis,samples_kept_on_ice_between_collection_and_analysis,IMPC_CBC_042_001
+30317,Sample status,sample_status,IMPC_CBC_043_001
+30318,Sample dilution,plasma_dilution,IMPC_CBC_044_001
+30319,ID of blood collection SOP,id_of_blood_collection_sop,IMPC_CBC_045_001
+30320,Date and time of blood collection,date_and_time_of_blood_collection,IMPC_CBC_046_001
+30321,Hemolysis status,hemolysis_status,IMPC_CBC_048_001
+30322,Blood collection experimenter ID,,IMPC_CBC_049_001
+30323,Date equipment last calibrated,,IMPC_CBC_050_001
+30324,Blood collection tubes,,IMPC_CBC_039_001
+30325,Date and time of sacrifice,,IMPC_CBC_040_001
+30326,Storage temperature from blood collection till measurement,,IMPC_CBC_041_001
+30327,Blood analysis experimenter ID,,IMPC_CBC_051_001
+30328,Glycosilated hemoglobin A1c (HbA1c),,IMPC_CBC_052_001
+30329,Thyroxine,,IMPC_CBC_053_001
+30330,Magnesium,NA,IMPC_CBC_054_001
+30331,Difficult bleed,,IMPC_CBC_055_001
 47813,Body weight,body_weight,IMPC_OWT_001_001
 47814,Spleen weight,spleen_weight,IMPC_OWT_002_001
 47815,Left kidney weight,left_kidney_weight,IMPC_OWT_003_001
@@ -1842,6 +2120,27 @@ impcParameterOrigId,name,description,parameterId
 91575,Time per bin/increment,,IMPC_FOR_024_001
 91576,Time bins excluded,,IMPC_FOR_025_001
 91577,Experimenter ID,,IMPC_FOR_026_001
+30750,Insulin,insulin,IMPC_INS_001_001
+30751,Type of kit,type_of_kit,IMPC_INS_002_001
+30752,Kit manufacturer,kit_manufacturer,IMPC_INS_003_001
+30753,Kit lot number,kit_lot_number,IMPC_INS_004_001
+30754,Equipment ID,equipment_id,IMPC_INS_005_001
+30755,Equipment manufacturer,equipment_manufacturer,IMPC_INS_006_001
+30756,Equipment model,equipment_model,IMPC_INS_007_001
+30757,Blood collection tubes,blood_collection_tubes,IMPC_INS_008_001
+30758,Anesthesia used for blood collection,anesthesia_used_for_blood_collection,IMPC_INS_009_001
+30759,Method of blood collection,method_of_blood_collection,IMPC_INS_010_001
+30760,Anticoagulant,anticoagulant,IMPC_INS_011_001
+30761,Date and time of blood collection,date_and_time_of_blood_collection,IMPC_INS_012_001
+30762,Sample status,sample_status,IMPC_INS_014_001
+30763,Samples kept on ice between collection and analysis,samples_kept_on_ice_between_collection_and_analysis,IMPC_INS_015_001
+30764,Sample dilution,sample_dilution,IMPC_INS_016_001
+30765,Replicates,replicates,IMPC_INS_017_001
+30766,ID of blood collection SOP,id_of_blood_collection_sop,IMPC_INS_018_001
+30767,Hemolysis status,hemolysis_status,IMPC_INS_019_001
+30768,Blood collection experimenter ID,blood_collection_experimenter_id,IMPC_INS_020_001
+30769,Blood analysis experimenter ID,blood_analysis_experimenter_id,IMPC_INS_021_001
+30770,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_INS_022_001
 40190,Placenta Development,placenta_development,IMPC_GPM_001_001
 40191,Placenta Morphology,placenta_morphology,IMPC_GPM_002_001
 40192,Placenta Vasculature,placenta_vasculature,IMPC_GPM_003_001
@@ -1860,9 +2159,98 @@ impcParameterOrigId,name,description,parameterId
 40205,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GPM_016_001
 40206,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GPM_017_001
 40207,Placenta color,NA,IMPC_GPM_018_001
+20252,Eye,eye,IMPC_EYE_001_001
+20253,Bulging eye,bulging_eye,IMPC_EYE_002_001
+20254,Eye Hemorrhage or Blood Presence,eye_hemorrhage_or_blood_presence,IMPC_EYE_003_001
+20255,Eyelid morphology,eyelid_morphology,IMPC_EYE_004_001
+20256,Eyelid closure,eyelid_closure,IMPC_EYE_005_001
+20257,Narrow eye opening,narrow_eye_opening,IMPC_EYE_006_001
+20258,Cornea,cornea,IMPC_EYE_007_001
+20259,Corneal opacity,corneal_opacity,IMPC_EYE_008_001
+20260,Corneal vascularization,corneal_vascularization,IMPC_EYE_009_001
+20261,Iris/Pupil,iris_pupil,IMPC_EYE_010_001
+20262,Pupil Position,pupil_position,IMPC_EYE_011_001
+20263,Pupil Shape,pupil_shape,IMPC_EYE_012_001
+20264,Pupil Dilation,pupil_dilation,IMPC_EYE_013_001
+20265,Pupil Light Response,pupil_light_response,IMPC_EYE_014_001
+20266,Iris Pigmentation,iris_pigmentation,IMPC_EYE_015_001
+20267,Lens,lens,IMPC_EYE_016_001
+20268,Lens Opacity,lens_opacity,IMPC_EYE_017_001
+20269,Fusion between cornea and lens,fusion_between_cornea_and_lens,IMPC_EYE_018_001
+20270,Synechia,synechia,IMPC_EYE_019_001
 20271,Retina,retina,IMPC_EYE_020_001
 20272,Retinal Pigmentation,retinal_pigmentation,IMPC_EYE_021_001
 20273,Retinal Structure,retinal_structure,IMPC_EYE_022_001
+20274,Optic Disc,optic_disc,IMPC_EYE_023_001
+20275,Retinal Blood Vessels,retinal_blood_vessels,IMPC_EYE_024_001
+20276,Retinal Blood Vessels Structure,retinal_blood_vessels_structure,IMPC_EYE_025_001
+20277,Retinal Blood Vessels Pattern,retinal_blood_vessels_pattern,IMPC_EYE_026_001
+20278,Persistence of hyaloid vascular system,persistence_of_hyaloid_vascular_system,IMPC_EYE_027_001
+20279,Slit Lamp observation,slit_lamp_observation,IMPC_EYE_028_001
+20280,Ophthalmoscope Observation,ophthalmoscope_observation,IMPC_EYE_029_001
+20281,Slit Lamp Equipment ID,slit_lamp_equipment_id,IMPC_EYE_030_001
+20282,Slit Lamp Equipment Manufacturer,slit_lamp_equipment_manufacturer,IMPC_EYE_031_001
+20283,Slit Lamp Equipment Model,slit_lamp_equipment_model,IMPC_EYE_032_001
+20284,Ophthalmoscope Equipment ID,ophthalmoscope_equipment_id,IMPC_EYE_033_001
+20285,Ophthalmoscope Equipment Manufacturer,ophthalmoscope_equipment_manufacturer,IMPC_EYE_034_001
+20286,Ophthalmoscope Equipment Model,ophthalmoscope_equipment_model,IMPC_EYE_035_001
+20287,Experimenter ID,experimenter_id,IMPC_EYE_036_001
+20288,Optical Coherence Tomography Equipment ID,optical_coherence_tomography_equipment_id,IMPC_EYE_037_001
+20289,Optical Coherence Tomography Equipment Manufacturer,optical_coherence_tomography_equipment_manufacturer,IMPC_EYE_038_001
+20290,Optical Coherence Tomography Equipment Model,optical_coherence_tomography_equipment_model,IMPC_EYE_039_001
+20291,Scheimpflug Equipment ID,scheimpflug_equipment_id,IMPC_EYE_040_001
+20292,Scheimpflug Equipment Manufacturer,scheimpflug_equipment_manufacturer,IMPC_EYE_041_001
+20293,Scheimpflug Equipment Model,scheimpflug_equipment_model,IMPC_EYE_042_001
+20294,Dilation Method,dilation_method,IMPC_EYE_043_001
+20295,Topical Anesthetic,topical_anesthetic,IMPC_EYE_044_001
+20296,General Anesthetic,general_anesthetic,IMPC_EYE_045_001
+20297,Date Slit Lamp equipment last calibrated,,IMPC_EYE_046_001
+20298,Date Ophthalmoscope equipment last calibrated,,IMPC_EYE_047_001
+20299,Date Scheimpflug equipment last calibrated,,IMPC_EYE_048_001
+20300,Date OCT equipment last calibrated,,IMPC_EYE_049_001
+20301,Images Ophthalmoscopy,,IMPC_EYE_050_001
+20302,Images Slit Lamp,,IMPC_EYE_051_001
+20303,Sheimpflug Lens description,,IMPC_EYE_052_001
+20304,Scheimpflug description,,IMPC_EYE_053_001
+20305,Min left eye lens density,,IMPC_EYE_054_001
+20306,Max left eye lens density,,IMPC_EYE_055_001
+20307,Mean left eye lens density,,IMPC_EYE_056_001
+20308,Min right eye lens density,,IMPC_EYE_057_001
+20309,Max right eye lens density,,IMPC_EYE_058_001
+20310,Mean right eye lens density,,IMPC_EYE_059_001
+20311,Right corneal thickness,,IMPC_EYE_060_001
+20312,Right anterior chamber depth,,IMPC_EYE_061_001
+20313,Right total retinal thickness,,IMPC_EYE_062_001
+20314,Right inner nuclear layer,,IMPC_EYE_063_001
+20315,Right outer nuclear layer,,IMPC_EYE_064_001
+20316,Right posterior chamber depth,NA,IMPC_EYE_065_001
+20317,Left corneal thickness,,IMPC_EYE_066_001
+20318,Left anterior chamber depth,,IMPC_EYE_067_001
+20319,Left total retinal thickness,,IMPC_EYE_068_001
+20320,Left inner nuclear layer,,IMPC_EYE_069_001
+20321,Left outer nuclear layer,,IMPC_EYE_070_001
+20322,Left posterior chamber depth,NA,IMPC_EYE_071_001
+20323,B-scan of right retina,,IMPC_EYE_072_001
+20324,B-scan of left retina,,IMPC_EYE_073_001
+20325,VIP of right fundus,,IMPC_EYE_074_001
+20326,VIP of left fundus,,IMPC_EYE_075_001
+20327,B-scan of right cornea and lens,,IMPC_EYE_076_001
+20328,B-scan of left cornea and lens,,IMPC_EYE_077_001
+20329,VIP of right eye,,IMPC_EYE_078_001
+20330,VIP of left eye,,IMPC_EYE_079_001
+20331,Corneal Sclerization,,IMPC_EYE_080_001
+20332,Corneal deposits,,IMPC_EYE_081_001
+20333,Iris transilumination,,IMPC_EYE_082_001
+20334,Vitreous,,IMPC_EYE_083_001
+20335,Corneal mineralization,,IMPC_EYE_084_001
+20336,Corneal ulcer,,IMPC_EYE_085_001
+20337,Lacrimation,,IMPC_EYE_086_001
+20338,Right vitreous humor thickness,,IMPC_EYE_087_001
+20339,Left vitreous humour thickness,,IMPC_EYE_088_001
+20340,Ophthalmoscope Lens Model,NA,IMPC_EYE_089_001
+20341,Right eye diameter,NA,IMPC_EYE_090_001
+20342,Left eye diameter,NA,IMPC_EYE_091_001
+20343,Retina (combined),NA,IMPC_EYE_092_001
 67252,Camera to Source,,IMPC_EML_010_001
 67253,Equipment Version,,IMPC_EML_006_001
 67254,Image Pixel Size,,IMPC_EML_007_001
@@ -2006,6 +2394,25 @@ impcParameterOrigId,name,description,parameterId
 40360,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GPO_016_001
 40361,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GPO_017_001
 40362,Pale placenta,NA,IMPC_GPO_018_001
+30936,Body weight before experiment,body_weight_before_experiment,IMPC_CAL_001_001
+30937,Body weight after experiment,body_weight_after_experiment,IMPC_CAL_002_001
+30938,Oxygen consumption,oxygen_consumption,IMPC_CAL_003_001
+30939,Carbon dioxide production,carbon_dioxide_production,IMPC_CAL_004_001
+30940,Heat production (metabolic rate),heat_production_metabolic_rate_,IMPC_CAL_005_001
+30941,Ambulatory activity  (no. of beam cuts),ambulatory_activity_no_of_beam_cuts_,IMPC_CAL_006_001
+30942,Total activity  (no. of fine movement + no. of beam cuts),total_activity_no_of_fine_movement_no_of_beam_cuts_,IMPC_CAL_007_001
+30943,Total food intake,total_food_intake,IMPC_CAL_008_001
+30944,Cumulative food intake,cumulative_food_intake,IMPC_CAL_009_001
+30945,Acclimation to respirometry cages,acclimation_to_respirometry_cages,IMPC_CAL_012_001
+30946,Duration of test,duration_of_test,IMPC_CAL_013_001
+30947,Equipment ID,equipment_name,IMPC_CAL_014_001
+30948,Equipment manufacturer,equipment_manufacturer,IMPC_CAL_015_001
+30949,Equipment model,equipment,IMPC_CAL_016_001
+30950,Respiratory Exchange Ratio,respiratory_exchange_ratio,IMPC_CAL_017_001
+30951,Experimenter ID,,IMPC_CAL_018_001
+30952,Date equipment last calibrated,,IMPC_CAL_019_001
+30953,Total water intake,,IMPC_CAL_021_001
+30954,Cumulative water intake,,IMPC_CAL_022_001
 30955,Room temperature max,,IMPC_CAL_023_001
 30956,Room temperature min,,IMPC_CAL_024_001
 30957,Chamber temperature min,,IMPC_CAL_025_001
@@ -2027,69 +2434,91 @@ impcParameterOrigId,name,description,parameterId
 30973,Igloo in cage,,IMPC_CAL_039_001
 30974,Calibration method,NA,IMPC_CAL_040_001
 30975,Acclimation period,NA,IMPC_CAL_041_001
+75512,Adrenal gland - Descriptor PATO,,IMPC_HIS_107_001
 75513,Adrenal gland - MA term,NA,IMPC_HIS_350_001
 75514,Adrenal gland - MPATH pathological entity term,,IMPC_HIS_103_002
 75515,Adrenal gland - MPATH pathological process term,,IMPC_HIS_105_002
+75516,Bone - Descriptor PATO,,IMPC_HIS_346_001
 75517,Bone - MA term,NA,IMPC_HIS_351_001
 75518,Bone - MPATH pathological entity term,,IMPC_HIS_342_002
 75519,Bone - MPATH pathological process term,,IMPC_HIS_344_002
+75520,Bone marrow - Descriptor PATO,,IMPC_HIS_234_001
 75521,Bone marrow - MA term,NA,IMPC_HIS_352_001
 75522,Bone marrow - MPATH pathological entity term,,IMPC_HIS_230_002
 75523,Bone marrow - MPATH pathological process term,,IMPC_HIS_232_002
+75524,Brain - Descriptor PATO,,IMPC_HIS_005_001
 75525,Brain - MA term,NA,IMPC_HIS_353_001
 75526,Brain - MPATH pathological entity term,,IMPC_HIS_001_002
 75527,Brain - MPATH pathological process term,,IMPC_HIS_003_002
+75528,Brown adipose tissue - Descriptor PATO,,IMPC_HIS_241_001
 75529,Brown adipose tissue - MA term,NA,IMPC_HIS_354_001
 75530,Brown adipose tissue - MPATH pathological entity term,,IMPC_HIS_237_002
 75531,Brown adipose tissue - MPATH pathological process term,,IMPC_HIS_239_002
+75532,Ear - Descriptor PATO,,IMPC_HIS_276_001
 75533,Ear - MA term,NA,IMPC_HIS_355_001
 75534,Ear - MPATH pathological entity term,,IMPC_HIS_272_002
 75535,Ear - MPATH pathological process term,,IMPC_HIS_274_002
+75536,Epididymis - Descriptor PATO,,IMPC_HIS_149_001
 75537,Epididymis - MA term,NA,IMPC_HIS_356_001
 75538,Epididymis - MPATH pathological entity term,,IMPC_HIS_145_002
 75539,Epididymis - MPATH pathological process term,,IMPC_HIS_147_002
+75540,Esophagus - Descriptor PATO,,IMPC_HIS_047_001
 75541,Esophagus - MA term,NA,IMPC_HIS_357_001
 75542,Esophagus - MPATH pathological entity term,,IMPC_HIS_043_002
 75543,Esophagus - MPATH pathological process term,,IMPC_HIS_045_002
+75544,Eye - Descriptor PATO,,IMPC_HIS_011_001
 75545,Eye - MA term,NA,IMPC_HIS_358_001
 75546,Eye - MPATH pathological entity term,,IMPC_HIS_007_002
 75547,Eye - MPATH pathological process term,,IMPC_HIS_009_002
+75548,Femur - Descriptor PATO,,IMPC_HIS_227_001
 75549,Femur - MA term,NA,IMPC_HIS_359_001
 75550,Femur - MPATH pathological entity term,,IMPC_HIS_223_002
 75551,Femur - MPATH pathological process term,,IMPC_HIS_225_002
+75552,Gall bladder - Descriptor PATO,,IMPC_HIS_065_001
 75553,Gall bladder - MA term,NA,IMPC_HIS_360_001
 75554,Gall bladder - MPATH pathological entity term,,IMPC_HIS_061_002
 75555,Gall bladder - MPATH pathological process term,,IMPC_HIS_063_002
+75556,Heart - Descriptor PATO,,IMPC_HIS_035_001
 75557,Heart - MA term,NA,IMPC_HIS_361_001
 75558,Heart - MPATH pathological entity term,,IMPC_HIS_031_002
 75559,Heart - MPATH pathological process term,,IMPC_HIS_033_002
+75560,Kidney - Descriptor PATO,,IMPC_HIS_101_001
 75561,Kidney - MA term,NA,IMPC_HIS_362_001
 75562,Kidney - MPATH pathological entity term,,IMPC_HIS_097_002
 75563,Kidney - MPATH pathological process term,,IMPC_HIS_099_002
+75564,Knee joint - Descriptor PATO,,IMPC_HIS_255_001
 75565,Knee joint - MA term,NA,IMPC_HIS_363_001
 75566,Knee joint - MPATH pathological entity term,,IMPC_HIS_251_002
 75567,Knee joint - MPATH pathological process term,,IMPC_HIS_253_002
+75568,Large intestine - Descriptor PATO,,IMPC_HIS_083_001
 75569,Large intestine - MA term,NA,IMPC_HIS_364_001
 75570,Large intestine - MPATH pathological entity term,,IMPC_HIS_079_002
 75571,Large intestine - MPATH pathological process term,,IMPC_HIS_081_002
+75572,Liver - Descriptor PATO,,IMPC_HIS_059_001
 75573,Liver - MA term,NA,IMPC_HIS_365_001
 75574,Liver - MPATH pathological entity term,,IMPC_HIS_055_002
 75575,Liver - MPATH pathological process term,,IMPC_HIS_057_002
+75576,Lung - Descriptor PATO,,IMPC_HIS_053_001
 75577,Lung - MA term,NA,IMPC_HIS_366_001
 75578,Lung - MPATH pathological entity term,,IMPC_HIS_049_002
 75579,Lung - MPATH pathological process term,,IMPC_HIS_051_002
+75580,Lymph node - Descriptor PATO,,IMPC_HIS_119_001
 75581,Lymph node - MA term,NA,IMPC_HIS_367_001
 75582,Lymph node - MPATH pathological entity term,,IMPC_HIS_115_002
 75583,Lymph node - MPATH pathological process term,,IMPC_HIS_117_002
+75584,Mammary gland - Descriptor PATO,,IMPC_HIS_113_001
 75585,Mammary gland - MA term,NA,IMPC_HIS_368_001
 75586,Mammary gland - MPATH pathological entity term,,IMPC_HIS_109_002
 75587,Mammary gland - MPATH pathological process term,,IMPC_HIS_111_002
+75588,Nasal cavity - Descriptor PATO,,IMPC_HIS_269_001
 75589,Nasal cavity - MA term,NA,IMPC_HIS_369_001
 75590,Nasal cavity - MPATH pathological entity term,,IMPC_HIS_265_002
 75591,Nasal cavity - MPATH pathological process term,,IMPC_HIS_267_002
+75592,Ovary - Descriptor PATO,,IMPC_HIS_167_001
 75593,Ovary - MA term,NA,IMPC_HIS_370_001
 75594,Ovary - MPATH pathological entity term,,IMPC_HIS_163_002
 75595,Ovary - MPATH pathological process term,,IMPC_HIS_165_002
+75596,Pancreas - Descriptor PATO,,IMPC_HIS_089_001
 75597,Pancreas - MA term,NA,IMPC_HIS_371_001
 75598,Pancreas - MPATH pathological entity term,,IMPC_HIS_085_002
 75599,Pancreas - MPATH pathological process term,,IMPC_HIS_087_002
@@ -2097,66 +2526,87 @@ impcParameterOrigId,name,description,parameterId
 75601,Pituitary gland - MA term,NA,IMPC_HIS_375_001
 75602,Pituitary gland - MPATH pathological entity term,,IMPC_HIS_376_001
 75603,Pituitary gland - MPATH pathological process term,,IMPC_HIS_377_001
+75604,Prostate gland - Descriptor PATO,,IMPC_HIS_155_001
 75605,Prostate gland - MA term,NA,IMPC_HIS_380_001
 75606,Prostate gland - MPATH pathological entity term,,IMPC_HIS_151_002
 75607,Prostate gland - MPATH pathological process term,,IMPC_HIS_153_002
+75608,Salivary gland - Descriptor PATO,,IMPC_HIS_213_001
 75609,Salivary gland - MA term,NA,IMPC_HIS_381_001
 75610,Salivary gland - MPATH pathological entity term,,IMPC_HIS_209_002
 75611,Salivary gland - MPATH pathological process term,,IMPC_HIS_211_002
+75612,Sciatic nerve - Descriptor PATO,,IMPC_HIS_297_001
 75613,Sciatic nerve - MA term,NA,IMPC_HIS_382_001
 75614,Sciatic nerve - MPATH pathological entity term,,IMPC_HIS_293_002
 75615,Sciatic nerve - MPATH pathological process term,,IMPC_HIS_295_002
+75616,Seminal vesicle - Descriptor PATO,,IMPC_HIS_161_001
 75617,Seminal vesicle - MA term,NA,IMPC_HIS_383_001
 75618,Seminal vesicle - MPATH pathological entity term,,IMPC_HIS_157_002
 75619,Seminal vesicle - MPATH pathological process term,,IMPC_HIS_159_002
+75620,Skeletal muscle - Descriptor PATO,,IMPC_HIS_131_001
 75621,Skeletal muscle - MA term,NA,IMPC_HIS_384_001
 75622,Skeletal muscle - MPATH pathological entity term,,IMPC_HIS_127_002
 75623,Skeletal muscle - MPATH pathological process term,,IMPC_HIS_129_002
+75624,Skin - Descriptor PATO,,IMPC_HIS_125_001
 75625,Skin - MA term,NA,IMPC_HIS_385_001
 75626,Skin - MPATH pathological entity term,,IMPC_HIS_121_002
 75627,Skin - MPATH pathological process term,,IMPC_HIS_123_002
+75628,Small intestine - Descriptor PATO,,IMPC_HIS_077_001
 75629,Small intestine - MA term,NA,IMPC_HIS_386_001
 75630,Small intestine - MPATH pathological entity term,,IMPC_HIS_073_002
 75631,Small intestine - MPATH pathological process term,,IMPC_HIS_075_002
+75632,Spinal cord - Descriptor PATO,,IMPC_HIS_017_001
 75633,Spinal cord - MA term,NA,IMPC_HIS_387_001
 75634,Spinal cord - MPATH pathological entity term,,IMPC_HIS_013_002
 75635,Spinal cord - MPATH pathological process term,,IMPC_HIS_015_002
+75636,Spleen - Descriptor PATO,,IMPC_HIS_095_001
 75637,Spleen - MA term,NA,IMPC_HIS_388_001
 75638,Spleen - MPATH pathological entity term,,IMPC_HIS_091_002
 75639,Spleen - MPATH pathological process term,,IMPC_HIS_093_002
+75640,Sternum - Descriptor PATO,,IMPC_HIS_220_001
 75641,Sternum - MA term,NA,IMPC_HIS_389_001
 75642,Sternum - MPATH pathological entity term,,IMPC_HIS_216_002
 75643,Sternum - MPATH pathological process term,,IMPC_HIS_218_002
+75644,Stomach - Descriptor PATO,,IMPC_HIS_071_001
 75645,Stomach - MA term,NA,IMPC_HIS_390_001
 75646,Stomach - MPATH pathological entity term,,IMPC_HIS_067_002
 75647,Stomach - MPATH pathological process term,,IMPC_HIS_069_002
+75648,Testis - Descriptor PATO,,IMPC_HIS_143_001
 75649,Testis - MA term,NA,IMPC_HIS_391_001
 75650,Testis - MPATH pathological entity term,,IMPC_HIS_139_002
 75651,Testis - MPATH pathological process term,,IMPC_HIS_141_002
+75652,Thymus - Descriptor PATO,,IMPC_HIS_023_001
 75653,Thymus - MA term,NA,IMPC_HIS_392_001
 75654,Thymus - MPATH pathological entity term,,IMPC_HIS_019_002
 75655,Thymus - MPATH pathological process term,,IMPC_HIS_021_002
+75656,Thyroid - Descriptor PATO,,IMPC_HIS_029_001
 75657,Thyroid - MA term,NA,IMPC_HIS_393_001
 75658,Thyroid - MPATH pathological entity term,,IMPC_HIS_025_002
 75659,Thyroid - MPATH pathological process term,,IMPC_HIS_027_002
+75660,Tibia - Descriptor PATO,,IMPC_HIS_248_001
 75661,Tibia - MA term,NA,IMPC_HIS_394_001
 75662,Tibia - MPATH pathological entity term,,IMPC_HIS_244_002
 75663,Tibia - MPATH pathological process term,,IMPC_HIS_246_002
+75664,Tongue - Descriptor PATO,,IMPC_HIS_290_001
 75665,Tongue - MA term,NA,IMPC_HIS_395_001
 75666,Tongue - MPATH pathological entity term,,IMPC_HIS_286_002
 75667,Tongue - MPATH pathological process term,,IMPC_HIS_288_002
+75668,Tooth - Descriptor PATO,,IMPC_HIS_283_001
 75669,Tooth - MA term,NA,IMPC_HIS_396_001
 75670,Tooth - MPATH pathological entity term,,IMPC_HIS_279_002
 75671,Tooth - MPATH pathological process term,,IMPC_HIS_281_002
+75672,Trachea - Descriptor PATO,,IMPC_HIS_041_001
 75673,Trachea - MA term,NA,IMPC_HIS_397_001
 75674,Trachea - MPATH pathological entity term,,IMPC_HIS_037_002
 75675,Trachea - MPATH pathological process term,,IMPC_HIS_039_002
+75676,Trigeminal V ganglion - Descriptor PATO,,IMPC_HIS_262_001
 75677,Trigeminal V ganglion - MA term,NA,IMPC_HIS_398_001
 75678,Trigeminal V ganglion - MPATH pathological entity term,,IMPC_HIS_258_002
 75679,Trigeminal V ganglion - MPATH pathological process term,,IMPC_HIS_260_002
+75680,Urinary bladder - Descriptor PATO,,IMPC_HIS_137_001
 75681,Urinary bladder - MA term,NA,IMPC_HIS_399_001
 75682,Urinary bladder - MPATH pathological entity term,,IMPC_HIS_133_002
 75683,Urinary bladder - MPATH pathological process term,,IMPC_HIS_135_002
+75684,Uterus - Descriptor PATO,,IMPC_HIS_173_001
 75685,Uterus - MA term,NA,IMPC_HIS_400_001
 75686,Uterus - MPATH pathological entity term,,IMPC_HIS_169_002
 75687,Uterus - MPATH pathological process term,,IMPC_HIS_171_002
@@ -2164,13 +2614,187 @@ impcParameterOrigId,name,description,parameterId
 75689,White adipose tissue - MA term,NA,IMPC_HIS_404_001
 75690,White adipose tissue - MPATH pathological entity term,,IMPC_HIS_405_001
 75691,White adipose tissue - MPATH pathological process term,,IMPC_HIS_406_001
+75692,Experimenter ID,NA,IMPC_HIS_208_001
+75693,Section thickness,,IMPC_HIS_176_001
+75694,Severity maximum score,,IMPC_HIS_178_001
+75695,Stain,,IMPC_HIS_175_001
+75696,Images,,IMPC_HIS_177_001
+75697,Adrenal gland - Description,NA,IMPC_HIS_108_001
+75698,Adrenal gland - Free text diagnostic term,NA,IMPC_HIS_104_001
+75699,Adrenal gland - Severity score,NA,IMPC_HIS_106_001
+75700,Adrenal gland - Significance score,NA,IMPC_HIS_196_002
+75701,Bone - Description,NA,IMPC_HIS_347_001
+75702,Bone - Free text diagnostic term,NA,IMPC_HIS_343_001
 75703,Bone - Severity score,NA,IMPC_HIS_345_002
 75704,Bone - Significance score,NA,IMPC_HIS_348_002
+75705,Bone marrow - Description,NA,IMPC_HIS_235_001
+75706,Bone marrow - Free text diagnostic term,NA,IMPC_HIS_231_001
+75707,Bone marrow - Severity score,NA,IMPC_HIS_233_001
+75708,Bone marrow - Significance score,NA,IMPC_HIS_236_001
+75709,Brain - Description,NA,IMPC_HIS_006_001
+75710,Brain - Free text diagnostic term,,IMPC_HIS_002_001
+75711,Brain - Severity score,NA,IMPC_HIS_004_001
+75712,Brain - Significance score,NA,IMPC_HIS_179_002
+75713,Brown adipose tissue - Description,NA,IMPC_HIS_242_001
+75714,Brown adipose tissue - Free text diagnostic term,NA,IMPC_HIS_238_001
+75715,Brown adipose tissue - Severity score,NA,IMPC_HIS_240_001
+75716,Brown adipose tissue - Significance score,NA,IMPC_HIS_243_001
+75717,Ear - Description,NA,IMPC_HIS_277_001
+75718,Ear - Free text diagnostic term,NA,IMPC_HIS_273_001
+75719,Ear - Severity score,NA,IMPC_HIS_275_001
+75720,Ear - Significance score,NA,IMPC_HIS_278_001
+75721,Epididymis - Description,NA,IMPC_HIS_150_001
+75722,Epididymis - Free text diagnostic term,NA,IMPC_HIS_146_001
+75723,Epididymis - Severity score,NA,IMPC_HIS_148_001
+75724,Epididymis - Significance score,NA,IMPC_HIS_203_002
+75725,Esophagus - Description,NA,IMPC_HIS_048_001
+75726,Esophagus - Free text diagnostic term,NA,IMPC_HIS_044_001
+75727,Esophagus - Severity score,NA,IMPC_HIS_046_001
+75728,Esophagus - Significance score,NA,IMPC_HIS_186_002
+75729,Eye - Description,NA,IMPC_HIS_012_001
+75730,Eye - Free text diagnostic term,NA,IMPC_HIS_008_001
+75731,Eye - Severity score,NA,IMPC_HIS_010_001
+75732,Eye - Significance score,NA,IMPC_HIS_180_002
+75733,Femur - Description,NA,IMPC_HIS_228_001
+75734,Femur - Free text diagnostic term,NA,IMPC_HIS_224_001
+75735,Femur - Severity score,NA,IMPC_HIS_226_001
+75736,Femur - Significance score,NA,IMPC_HIS_229_001
+75737,Gall bladder - Description,NA,IMPC_HIS_066_001
+75738,Gall bladder - Free text diagnostic term,NA,IMPC_HIS_062_001
+75739,Gall bladder - Severity score,NA,IMPC_HIS_064_001
+75740,Gall bladder - Significance score,NA,IMPC_HIS_189_002
+75741,Heart - Description,NA,IMPC_HIS_036_001
+75742,Heart - Free text diagnostic term,NA,IMPC_HIS_032_001
+75743,Heart - Severity score,NA,IMPC_HIS_034_001
+75744,Heart - Significance score,NA,IMPC_HIS_184_002
+75745,Kidney - Description,NA,IMPC_HIS_102_001
+75746,Kidney - Free text diagnostic term,NA,IMPC_HIS_098_001
+75747,Kidney - Severity score,NA,IMPC_HIS_100_001
+75748,Kidney - Significance score,NA,IMPC_HIS_195_002
+75749,Knee joint - Description,NA,IMPC_HIS_256_001
+75750,Knee joint - Free text diagnostic term,NA,IMPC_HIS_252_001
+75751,Knee joint - Severity score,NA,IMPC_HIS_254_001
+75752,Knee joint - Significance score,NA,IMPC_HIS_257_001
+75753,Large intestine - Description,NA,IMPC_HIS_084_001
+75754,Large intestine - Free text diagnostic term,NA,IMPC_HIS_080_001
+75755,Large intestine - Severity score,NA,IMPC_HIS_082_001
+75756,Large intestine - Significance score,NA,IMPC_HIS_192_002
+75757,Liver - Description,NA,IMPC_HIS_060_001
+75758,Liver - Free text diagnostic term,NA,IMPC_HIS_056_001
+75759,Liver - Severity score,NA,IMPC_HIS_058_001
+75760,Liver - Significance score,NA,IMPC_HIS_188_002
+75761,Lung - Description,NA,IMPC_HIS_054_001
+75762,Lung - Free text diagnostic term,NA,IMPC_HIS_050_001
+75763,Lung - Severity score,NA,IMPC_HIS_052_001
+75764,Lung - Significance score,NA,IMPC_HIS_187_002
+75765,Lymph node - Description,NA,IMPC_HIS_120_001
+75766,Lymph node - Free text diagnostic term,NA,IMPC_HIS_116_001
+75767,Lymph node - Severity score,NA,IMPC_HIS_118_001
+75768,Lymph node - Significance score,NA,IMPC_HIS_198_002
+75769,Mammary gland - Description,NA,IMPC_HIS_114_001
+75770,Mammary gland - Free text diagnostic term,NA,IMPC_HIS_110_001
+75771,Mammary gland - Severity score,NA,IMPC_HIS_112_001
+75772,Mammary gland - Significance score,NA,IMPC_HIS_197_002
+75773,Nasal cavity - Description,NA,IMPC_HIS_270_001
+75774,Nasal cavity - Free text diagnostic term,NA,IMPC_HIS_266_001
+75775,Nasal cavity - Severity score,NA,IMPC_HIS_268_001
+75776,Nasal cavity - Significance score,NA,IMPC_HIS_271_001
+75777,Ovary - Description,NA,IMPC_HIS_168_001
+75778,Ovary - Free text diagnostic term,NA,IMPC_HIS_164_001
+75779,Ovary - Severity score,NA,IMPC_HIS_166_001
+75780,Ovary - Significance score,NA,IMPC_HIS_206_002
+75781,Pancreas - Description,NA,IMPC_HIS_090_001
+75782,Pancreas - Free text diagnostic term,NA,IMPC_HIS_086_001
+75783,Pancreas - Severity score,NA,IMPC_HIS_088_001
+75784,Pancreas - Significance score,NA,IMPC_HIS_193_002
 75785,Pituitary gland - Description,NA,IMPC_HIS_372_001
 75786,Pituitary gland - Free text diagnostic term,NA,IMPC_HIS_374_001
 75787,Pituitary gland - Severity score,NA,IMPC_HIS_378_001
 75788,Pituitary gland - Significance score,NA,IMPC_HIS_379_001
+75789,Prostate gland - Description,NA,IMPC_HIS_156_001
+75790,Prostate gland - Free text diagnostic term,NA,IMPC_HIS_152_001
+75791,Prostate gland - Severity score,NA,IMPC_HIS_154_001
+75792,Prostate gland - Significance score,NA,IMPC_HIS_204_002
+75793,Salivary gland - Description,NA,IMPC_HIS_214_001
+75794,Salivary gland - Free text diagnostic term,NA,IMPC_HIS_210_001
+75795,Salivary gland - Severity score,NA,IMPC_HIS_212_001
+75796,Salivary gland - Significance score,NA,IMPC_HIS_215_001
+75797,Sciatic nerve - Description,NA,IMPC_HIS_298_001
+75798,Sciatic nerve - Free text diagnostic term,NA,IMPC_HIS_294_001
+75799,Sciatic nerve - Severity score,NA,IMPC_HIS_296_001
+75800,Sciatic nerve - Significance score,NA,IMPC_HIS_299_001
+75801,Seminal vesicle - Description,NA,IMPC_HIS_162_001
+75802,Seminal vesicle - Free text diagnostic term,NA,IMPC_HIS_158_001
+75803,Seminal vesicle - Severity score,NA,IMPC_HIS_160_001
+75804,Seminal vesicle - Significance score,NA,IMPC_HIS_205_002
+75805,Skeletal muscle - Description,NA,IMPC_HIS_132_001
+75806,Skeletal muscle - Free text diagnostic term,NA,IMPC_HIS_128_001
+75807,Skeletal muscle - Severity score,NA,IMPC_HIS_130_001
+75808,Skeletal muscle - Significance score,NA,IMPC_HIS_200_002
+75809,Skin - Description,NA,IMPC_HIS_126_001
+75810,Skin - Free text diagnostic term,NA,IMPC_HIS_122_001
+75811,Skin - Severity score,NA,IMPC_HIS_124_001
+75812,Skin - Significance score,NA,IMPC_HIS_199_002
+75813,Small intestine - Description,NA,IMPC_HIS_078_001
+75814,Small intestine - Free text diagnostic term,NA,IMPC_HIS_074_001
+75815,Small intestine - Severity score,NA,IMPC_HIS_076_001
+75816,Small intestine - Significance score,NA,IMPC_HIS_191_002
+75817,Spinal cord - Description,NA,IMPC_HIS_018_001
+75818,Spinal cord - Free text diagnostic term,NA,IMPC_HIS_014_001
+75819,Spinal cord - Severity score,NA,IMPC_HIS_016_001
+75820,Spinal cord - Significance score,NA,IMPC_HIS_181_002
+75821,Spleen - Description,NA,IMPC_HIS_096_001
+75822,Spleen - Free text diagnostic term,NA,IMPC_HIS_092_001
+75823,Spleen - Severity score,NA,IMPC_HIS_094_001
+75824,Spleen - Significance score,NA,IMPC_HIS_194_002
+75825,Sternum - Description,NA,IMPC_HIS_221_001
+75826,Sternum - Free text diagnostic term,NA,IMPC_HIS_217_001
+75827,Sternum - Severity score,NA,IMPC_HIS_219_001
+75828,Sternum - Significance score,NA,IMPC_HIS_222_001
+75829,Stomach - Description,NA,IMPC_HIS_072_001
+75830,Stomach - Free text diagnostic term,NA,IMPC_HIS_068_001
+75831,Stomach - Severity score,NA,IMPC_HIS_070_001
+75832,Stomach - Significance score,NA,IMPC_HIS_190_002
+75833,Testis - Description,NA,IMPC_HIS_144_001
+75834,Testis - Free text diagnostic term,NA,IMPC_HIS_140_001
+75835,Testis - Severity score,NA,IMPC_HIS_142_001
+75836,Testis - Significance score,NA,IMPC_HIS_202_002
+75837,Thymus - Description,NA,IMPC_HIS_024_001
+75838,Thymus - Free text diagnostic term,NA,IMPC_HIS_020_001
+75839,Thymus - Severity score,NA,IMPC_HIS_022_001
+75840,Thymus - Significance score,NA,IMPC_HIS_182_002
+75841,Thyroid - Description,NA,IMPC_HIS_030_001
+75842,Thyroid - Free text diagnostic term,NA,IMPC_HIS_026_001
+75843,Thyroid - Severity score,NA,IMPC_HIS_028_001
+75844,Thyroid - Significance score,NA,IMPC_HIS_183_002
+75845,Tibia - Description,NA,IMPC_HIS_249_001
+75846,Tibia - Free text diagnostic term,NA,IMPC_HIS_245_001
 75847,Tibia - Severity score,NA,IMPC_HIS_247_002
+75848,Tibia - Significance score,NA,IMPC_HIS_250_001
+75849,Tongue - Description,NA,IMPC_HIS_291_001
+75850,Tongue - Free text diagnostic term,NA,IMPC_HIS_287_001
+75851,Tongue - Severity score,NA,IMPC_HIS_289_001
+75852,Tongue - Significance score,NA,IMPC_HIS_292_001
+75853,Tooth - Description,NA,IMPC_HIS_284_001
+75854,Tooth - Free text diagnostic term,NA,IMPC_HIS_280_001
+75855,Tooth - Severity score,NA,IMPC_HIS_282_001
+75856,Tooth - Significance score,NA,IMPC_HIS_285_001
+75857,Trachea - Description,NA,IMPC_HIS_042_001
+75858,Trachea - Free text diagnostic term,NA,IMPC_HIS_038_001
+75859,Trachea - Severity score,NA,IMPC_HIS_040_001
+75860,Trachea - Significance score,NA,IMPC_HIS_185_002
+75861,Trigeminal V ganglion - Description,NA,IMPC_HIS_263_001
+75862,Trigeminal V ganglion - Free text diagnostic term,NA,IMPC_HIS_259_001
+75863,Trigeminal V ganglion - Severity score,NA,IMPC_HIS_261_001
+75864,Trigeminal V ganglion - Significance score,NA,IMPC_HIS_264_001
+75865,Urinary bladder - Description,NA,IMPC_HIS_138_001
+75866,Urinary bladder - Free text diagnostic term,NA,IMPC_HIS_134_001
+75867,Urinary bladder - Severity score,NA,IMPC_HIS_136_001
+75868,Urinary bladder - Significance score,NA,IMPC_HIS_201_002
+75869,Uterus - Description,NA,IMPC_HIS_174_001
+75870,Uterus - Free text diagnostic term,NA,IMPC_HIS_170_001
+75871,Uterus - Severity score,NA,IMPC_HIS_172_001
+75872,Uterus - Significance score,NA,IMPC_HIS_207_002
 75873,White adipose tissue - Description,NA,IMPC_HIS_401_001
 75874,White adipose tissue - Free text diagnostic term,NA,IMPC_HIS_403_001
 75875,White adipose tissue - Severity score,NA,IMPC_HIS_407_001
@@ -2254,7 +2878,33 @@ impcParameterOrigId,name,description,parameterId
 67722,Time spent in the light side in the first 5 minutes,,IMPC_LDT_032_001
 67723,Test duration,,IMPC_LDT_033_001
 67724,Software version,,IMPC_LDT_034_001
+21172,White blood cell count,white_blood_cell_count,IMPC_HEM_001_001
+21173,Red blood cell count,red_blood_cell_count,IMPC_HEM_002_001
+21174,Hemoglobin,hemoglobin,IMPC_HEM_003_001
+21175,Hematocrit,hematocrit,IMPC_HEM_004_001
+21176,Mean cell volume,mean_cell_volume,IMPC_HEM_005_001
+21177,Mean corpuscular hemoglobin,mean_corpuscular_hemoglobin,IMPC_HEM_006_001
+21178,Mean cell hemoglobin concentration,mean_cell_hemoglobin_concentration,IMPC_HEM_007_001
+21179,Platelet count,platelet_count,IMPC_HEM_008_001
+21180,Equipment ID,equipment_name,IMPC_HEM_009_001
+21181,Equipment manufacturer,equipment_manufacturer,IMPC_HEM_010_001
+21182,Equipment model,equipment_model,IMPC_HEM_011_001
+21183,Anesthesia used for blood collection,anesthesia_used_for_blood_collection,IMPC_HEM_012_001
+21184,Method of blood collection,method_of_blood_collection,IMPC_HEM_013_001
+21185,Anticoagulant,anticoagulant,IMPC_HEM_014_001
+21186,Samples kept on ice between collection and analysis,samples_kept_on_ice_between_collection_and_analysis_,IMPC_HEM_018_001
+21187,ID for blood collection SOP,id_for_blood_collection_sop,IMPC_HEM_020_001
+21188,Date and time of blood collection,date_and_time_of_blood_collection,IMPC_HEM_021_001
 21189,Date of measurement,date_of_measurement,IMPC_HEM_022_001
+21190,Chip card number,chip_card_number,IMPC_HEM_023_001
+21191,Blood collection experimenter ID,,IMPC_HEM_024_001
+21192,Date equipment last calibrated,,IMPC_HEM_025_001
+21193,Storage temperature from blood collection until measurement,NA,IMPC_HEM_026_001
+21194,Blood collection tubes,,IMPC_HEM_015_001
+21195,Date and time of sacrifice,NA,IMPC_HEM_016_001
+21196,Blood analysis experimenter ID,,IMPC_HEM_017_001
+21197,Mean platelet volume,,IMPC_HEM_019_001
+21198,Red blood cell distribution width,,IMPC_HEM_027_001
 40531,Placenta Development,placenta_development,IMPC_GPP_001_001
 40532,Placenta Morphology,placenta_morphology,IMPC_GPP_002_001
 40533,Placenta Vasculature,placenta_vasculature,IMPC_GPP_003_001
@@ -2298,8 +2948,11 @@ impcParameterOrigId,name,description,parameterId
 31399,% female WT,,IMPC_VIA_023_001
 31400,% female heterozygous,,IMPC_VIA_024_001
 31401,% female homozygous,,IMPC_VIA_025_001
+31402,Female age earliest start,,IMPC_VIA_026_001
+31403,Female age oldest end,,IMPC_VIA_027_001
 31404,Time of dark cycle start,,IMPC_VIA_028_001
 31405,Time of dark cycle end,,IMPC_VIA_029_001
+31406,Age of pups at genotype,,IMPC_VIA_030_001
 31407,Breeding Strategy,,IMPC_VIA_031_001
 31408,P-value for outcome call,,IMPC_VIA_032_001
 31409,Additional Subviable Outcome,NA,IMPC_VIA_033_001
@@ -2499,9 +3152,164 @@ impcParameterOrigId,name,description,parameterId
 52446,Craniofacial morphology,craniofacial_morphology,IMPC_EMO_177_001
 52447,Annotator ID,annotator_id,IMPC_EMO_178_001
 52448,Date of Annotation,date_of_annotation,IMPC_EMO_179_001
+21452,Sodium,sodium,IMPC_CBC_001_001
+21453,Potassium,potassium,IMPC_CBC_002_001
+21454,Chloride,chloride,IMPC_CBC_003_001
+21455,Urea (Blood Urea Nitrogen - BUN),urea,IMPC_CBC_004_001
+21456,Creatinine,creatinine_enzymatic_method_preferred_,IMPC_CBC_005_001
+21457,Total protein,total_protein,IMPC_CBC_006_001
+21458,Albumin,albumin,IMPC_CBC_007_001
+21459,Total bilirubin,total_bilirubin,IMPC_CBC_008_001
+21460,Calcium,calcium,IMPC_CBC_009_001
+21461,Phosphorus,phosphate,IMPC_CBC_010_001
+21462,Iron,iron,IMPC_CBC_011_001
+21463,Aspartate aminotransferase,aspartate_aminotransferase,IMPC_CBC_012_001
+21464,Alanine aminotransferase,alanine_aminotransferase,IMPC_CBC_013_001
+21465,Alkaline phosphatase,alkaline_phosphatase,IMPC_CBC_014_001
+21466,Total cholesterol,total_cholesterol,IMPC_CBC_015_001
+21467,HDL-cholesterol,hdl_cholesterol,IMPC_CBC_016_001
+21468,Triglycerides,triglycerides,IMPC_CBC_017_001
+21469,Glucose,glucose,IMPC_CBC_018_001
+21470,LIH (Hemolysis Severity - available on AU analysers),lih_hemolysis_severity_available_on_au_analysers_,IMPC_CBC_019_001
+21471,Fructosamine,fructosamine,IMPC_CBC_020_001
+21472,Lipase,lipase,IMPC_CBC_021_001
+21473,Lactate dehydrogenase,lactate_dehydrogenase,IMPC_CBC_022_001
+21474,Alpha-amylase,alpha_amylase,IMPC_CBC_023_001
+21475,UIBC (unsaturated iron binding capacity),uibc_unsaturated_iron_binding_capacity_,IMPC_CBC_024_001
+21476,LDL-cholesterol,ldl_cholesterol,IMPC_CBC_025_001
+21477,Free fatty acids,free_fatty_acids,IMPC_CBC_026_001
+21478,Glycerol,glycerol,IMPC_CBC_027_001
+21479,Creatine kinase,creatine_kinase,IMPC_CBC_028_001
+21480,Uric acid,uric_acid,IMPC_CBC_029_001
+21481,Ferritin,ferritin,IMPC_CBC_030_001
+21482,Transferrin,transferrin,IMPC_CBC_031_001
+21483,C-reactive protein,c_reactive_protein,IMPC_CBC_032_001
+21484,Equipment ID,equipment_name,IMPC_CBC_033_001
+21485,Equipment manufacturer,equipment_manufacturer,IMPC_CBC_034_001
+21486,Equipment model,equipment_model,IMPC_CBC_035_001
+21487,Anesthesia used for blood collection,anesthesia_used_for_blood_collection,IMPC_CBC_036_001
+21488,Method of blood collection,method_of_blood_collection,IMPC_CBC_037_001
+21489,Anticoagulant,anticoagulant,IMPC_CBC_038_001
+21490,Samples kept on ice between collection and analysis,samples_kept_on_ice_between_collection_and_analysis,IMPC_CBC_042_001
+21491,Sample status,sample_status,IMPC_CBC_043_001
+21492,Sample dilution,plasma_dilution,IMPC_CBC_044_001
+21493,ID of blood collection SOP,id_of_blood_collection_sop,IMPC_CBC_045_001
+21494,Date and time of blood collection,date_and_time_of_blood_collection,IMPC_CBC_046_001
 21495,Date of measurement,date_of_measurement,IMPC_CBC_047_001
+21496,Hemolysis status,hemolysis_status,IMPC_CBC_048_001
+21497,Blood collection experimenter ID,,IMPC_CBC_049_001
+21498,Date equipment last calibrated,,IMPC_CBC_050_001
+21499,Blood collection tubes,,IMPC_CBC_039_001
+21500,Date and time of sacrifice,,IMPC_CBC_040_001
+21501,Storage temperature from blood collection till measurement,,IMPC_CBC_041_001
+21502,Blood analysis experimenter ID,,IMPC_CBC_051_001
+21503,Glycosilated hemoglobin A1c (HbA1c),,IMPC_CBC_052_001
+21504,Thyroxine,,IMPC_CBC_053_001
+21505,Magnesium,NA,IMPC_CBC_054_001
 21506,Reagent manufacturer,NA,IMPC_CBC_060_001
+31881,Tail - presence,tail_presence,IMPC_CSD_001_001
+31882,Tail - length,tail_length,IMPC_CSD_002_001
+31883,Tail - thickness,tail_thickness,IMPC_CSD_003_001
+31884,Tail - morphology,tail_morphology,IMPC_CSD_004_001
+31885,Coat - color - back,coat_color_back,IMPC_CSD_005_001
+31886,Coat - color - head,coat_color_head,IMPC_CSD_006_001
+31887,Coat - color - abdomen,coat_color_abdomen,IMPC_CSD_007_001
+31888,Coat - color pattern - back,coat_color_pattern_back,IMPC_CSD_008_001
+31889,Coat - color pattern - head,coat_color_pattern_head,IMPC_CSD_009_001
+31890,Coat - color pattern - abdomen,coat_color_pattern_abdomen,IMPC_CSD_010_001
+31891,Coat - hair distribution - back,coat_hair_distribution_back,IMPC_CSD_011_001
+31892,Coat - hair distribution - head,coat_hair_distribution_head,IMPC_CSD_012_001
+31893,Coat - hair distribution - abdomen,coat_hair_distribution_abdomen,IMPC_CSD_013_001
+31894,Coat - hair texture / appearance - back,coat_hair_texture_appearance_back,IMPC_CSD_014_001
+31895,Coat - hair texture / appearance - head,coat_hair_texture_appearance_head,IMPC_CSD_015_001
+31896,Coat - hair texture / appearance - abdomen,coat_hair_texture_appearance_abdomen,IMPC_CSD_016_001
+31897,Forelimbs - position,forelimbs_position,IMPC_CSD_017_001
+31898,Forelimbs - shape,forelimbs_shape,IMPC_CSD_018_001
+31899,Forelimbs - size,forelimbs_size,IMPC_CSD_019_001
+31900,Hindlimbs - position,hindlimbs_position,IMPC_CSD_020_001
+31901,Hindlimbs - shape,hindlimbs_shape,IMPC_CSD_021_001
+31902,Hindlimbs - size,hindlimbs_size,IMPC_CSD_022_001
+31903,Vibrissae - presence,vibrissae_presence,IMPC_CSD_023_001
+31904,Vibrissae - appearance,vibrissae_appearance,IMPC_CSD_024_001
+31905,Head size,head_size,IMPC_CSD_025_001
+31906,Head morphology,head_morphology,IMPC_CSD_026_001
+31907,Ears,ears,IMPC_CSD_027_001
+31908,Snout size,snout_size,IMPC_CSD_028_001
+31909,Activity (body position),activity_body_position_,IMPC_CSD_029_001
+31910,Tremor,tremor,IMPC_CSD_030_001
+31911,Transfer arousal,transfer_arousal,IMPC_CSD_031_001
+31912,Locomotor activity,locomotor_activity,IMPC_CSD_032_001
+31913,Gait,gait,IMPC_CSD_033_001
+31914,Tail elevation,tail_elevation,IMPC_CSD_034_001
 31915,Touch escape,touch_escape,IMPC_CSD_035_001
+31916,Startle response,startle_response,IMPC_CSD_036_001
+31917,Unexpected behaviors,unexpected_behaviors,IMPC_CSD_037_001
+31918,Trunk curl,trunk_curl,IMPC_CSD_038_001
+31919,Limb grasp,limb_grasp,IMPC_CSD_039_001
+31920,Forelimb digit - size,forelimb_digit_size,IMPC_CSD_046_001
+31921,Hindlimb digit - size,hindlimb_digit_size,IMPC_CSD_047_001
+31922,Skin color - whole body,skin_color_whole_body,IMPC_CSD_056_001
+31923,Skin color - snout,skin_color_snout,IMPC_CSD_057_001
+31924,Skin color - ear,skin_color_ear,IMPC_CSD_058_001
+31925,Skin color - front paws,skin_color_front_paws,IMPC_CSD_059_001
+31926,Skin color - back paws,skin_color_back_paws,IMPC_CSD_060_001
+31927,Skin color - tail,skin_color_tail,IMPC_CSD_061_001
+31928,Skin texture - whole body,skin_texture_whole_body,IMPC_CSD_062_001
+31929,Skin texture - snout,skin_texture_snout,IMPC_CSD_063_001
+31930,Skin texture - ear,skin_texture_ear,IMPC_CSD_064_001
+31931,Skin texture - front paws,skin_texture_front_paws,IMPC_CSD_065_001
+31932,Skin texture - back paws,skin_texture_back_paws,IMPC_CSD_066_001
+31933,Skin texture - tail,skin_texture_tail,IMPC_CSD_067_001
+31934,Teeth presence,teeth_presence,IMPC_CSD_068_001
+31935,Upper teeth appearance,upper_teeth_appearance,IMPC_CSD_069_001
+31936,Lower teeth appearance,lower_teeth_appearance,IMPC_CSD_070_001
+31937,Genitalia - presence,genitalia_presence,IMPC_CSD_071_001
+31938,Genitalia - size,genitalia_size,IMPC_CSD_072_001
+31939,Genitalia - morphology,genitalia_morphology,IMPC_CSD_073_001
+31940,Mouth morphology,mouth_morphology,IMPC_CSD_074_001
+31941,Upper lip morphology,upper_lip_morphology,IMPC_CSD_075_001
+31942,Lower lip morphology,lower_lip_morphology,IMPC_CSD_076_001
+31943,Contact righting,contact_righting,IMPC_CSD_077_001
+31944,Vocalization,vocalization,IMPC_CSD_078_001
+31945,Aggression,aggression,IMPC_CSD_079_001
+31946,Head bobbing,head_bobbing,IMPC_CSD_080_001
+31947,Experimenter ID,,IMPC_CSD_081_001
+31948,Location of test,location_of_test,IMPC_CSD_082_001
+31949,Number of animals in cage,number_of_animals,IMPC_CSD_083_001
+31950,Number of days since cage changed,,IMPC_CSD_084_001
+31951,Images,,IMPC_CSD_085_001
+31952,Size of squares in arena,,IMPC_CSD_086_001
+31953,Comments (in English),General comments in English,IMPC_CSD_087_001
+31954,Forepaw - size,forepaw_size,IMPC_CSD_040_002
+31955,Hindpaw - size,hindpaw_size,IMPC_CSD_041_002
+31956,Forepaw - shape,forepaw_shape,IMPC_CSD_042_002
+31957,Hindpaw - shape,hindpaw_shape,IMPC_CSD_043_002
+31958,Forelimb digit - number,forelimb_digit_number,IMPC_CSD_044_002
+31959,Hindlimb digit - number,hindlimb_digit_number,IMPC_CSD_045_002
+31960,Forelimb digit - shape,forelimb_digit_shape,IMPC_CSD_048_002
+31961,Hindlimb digit - shape,hindlimb_digit_shape,IMPC_CSD_049_002
+31962,Forelimb nail - number,forelimb_nail_number,IMPC_CSD_050_002
+31963,Hindlimb nail - number,hindlimb_nail_number,IMPC_CSD_051_002
+31964,Hindlimb nail - length,hindlimb_nail_length,IMPC_CSD_053_002
+31965,Forelimb nail - length,forelimb_nail_length,IMPC_CSD_052_002
+31966,Forelimb nail - shape,forelimb_nail_shape,IMPC_CSD_054_002
+31967,Hindlimb nail - shape,hindlimb_nail_shape,IMPC_CSD_055_002
+40745,Embryo reconstruction,,IMPC_EMO_001_001
+40746,Experimenter ID,NA,IMPC_EMO_002_001
+40747,Equipment ID,NA,IMPC_EMO_003_001
+40748,Equipment Manufacturer,NA,IMPC_EMO_004_001
+40749,Equipment Model,NA,IMPC_EMO_005_001
+40750,Equipment Version,NA,IMPC_EMO_006_001
+40751,Image Pixel Size,NA,IMPC_EMO_007_001
+40752,E14.5-E15.5 MicroCT Preparation protocol,,IMPC_EMO_008_001
+40753,Object to Source,NA,IMPC_EMO_009_001
+40754,Camera to Source,NA,IMPC_EMO_010_001
+40755,Date equipment last calibrated,NA,IMPC_EMO_011_001
+40756,Date of Sacrifice,NA,IMPC_EMO_012_001
+40757,Date Preparation Finished,NA,IMPC_EMO_013_001
+40758,Date of Scan,NA,IMPC_EMO_014_001
+40759,Source Voltage,NA,IMPC_EMO_015_001
+40760,Source Current,NA,IMPC_EMO_016_001
 40761,Screenshots,,IMPC_EMO_017_001
 67929,Spleen weight,,IMPC_IMM_001_002
 67930,Live leukocytes (Panel A) -  % of total events,,IMPC_IMM_002_002
@@ -2795,7 +3603,28 @@ impcParameterOrigId,name,description,parameterId
 68218,Panel B additional marker 5 fluorochrome,,IMPC_IMM_326_001
 68219,Panel B additional marker 5 RRID,,IMPC_IMM_327_001
 92272,Analysis results file,A csv file with the analysis results for the mutant line,IMPC_IMM_328_001
+21861,Insulin,insulin,IMPC_INS_001_001
+21862,Type of kit,type_of_kit,IMPC_INS_002_001
+21863,Kit manufacturer,kit_manufacturer,IMPC_INS_003_001
+21864,Kit lot number,kit_lot_number,IMPC_INS_004_001
+21865,Equipment ID,equipment_id,IMPC_INS_005_001
+21866,Equipment manufacturer,equipment_manufacturer,IMPC_INS_006_001
+21867,Equipment model,equipment_model,IMPC_INS_007_001
+21868,Blood collection tubes,blood_collection_tubes,IMPC_INS_008_001
+21869,Anesthesia used for blood collection,anesthesia_used_for_blood_collection,IMPC_INS_009_001
+21870,Method of blood collection,method_of_blood_collection,IMPC_INS_010_001
+21871,Anticoagulant,anticoagulant,IMPC_INS_011_001
+21872,Date and time of blood collection,date_and_time_of_blood_collection,IMPC_INS_012_001
 21873,Date of measurement,date_of_measurement,IMPC_INS_013_001
+21874,Sample status,sample_status,IMPC_INS_014_001
+21875,Samples kept on ice between collection and analysis,samples_kept_on_ice_between_collection_and_analysis,IMPC_INS_015_001
+21876,Sample dilution,sample_dilution,IMPC_INS_016_001
+21877,Replicates,replicates,IMPC_INS_017_001
+21878,ID of blood collection SOP,id_of_blood_collection_sop,IMPC_INS_018_001
+21879,Hemolysis status,hemolysis_status,IMPC_INS_019_001
+21880,Blood collection experimenter ID,blood_collection_experimenter_id,IMPC_INS_020_001
+21881,Blood analysis experimenter ID,blood_analysis_experimenter_id,IMPC_INS_021_001
+21882,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_INS_022_001
 32643,Embryo,,IMPC_ELZ_001_001
 32644,Head,,IMPC_ELZ_002_001
 32645,Forelimb,,IMPC_ELZ_003_001
@@ -2888,6 +3717,23 @@ impcParameterOrigId,name,description,parameterId
 32732,Date of image capture,,IMPC_ELZ_091_001
 32733,Hindbrain,NA,IMPC_ELZ_092_001
 32734,Placenta,NA,IMPC_ELZ_093_001
+40931,Embryo reconstruction,,IMPC_EMA_001_001
+40932,Experimenter ID,NA,IMPC_EMA_002_001
+40933,Equipment ID,NA,IMPC_EMA_003_001
+40934,Equipment Manufacturer,NA,IMPC_EMA_004_001
+40935,Equipment Model,NA,IMPC_EMA_005_001
+40936,Equipment Version,NA,IMPC_EMA_006_001
+40937,Image Pixel Size,NA,IMPC_EMA_007_001
+40938,E18.5 MicroCT Preparation protocol,NA,IMPC_EMA_008_001
+40939,Date equipment last calibrated,NA,IMPC_EMA_009_001
+40940,Date of Sacrifice,NA,IMPC_EMA_010_001
+40941,Date Preparation Finished,NA,IMPC_EMA_011_001
+40942,Date of Scan,NA,IMPC_EMA_012_001
+40943,Source Voltage,NA,IMPC_EMA_013_001
+40944,Source Current,NA,IMPC_EMA_014_001
+40945,Object to Source,NA,IMPC_EMA_015_001
+40946,Camera to Source,NA,IMPC_EMA_016_001
+40947,Screenshots,,IMPC_EMA_017_001
 22110,Brain,brain,IMPC_PAT_001_001
 22111,Eye with optic nerve,eye_with_optic_nerve,IMPC_PAT_002_001
 22112,Spinal cord,spinal_cord,IMPC_PAT_003_001
@@ -2938,19 +3784,26 @@ impcParameterOrigId,name,description,parameterId
 33537,Stage of the pipeline(s) - Start Week,stage_of_the_pipeline_s_start_week,IMPC_HOU_006_001
 33538,Stage of the pipeline(s) - End Week,stage_of_the_pipeline_s_end_week,IMPC_HOU_007_001
 33539,Procedure IDs associated with this block,procedure_ids_associated_with_this_stage_of_the_pipeline_s,IMPC_HOU_008_001
+33540,Housing - temperature regulated,housing_temperature_regulated,IMPC_HOU_009_001
 33541,Housing - temperature range - Minimum,housing_temperature_range_minimum,IMPC_HOU_010_001
 33542,Housing - temperature range - Maximum,housing_temperature_range_maximum,IMPC_HOU_011_001
+33543,Housing - relative humidity regulated,housing_relative_humidity_regulated,IMPC_HOU_012_001
 33544,Housing - relative humidity range - Minimum,housing_relative_humidity_range_minimum,IMPC_HOU_013_001
 33545,Housing - relative humidity range - Maximum,housing_relative_humidity_range_maximum,IMPC_HOU_014_001
+33546,Housing - ventilation managed,housing_ventilation_managed,IMPC_HOU_015_001
 33547,Housing - air changes per hour in the room - Minimum,housing_air_changes_per_hour_in_the_room_minimum,IMPC_HOU_016_001
 33548,Housing - air changes per hour in the room - Maximum,housing_air_changes_per_hour_in_the_room_maximum,IMPC_HOU_017_001
 33549,Housing - air changes per hour in the room - Units,housing_air_changes_per_hour_in_the_room_units,IMPC_HOU_018_001
+33550,Housing - IVC ventilation,housing_ivc_ventilation,IMPC_HOU_019_001
 33551,Housing - air changes per hour in the IVC unit - Minimum,housing_air_changes_per_hour_in_the_ivc_unit_minimum,IMPC_HOU_020_001
 33552,Housing - air changes per hour in the IVC unit - Maximum,housing_air_changes_per_hour_in_the_ivc_unit_maximum,IMPC_HOU_021_001
 33553,Housing - air changes per hour in the IVC unit - Units,housing_air_changes_per_hour_in_the_ivc_unit_units,IMPC_HOU_022_001
+33554,Housing - light source,housing_light_source,IMPC_HOU_023_001
 33555,Housing - can you quantify the light intensity range experienced,housing_can_you_quantify_the_light_intensity_range_experienced,IMPC_HOU_024_001
 33556,Housing - light intensity range - Minimum,housing_light_intensity_range_minimum,IMPC_HOU_025_001
 33557,Housing - light intensity range - Maximum,housing_light_intensity_range_maximum,IMPC_HOU_026_001
+33558,Housing - time lights switched on,housing_time_lights_switched_on,IMPC_HOU_027_001
+33559,Housing - time lights switched off,housing_time_lights_switched_off,IMPC_HOU_028_001
 33560,Housing - cage manufacturer and racking system,housing_cage_manufacturer_and_racking_system,IMPC_HOU_029_001
 33561,Housing - cage dimensions - Height,housing_cage_dimensions_height,IMPC_HOU_030_001
 33562,Housing - cage dimensions - Length,housing_cage_dimensions_length,IMPC_HOU_031_001
@@ -2958,9 +3811,12 @@ impcParameterOrigId,name,description,parameterId
 33564,Housing - animals per cage - Minimum,housing_animals_per_cage_minimum,IMPC_HOU_033_001
 33565,Housing - animals per cage - Maximum,housing_animals_per_cage_maximum,IMPC_HOU_034_001
 33566,Housing - bedding type,housing_bedding_type,IMPC_HOU_035_001
+33567,Housing - bedding pre-treatment,housing_bedding_pre_treatment,IMPC_HOU_036_001
 33568,Housing - cage enrichment,housing_cage_enrichment,IMPC_HOU_037_001
+33569,Housing - frequency of cage cleaning,housing_frequency_of_cage_cleaning,IMPC_HOU_038_001
 33570,Housing - frequency of handling,housing_frequency_of_handling,IMPC_HOU_039_001
 33571,Nutrition - supplier and product ID of diet,nutrition_supplier_and_product_id_of_diet,IMPC_HOU_040_001
+33572,Nutrition - diet type,nutrition_diet_type,IMPC_HOU_041_001
 33573,Nutrition - do you know the composition of the diet (average based on mass),nutrition_do_you_know_the_composition_of_the_diet_average_based_on_mass,IMPC_HOU_042_001
 33574,Nutrition - average composition (based on mass) - Carbohydrate,nutrition_average_composition_based_on_mass_carbohydrate,IMPC_HOU_043_001
 33575,Nutrition - average composition (based on mass) - Fat,nutrition_average_composition_based_on_mass_fat,IMPC_HOU_044_001
@@ -2969,8 +3825,13 @@ impcParameterOrigId,name,description,parameterId
 33578,Nutrition - average composition (based on calorific content) - Carbohydrate,nutrition_average_composition_based_on_calorific_content_carbohydrate,IMPC_HOU_047_001
 33579,Nutrition - average composition (based on calorific content) - Fat,nutrition_average_composition_based_on_calorific_content_fat,IMPC_HOU_048_001
 33580,Nutrition - average composition (based on calorific content) - Protein,nutrition_average_composition_based_on_calorific_content_protein,IMPC_HOU_049_001
+33581,Nutrition - feeding regime (excluding fasting periods),nutrition_feeding_regime_excluding_fasting_periods,IMPC_HOU_050_001
 33582,Nutrition - source of lipids,nutrition_source_of_lipids,IMPC_HOU_051_001
+33583,Water - quality monitored,water_quality_monitored,IMPC_HOU_052_001
 33584,Water - pre-treatment,water_pre_treatment,IMPC_HOU_053_001
+33585,Water - schedule (quantity),water_schedule_quantity,IMPC_HOU_054_001
+33586,Water - supply method,water_supply_method,IMPC_HOU_055_001
+33587,Microbiological status - status of your centre,microbiological_status_status_of_your_centre,IMPC_HOU_056_001
 33588,Microbiological status - method used to protect the status,microbiological_status_method_used_to_protect_the_status,IMPC_HOU_057_001
 33589,Microbiological status - closed barrier detail,microbiological_status_closed_barrier_detail,IMPC_HOU_058_001
 33590,Microbiological status - quarantine method,microbiological_status_quarantine_method,IMPC_HOU_059_001
@@ -2982,6 +3843,44 @@ impcParameterOrigId,name,description,parameterId
 33596,Microbiological status - pathogens your unit is positive for,microbiological_status_pathogens_your_unit_is_positive_for,IMPC_HOU_065_001
 33597,Nutrition - do you know the source of lipids,,IMPC_HOU_066_001
 33598,Block descriptor,NA,IMPC_HOU_067_001
+41404,Body weight before experiment,body_weight_before_experiment,IMPC_CAL_001_001
+41405,Body weight after experiment,body_weight_after_experiment,IMPC_CAL_002_001
+41406,Oxygen consumption,oxygen_consumption,IMPC_CAL_003_001
+41407,Carbon dioxide production,carbon_dioxide_production,IMPC_CAL_004_001
+41408,Heat production (metabolic rate),heat_production_metabolic_rate_,IMPC_CAL_005_001
+41409,Ambulatory activity  (no. of beam cuts),ambulatory_activity_no_of_beam_cuts_,IMPC_CAL_006_001
+41410,Total activity  (no. of fine movement + no. of beam cuts),total_activity_no_of_fine_movement_no_of_beam_cuts_,IMPC_CAL_007_001
+41411,Total food intake,total_food_intake,IMPC_CAL_008_001
+41412,Cumulative food intake,cumulative_food_intake,IMPC_CAL_009_001
+41413,Acclimation to respirometry cages,acclimation_to_respirometry_cages,IMPC_CAL_012_001
+41414,Duration of test,duration_of_test,IMPC_CAL_013_001
+41415,Equipment ID,equipment_name,IMPC_CAL_014_001
+41416,Equipment manufacturer,equipment_manufacturer,IMPC_CAL_015_001
+41417,Equipment model,equipment,IMPC_CAL_016_001
+41418,Respiratory Exchange Ratio,respiratory_exchange_ratio,IMPC_CAL_017_001
+41419,Experimenter ID,,IMPC_CAL_018_001
+41420,Date equipment last calibrated,,IMPC_CAL_019_001
+41421,Total water intake,,IMPC_CAL_021_001
+41422,Cumulative water intake,,IMPC_CAL_022_001
+41423,Room temperature max,,IMPC_CAL_023_001
+41424,Room temperature min,,IMPC_CAL_024_001
+41425,Chamber temperature min,,IMPC_CAL_025_001
+41426,Chamber temperature max,,IMPC_CAL_026_001
+41427,Outer dimension of cage,(L cm) x  (W cm) x  (H cm),IMPC_CAL_027_001
+41428,Inner dimension of cage,(L cm) x  (W cm) x  (H cm),IMPC_CAL_028_001
+41429,Height from platform to lid assembly,,IMPC_CAL_029_001
+41430,Available space for mouse,(L cm) x  (W cm) x  (H cm),IMPC_CAL_030_001
+41431,Infrared beam setting on X axis,Orizontal activity: locomotion N beams with L cm spacing H cm above platform,IMPC_CAL_031_001
+41432,Infrared beam setting on Y axis,Orizontal activity: locomotion N beams with L cm spacing H cm above platform,IMPC_CAL_032_001
+41433,Infrared beam setting on Z axis,Vertical activity: rearing/jumping N beams with L cm spacing H cm above platform.,IMPC_CAL_033_001
+41434,Beam strip placement on exterior of chamber,,IMPC_CAL_034_001
+41435,Lightbeam wavelength,,IMPC_CAL_035_001
+41436,Scanning rate,,IMPC_CAL_036_001
+41437,Refractory period,,IMPC_CAL_037_001
+41438,Presence of bedding into the cage,,IMPC_CAL_038_001
+41439,Igloo in cage,,IMPC_CAL_039_001
+41440,Calibration method,NA,IMPC_CAL_040_001
+41441,Acclimation period,NA,IMPC_CAL_041_001
 41442,Time of dark cycle start,The starting datetime of the dark cycle. E.g. 2013-02-28T06:25:00-08:00+01 or 2013-02-28T06:25:00Z,IMPC_CAL_010_003
 41443,Time of dark cycle end,The ending time of the dark cycle. E.g. 2013-02-28T06:25:00-08:00+01 or 2013-02-28T06:25:00Z,IMPC_CAL_020_003
 41444,Respiratory Exchange Ratio series,NA,IMPC_CAL_042_001
@@ -3220,6 +4119,54 @@ impcParameterOrigId,name,description,parameterId
 22707,Tongue,NA,IMPC_BLK_054_001
 22708,Sciatic nerve,NA,IMPC_BLK_055_001
 22709,Bone,NA,IMPC_BLK_056_001
+42223,Alive,alive,IMPC_GEL_001_001
+42224,Scored,scored,IMPC_GEL_002_001
+42225,Cardiovascular System,cardiovascular_system,IMPC_GEL_003_001
+42226,Cardiovascular Development,cardiovascular_development,IMPC_GEL_004_001
+42227,Vascular Development,vascular_development,IMPC_GEL_005_001
+42228,Pericardium Morphology,pericardium_morphology,IMPC_GEL_006_001
+42229,Embryogenesis Phenotype,embryogenesis_phenotype,IMPC_GEL_009_001
+42230,Abnormal Gastrulation,abnormal_gastrulation,IMPC_GEL_010_001
+42231,Embryo turning,embryo_turning,IMPC_GEL_011_001
+42232,Extraembryonic tissue morphology,extraembryonic_tissue_morphology,IMPC_GEL_013_001
+42233,Allantois Morphology,allantois_morphology,IMPC_GEL_014_001
+42234,Vitelline vasculature morphology,vitelline_vasculature_morphology,IMPC_GEL_015_001
+42235,Vitelline vein morphology,vitelline_vein_morphology,IMPC_GEL_016_001
+42236,Visceral yolk sac morphology,visceral_yolk_sac_morphology,IMPC_GEL_018_001
+42237,Chorioallantoic fusion,chorioallantoic_fusion,IMPC_GEL_019_001
+42238,Developmental Patterning,developmental_patterning,IMPC_GEL_020_001
+42239,Left-right axis patterning,left_right_axis_patterning,IMPC_GEL_021_001
+42240,Direction of heart looping,direction_of_heart_looping,IMPC_GEL_022_001
+42241,Somite development,somite_development,IMPC_GEL_023_001
+42242,Branchial arch morphology,branchial_arch_morphology,IMPC_GEL_024_001
+42243,Neural fold mophology,neural_fold_mophology,IMPC_GEL_025_001
+42244,Neural tube morphology/development,neural_tube_morphology_development,IMPC_GEL_026_001
+42245,Neural tube closure,neural_tube_closure,IMPC_GEL_027_001
+42246,Forebrain,forebrain,IMPC_GEL_028_001
+42247,Midbrain,midbrain,IMPC_GEL_029_001
+42248,Hindbrain,hindbrain,IMPC_GEL_030_001
+42249,Spinal cord,spinal_cord,IMPC_GEL_031_001
+42250,Embryo Size,embryo_size,IMPC_GEL_032_001
+42251,Tail bud morphology,tail_bud_morphology,IMPC_GEL_033_001
+42252,Integument,integument,IMPC_GEL_034_001
+42253,Skin Appearance,skin_appearance,IMPC_GEL_035_001
+42254,Limb Bud Morphology,limb_bud_morphology,IMPC_GEL_038_001
+42255,Vision/Eye,vision_eye,IMPC_GEL_039_001
+42256,Eye development,eye_development,IMPC_GEL_040_001
+42257,Hearing/Vestibular/Ear,hearing_vestibular_ear,IMPC_GEL_041_001
+42258,Otic vesicle morphology,otic_vesicle_morphology,IMPC_GEL_042_001
+42259,Comment on image,comment_on_image,IMPC_GEL_043_001
+42260,Images,images,IMPC_GEL_044_001
+42261,Experimenter ID,experimenter_id,IMPC_GEL_045_001
+42262,Equipment ID,equipment_id,IMPC_GEL_046_001
+42263,Equipment Manufacturer,equipment_manufacturer,IMPC_GEL_047_001
+42264,Equipment Model,equipment_model,IMPC_GEL_048_001
+42265,Fixative,fixative,IMPC_GEL_049_001
+42266,Time of Dissection,time_of_dissection,IMPC_GEL_050_001
+42267,Somite Stage,somite_stage,IMPC_GEL_051_001
+42268,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEL_052_001
+42269,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEL_053_001
+42270,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEL_054_001
 42271,Failure heart looping,failure_heart_looping,IMPC_GEL_007_002
 42272,Absent heartbeat,absent_heartbeat,IMPC_GEL_008_002
 42273,Incomplete embryo turning,incomplete_embryo_turning,IMPC_GEL_012_002
@@ -3227,7 +4174,76 @@ impcParameterOrigId,name,description,parameterId
 42275,Pallor,pallor,IMPC_GEL_036_002
 42276,Blebs,blebs,IMPC_GEL_037_002
 42277,Severely Dysmorphic,NA,IMPC_GEL_055_001
+35564,Response amplitude - BN,response_amplitude_bn,IMPC_ACS_001_001
+35565,Response amplitude - PP1,response_amplitude_pp1,IMPC_ACS_002_001
+35566,Response amplitude - PP2,response_amplitude_pp2,IMPC_ACS_003_001
+35567,Response amplitude - PP3,response_amplitude_pp3,IMPC_ACS_004_001
+35568,Response amplitude - PP4,response_amplitude_pp4,IMPC_ACS_005_001
+35569,Response amplitude - S,response_amplitude_s,IMPC_ACS_006_001
+35570,Response amplitude - PP1_S,response_amplitude_pp1_s,IMPC_ACS_007_001
+35571,Response amplitude - PP2_S,response_amplitude_pp2_s,IMPC_ACS_008_001
+35572,Response amplitude - PP3_S,response_amplitude_pp3_s,IMPC_ACS_009_001
+35573,Response amplitude - PP4_S,response_amplitude_pp4_s,IMPC_ACS_010_001
+35574,Light level in chamber,light_level_in_chamber,IMPC_ACS_011_001
+35575,Experimenter ID,experimenter,IMPC_ACS_014_001
+35576,Startle stimulus,startle_pulse,IMPC_ACS_015_001
+35577,Background noise,background_noise,IMPC_ACS_016_001
+35578,Pre-pulse stimulus 1,pre_pulse_stimulus_1,IMPC_ACS_017_001
+35579,Pre-pulse stimulus 2,pre_pulse_stimulus_2,IMPC_ACS_018_001
+35580,Pre-pulse stimulus 3,pre_pulse_stimulus_3,IMPC_ACS_019_001
+35581,Pre-pulse stimulus 4,pre_pulse_stimulus_4,IMPC_ACS_020_001
+35582,Inter-trial interval,inter_trial_interval,IMPC_ACS_021_001
+35583,Number of trials,number_of_trials,IMPC_ACS_022_001
+35584,In-chamber adapt time,in_chamber_adapt_time,IMPC_ACS_023_001
+35585,Stimulus order,stimulus_order,IMPC_ACS_024_001
+35586,Mouse chamber ID,mouse_chamber_id,IMPC_ACS_025_001
+35587,Equipment ID,equipment_name,IMPC_ACS_026_001
+35588,Equipment manufacturer,equipment_manufacturer,IMPC_ACS_027_001
+35589,Equipment model,equipment_model,IMPC_ACS_028_001
+35590,Software version,software_version,IMPC_ACS_029_001
+35591,Mouse chamber dimension,mouse_chamber_dimension,IMPC_ACS_030_001
+35592,Sound generator manufacturer,sound_generator,IMPC_ACS_031_001
+35593,Sound-proof box dimension,sound_proof_box_dimension,IMPC_ACS_032_001
+35594,% Pre-pulse inhibition - PPI1,_pre_pulse_inhibition_pp1,IMPC_ACS_033_001
+35595,% Pre-pulse inhibition - PPI2,_pre_pulse_inhibition_pp2,IMPC_ACS_034_001
+35596,% Pre-pulse inhibition - PPI3,_pre_pulse_inhibition_pp3,IMPC_ACS_035_001
+35597,% Pre-pulse inhibition - PPI4,_pre_pulse_inhibition_pp4,IMPC_ACS_036_001
+35598,% Pre-pulse inhibition - Global,_pre_pulse_inhibition_global,IMPC_ACS_037_001
+35599,Date equipment last calibrated,,IMPC_ACS_038_001
+35600,Inter PP-S stimulus interval,,IMPC_ACS_013_001
+35601,Sound generator model,,IMPC_ACS_039_001
 35602,Acoustic startle response measure,,IMPC_ACS_040_001
+42538,Pericardium Morphology,pericardium_morphology,IMPC_GEL_006_001
+42539,Embryo turning,embryo_turning,IMPC_GEL_011_001
+42540,Allantois Morphology,allantois_morphology,IMPC_GEL_014_001
+42541,Vitelline vasculature morphology,vitelline_vasculature_morphology,IMPC_GEL_015_001
+42542,Visceral yolk sac morphology,visceral_yolk_sac_morphology,IMPC_GEL_018_001
+42543,Chorioallantoic fusion,chorioallantoic_fusion,IMPC_GEL_019_001
+42544,Branchial arch morphology,branchial_arch_morphology,IMPC_GEL_024_001
+42545,Neural tube closure,neural_tube_closure,IMPC_GEL_027_001
+42546,Forebrain,forebrain,IMPC_GEL_028_001
+42547,Midbrain,midbrain,IMPC_GEL_029_001
+42548,Hindbrain,hindbrain,IMPC_GEL_030_001
+42549,Embryo Size,embryo_size,IMPC_GEL_032_001
+42550,Tail bud morphology,tail_bud_morphology,IMPC_GEL_033_001
+42551,Limb Bud Morphology,limb_bud_morphology,IMPC_GEL_038_001
+42552,Otic vesicle morphology,otic_vesicle_morphology,IMPC_GEL_042_001
+42553,Comment on image,comment_on_image,IMPC_GEL_043_001
+42554,Images,images,IMPC_GEL_044_001
+42555,Experimenter ID,experimenter_id,IMPC_GEL_045_001
+42556,Equipment ID,equipment_id,IMPC_GEL_046_001
+42557,Equipment Manufacturer,equipment_manufacturer,IMPC_GEL_047_001
+42558,Equipment Model,equipment_model,IMPC_GEL_048_001
+42559,Fixative,fixative,IMPC_GEL_049_001
+42560,Time of Dissection,time_of_dissection,IMPC_GEL_050_001
+42561,Somite Stage,somite_stage,IMPC_GEL_051_001
+42562,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEL_052_001
+42563,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEL_053_001
+42564,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEL_054_001
+42565,Pale yolk sac,pale_yolk_sac,IMPC_GEL_017_002
+42566,Pallor,pallor,IMPC_GEL_036_002
+42567,Blebs,blebs,IMPC_GEL_037_002
+42568,Severely Dysmorphic,NA,IMPC_GEL_055_001
 42569,Edema,NA,IMPC_GEL_056_001
 42570,Heart looping,NA,IMPC_GEL_057_001
 42571,Heart morphology,NA,IMPC_GEL_058_001
@@ -3239,6 +4255,184 @@ impcParameterOrigId,name,description,parameterId
 42577,Somite Morphology,NA,IMPC_GEL_064_001
 42578,Left-right axis patterning,NA,IMPC_GEL_065_001
 42579,Vascular morphology,NA,IMPC_GEL_066_001
+23608,Brain - MPATH diagnostic term,,IMPC_HIS_001_001
+23609,Brain - Free text diagnostic term,,IMPC_HIS_002_001
+23610,Brain - MPATH process term,NA,IMPC_HIS_003_001
+23611,Brain - Severity score,NA,IMPC_HIS_004_001
+23612,Brain - Descriptor PATO,NA,IMPC_HIS_005_001
+23613,Brain - Description,NA,IMPC_HIS_006_001
+23614,Eye with optic nerve - MPATH diagnostic term,NA,IMPC_HIS_007_001
+23615,Eye with optic nerve - Free text diagnostic term,NA,IMPC_HIS_008_001
+23616,Eye with optic nerve - MPATH process term,NA,IMPC_HIS_009_001
+23617,Eye with optic nerve - Severity score,NA,IMPC_HIS_010_001
+23618,Eye with optic nerve - Descriptor PATO,NA,IMPC_HIS_011_001
+23619,Eye with optic nerve - Description,NA,IMPC_HIS_012_001
+23620,Spinal cord - MPATH diagnostic term,NA,IMPC_HIS_013_001
+23621,Spinal cord - Free text diagnostic term,NA,IMPC_HIS_014_001
+23622,Spinal cord - MPATH process term,NA,IMPC_HIS_015_001
+23623,Spinal cord - Severity score,NA,IMPC_HIS_016_001
+23624,Spinal cord - Descriptor PATO,NA,IMPC_HIS_017_001
+23625,Spinal cord - Description,NA,IMPC_HIS_018_001
+23626,Thymus - MPATH diagnostic term,NA,IMPC_HIS_019_001
+23627,Thymus - Free text diagnostic term,NA,IMPC_HIS_020_001
+23628,Thymus - MPATH process term,NA,IMPC_HIS_021_001
+23629,Thymus - Severity score,NA,IMPC_HIS_022_001
+23630,Thymus - Descriptor PATO,NA,IMPC_HIS_023_001
+23631,Thymus - Description,NA,IMPC_HIS_024_001
+23632,Thyroid - MPATH diagnostic term,NA,IMPC_HIS_025_001
+23633,Thyroid - Free text diagnostic term,NA,IMPC_HIS_026_001
+23634,Thyroid - MPATH process term,NA,IMPC_HIS_027_001
+23635,Thyroid - Severity score,NA,IMPC_HIS_028_001
+23636,Thyroid - Descriptor PATO,NA,IMPC_HIS_029_001
+23637,Thyroid - Description,NA,IMPC_HIS_030_001
+23638,Heart - MPATH diagnostic term,NA,IMPC_HIS_031_001
+23639,Heart - Free text diagnostic term,NA,IMPC_HIS_032_001
+23640,Heart - MPATH process term,NA,IMPC_HIS_033_001
+23641,Heart - Severity score,NA,IMPC_HIS_034_001
+23642,Heart - Descriptor PATO,NA,IMPC_HIS_035_001
+23643,Heart - Description,NA,IMPC_HIS_036_001
+23644,Trachea - MPATH diagnostic term,NA,IMPC_HIS_037_001
+23645,Trachea - Free text diagnostic term,NA,IMPC_HIS_038_001
+23646,Trachea - MPATH process term,NA,IMPC_HIS_039_001
+23647,Trachea - Severity score,NA,IMPC_HIS_040_001
+23648,Trachea - Descriptor PATO,NA,IMPC_HIS_041_001
+23649,Trachea - Description,NA,IMPC_HIS_042_001
+23650,Esophagus - MPATH diagnostic term,NA,IMPC_HIS_043_001
+23651,Esophagus - Free text diagnostic term,NA,IMPC_HIS_044_001
+23652,Esophagus - MPATH process term,NA,IMPC_HIS_045_001
+23653,Esophagus - Severity score,NA,IMPC_HIS_046_001
+23654,Esophagus - Descriptor PATO,NA,IMPC_HIS_047_001
+23655,Esophagus - Description,NA,IMPC_HIS_048_001
+23656,Lung - MPATH diagnostic term,NA,IMPC_HIS_049_001
+23657,Lung - Free text diagnostic term,NA,IMPC_HIS_050_001
+23658,Lung - MPATH process term,NA,IMPC_HIS_051_001
+23659,Lung - Severity score,NA,IMPC_HIS_052_001
+23660,Lung - Descriptor PATO,NA,IMPC_HIS_053_001
+23661,Lung - Description,NA,IMPC_HIS_054_001
+23662,Liver - MPATH diagnostic term,NA,IMPC_HIS_055_001
+23663,Liver - Free text diagnostic term,NA,IMPC_HIS_056_001
+23664,Liver - MPATH process term,NA,IMPC_HIS_057_001
+23665,Liver - Severity score,NA,IMPC_HIS_058_001
+23666,Liver - Descriptor PATO,NA,IMPC_HIS_059_001
+23667,Liver - Description,NA,IMPC_HIS_060_001
+23668,Gall bladder - MPATH diagnostic term,NA,IMPC_HIS_061_001
+23669,Gall bladder - Free text diagnostic term,NA,IMPC_HIS_062_001
+23670,Gall bladder - MPATH process term,NA,IMPC_HIS_063_001
+23671,Gall bladder - Severity score,NA,IMPC_HIS_064_001
+23672,Gall bladder - Descriptor PATO,NA,IMPC_HIS_065_001
+23673,Gall bladder - Description,NA,IMPC_HIS_066_001
+23674,Stomach - MPATH diagnostic term,NA,IMPC_HIS_067_001
+23675,Stomach - Free text diagnostic term,NA,IMPC_HIS_068_001
+23676,Stomach - MPATH process term,NA,IMPC_HIS_069_001
+23677,Stomach - Severity score,NA,IMPC_HIS_070_001
+23678,Stomach - Descriptor PATO,NA,IMPC_HIS_071_001
+23679,Stomach - Description,NA,IMPC_HIS_072_001
+23680,Small intestine - MPATH diagnostic term,NA,IMPC_HIS_073_001
+23681,Small intestine - Free text diagnostic term,NA,IMPC_HIS_074_001
+23682,Small intestine - MPATH process term,NA,IMPC_HIS_075_001
+23683,Small intestine - Severity score,NA,IMPC_HIS_076_001
+23684,Small intestine - Descriptor PATO,NA,IMPC_HIS_077_001
+23685,Small intestine - Description,NA,IMPC_HIS_078_001
+23686,Large intestine - MPATH diagnostic term,NA,IMPC_HIS_079_001
+23687,Large intestine - Free text diagnostic term,NA,IMPC_HIS_080_001
+23688,Large intestine - MPATH process term,NA,IMPC_HIS_081_001
+23689,Large intestine - Severity score,NA,IMPC_HIS_082_001
+23690,Large intestine - Descriptor PATO,NA,IMPC_HIS_083_001
+23691,Large intestine - Description,NA,IMPC_HIS_084_001
+23692,Pancreas - MPATH diagnostic term,NA,IMPC_HIS_085_001
+23693,Pancreas - Free text diagnostic term,NA,IMPC_HIS_086_001
+23694,Pancreas - MPATH process term,NA,IMPC_HIS_087_001
+23695,Pancreas - Severity score,NA,IMPC_HIS_088_001
+23696,Pancreas - Descriptor PATO,NA,IMPC_HIS_089_001
+23697,Pancreas - Description,NA,IMPC_HIS_090_001
+23698,Spleen - MPATH diagnostic term,NA,IMPC_HIS_091_001
+23699,Spleen - Free text diagnostic term,NA,IMPC_HIS_092_001
+23700,Spleen - MPATH process term,NA,IMPC_HIS_093_001
+23701,Spleen - Severity score,NA,IMPC_HIS_094_001
+23702,Spleen - Descriptor PATO,NA,IMPC_HIS_095_001
+23703,Spleen - Description,NA,IMPC_HIS_096_001
+23704,Kidney - MPATH diagnostic term,NA,IMPC_HIS_097_001
+23705,Kidney - Free text diagnostic term,NA,IMPC_HIS_098_001
+23706,Kidney - MPATH process term,NA,IMPC_HIS_099_001
+23707,Kidney - Severity score,NA,IMPC_HIS_100_001
+23708,Kidney - Descriptor PATO,NA,IMPC_HIS_101_001
+23709,Kidney - Description,NA,IMPC_HIS_102_001
+23710,Adrenal gland - MPATH diagnostic term,NA,IMPC_HIS_103_001
+23711,Adrenal gland - Free text diagnostic term,NA,IMPC_HIS_104_001
+23712,Adrenal gland - MPATH process term,NA,IMPC_HIS_105_001
+23713,Adrenal gland - Severity score,NA,IMPC_HIS_106_001
+23714,Adrenal gland - Descriptor PATO,NA,IMPC_HIS_107_001
+23715,Adrenal gland - Description,NA,IMPC_HIS_108_001
+23716,Mammary gland - MPATH diagnostic term,NA,IMPC_HIS_109_001
+23717,Mammary gland - Free text diagnostic term,NA,IMPC_HIS_110_001
+23718,Mammary gland - MPATH process term,NA,IMPC_HIS_111_001
+23719,Mammary gland - Severity score,NA,IMPC_HIS_112_001
+23720,Mammary gland - Descriptor PATO,NA,IMPC_HIS_113_001
+23721,Mammary gland - Description,NA,IMPC_HIS_114_001
+23722,Lymph node - MPATH diagnostic term,NA,IMPC_HIS_115_001
+23723,Lymph node - Free text diagnostic term,NA,IMPC_HIS_116_001
+23724,Lymph node - MPATH process term,NA,IMPC_HIS_117_001
+23725,Lymph node - Severity score,NA,IMPC_HIS_118_001
+23726,Lymph node - Descriptor PATO,NA,IMPC_HIS_119_001
+23727,Lymph node - Description,NA,IMPC_HIS_120_001
+23728,Skin - MPATH diagnostic term,NA,IMPC_HIS_121_001
+23729,Skin - Free text diagnostic term,NA,IMPC_HIS_122_001
+23730,Skin - MPATH process term,NA,IMPC_HIS_123_001
+23731,Skin - Severity score,NA,IMPC_HIS_124_001
+23732,Skin - Descriptor PATO,NA,IMPC_HIS_125_001
+23733,Skin - Description,NA,IMPC_HIS_126_001
+23734,Skeletal muscle - MPATH diagnostic term,NA,IMPC_HIS_127_001
+23735,Skeletal muscle - Free text diagnostic term,NA,IMPC_HIS_128_001
+23736,Skeletal muscle - MPATH process term,NA,IMPC_HIS_129_001
+23737,Skeletal muscle - Severity score,NA,IMPC_HIS_130_001
+23738,Skeletal muscle - Descriptor PATO,NA,IMPC_HIS_131_001
+23739,Skeletal muscle - Description,NA,IMPC_HIS_132_001
+23740,Urinary bladder - MPATH diagnostic term,NA,IMPC_HIS_133_001
+23741,Urinary bladder - Free text diagnostic term,NA,IMPC_HIS_134_001
+23742,Urinary bladder - MPATH process term,NA,IMPC_HIS_135_001
+23743,Urinary bladder - Severity score,NA,IMPC_HIS_136_001
+23744,Urinary bladder - Descriptor PATO,NA,IMPC_HIS_137_001
+23745,Urinary bladder - Description,NA,IMPC_HIS_138_001
+23746,Testes - MPATH diagnostic term,NA,IMPC_HIS_139_001
+23747,Testes - Free text diagnostic term,NA,IMPC_HIS_140_001
+23748,Testes - MPATH process term,NA,IMPC_HIS_141_001
+23749,Testes - Severity score,NA,IMPC_HIS_142_001
+23750,Testes - Descriptor PATO,NA,IMPC_HIS_143_001
+23751,Testes - Description,NA,IMPC_HIS_144_001
+23752,Epididymis - MPATH diagnostic term,NA,IMPC_HIS_145_001
+23753,Epididymis - Free text diagnostic term,NA,IMPC_HIS_146_001
+23754,Epididymis - MPATH process term,NA,IMPC_HIS_147_001
+23755,Epididymis - Severity score,NA,IMPC_HIS_148_001
+23756,Epididymis - Descriptor PATO,NA,IMPC_HIS_149_001
+23757,Epididymis - Description,NA,IMPC_HIS_150_001
+23758,Prostate - MPATH diagnostic term,NA,IMPC_HIS_151_001
+23759,Prostate - Free text diagnostic term,NA,IMPC_HIS_152_001
+23760,Prostate - MPATH process term,NA,IMPC_HIS_153_001
+23761,Prostate - Severity score,NA,IMPC_HIS_154_001
+23762,Prostate - Descriptor PATO,NA,IMPC_HIS_155_001
+23763,Prostate - Description,NA,IMPC_HIS_156_001
+23764,Seminal vesicle - MPATH diagnostic term,NA,IMPC_HIS_157_001
+23765,Seminal vesicle - Free text diagnostic term,NA,IMPC_HIS_158_001
+23766,Seminal vesicle - MPATH process term,NA,IMPC_HIS_159_001
+23767,Seminal vesicle - Severity score,NA,IMPC_HIS_160_001
+23768,Seminal vesicle - Descriptor PATO,NA,IMPC_HIS_161_001
+23769,Seminal vesicle - Description,NA,IMPC_HIS_162_001
+23770,Ovary - MPATH diagnostic term,NA,IMPC_HIS_163_001
+23771,Ovary - Free text diagnostic term,NA,IMPC_HIS_164_001
+23772,Ovary - MPATH process term,NA,IMPC_HIS_165_001
+23773,Ovary - Severity score,NA,IMPC_HIS_166_001
+23774,Ovary - Descriptor PATO,NA,IMPC_HIS_167_001
+23775,Ovary - Description,NA,IMPC_HIS_168_001
+23776,Uterus - MPATH diagnostic term,NA,IMPC_HIS_169_001
+23777,Uterus - Free text diagnostic term,NA,IMPC_HIS_170_001
+23778,Uterus - MPATH process term,NA,IMPC_HIS_171_001
+23779,Uterus - Severity score,NA,IMPC_HIS_172_001
+23780,Uterus - Descriptor PATO,NA,IMPC_HIS_173_001
+23781,Uterus - Description,NA,IMPC_HIS_174_001
+23782,Stain,,IMPC_HIS_175_001
+23783,Section thickness,,IMPC_HIS_176_001
+23784,Images,,IMPC_HIS_177_001
+23785,Severity maximum score,,IMPC_HIS_178_001
 23786,Brain - Significance score,NA,IMPC_HIS_179_001
 23787,Eye with optic nerve - Significance score,NA,IMPC_HIS_180_001
 23788,Spinal cord - Significance score,NA,IMPC_HIS_181_001
@@ -3268,12 +4462,155 @@ impcParameterOrigId,name,description,parameterId
 23812,Seminal vesicle - Significance score,NA,IMPC_HIS_205_001
 23813,Ovary - Significance score,NA,IMPC_HIS_206_001
 23814,Uterus - Significance score,NA,IMPC_HIS_207_001
+23815,Experimenter ID,NA,IMPC_HIS_208_001
+23816,Salivary gland - MPATH diagnostic term,NA,IMPC_HIS_209_001
+23817,Salivary gland - Free text diagnostic term,NA,IMPC_HIS_210_001
+23818,Salivary gland - MPATH process term,NA,IMPC_HIS_211_001
+23819,Salivary gland - Severity score,NA,IMPC_HIS_212_001
+23820,Salivary gland - Descriptor PATO,NA,IMPC_HIS_213_001
+23821,Salivary gland - Description,NA,IMPC_HIS_214_001
+23822,Salivary gland - Significance score,NA,IMPC_HIS_215_001
+23823,Sternum - MPATH diagnostic term,NA,IMPC_HIS_216_001
+23824,Sternum - Free text diagnostic term,NA,IMPC_HIS_217_001
+23825,Sternum - MPATH process term,NA,IMPC_HIS_218_001
+23826,Sternum - Severity score,NA,IMPC_HIS_219_001
+23827,Sternum - Descriptor PATO,NA,IMPC_HIS_220_001
+23828,Sternum - Description,NA,IMPC_HIS_221_001
+23829,Sternum - Significance score,,IMPC_HIS_222_001
+23830,Femur - MPATH diagnostic term,NA,IMPC_HIS_223_001
+23831,Femur - Free text diagnostic term,NA,IMPC_HIS_224_001
+23832,Femur - MPATH process term,NA,IMPC_HIS_225_001
+23833,Femur - Severity score,NA,IMPC_HIS_226_001
+23834,Femur - Descriptor PATO,NA,IMPC_HIS_227_001
+23835,Femur - Description,NA,IMPC_HIS_228_001
+23836,Femur - Significance score,NA,IMPC_HIS_229_001
+23837,Bone marrow - MPATH diagnostic term,NA,IMPC_HIS_230_001
+23838,Bone marrow - Free text diagnostic term,NA,IMPC_HIS_231_001
+23839,Bone marrow - MPATH process term,NA,IMPC_HIS_232_001
+23840,Bone marrow - Severity score,NA,IMPC_HIS_233_001
+23841,Bone marrow - Descriptor PATO,NA,IMPC_HIS_234_001
+23842,Bone marrow - Description,NA,IMPC_HIS_235_001
+23843,Bone marrow - Significance score,NA,IMPC_HIS_236_001
+23844,Brown adipose tissue - MPATH diagnostic term,NA,IMPC_HIS_237_001
+23845,Brown adipose tissue - Free text diagnostic term,NA,IMPC_HIS_238_001
+23846,Brown adipose tissue - MPATH process term,,IMPC_HIS_239_001
+23847,Brown adipose tissue - Severity score,NA,IMPC_HIS_240_001
+23848,Brown adipose tissue - Descriptor PATO,NA,IMPC_HIS_241_001
+23849,Brown adipose tissue - Description,NA,IMPC_HIS_242_001
+23850,Brown adipose tissue - Significance score,NA,IMPC_HIS_243_001
+23851,Tibia - MPATH diagnostic term,NA,IMPC_HIS_244_001
+23852,Tibia - Free text diagnostic term,NA,IMPC_HIS_245_001
+23853,Tibia - MPATH process term,NA,IMPC_HIS_246_001
+23854,Tibia - Severity score,NA,IMPC_HIS_247_001
+23855,Tibia - Descriptor PATO,,IMPC_HIS_248_001
+23856,Tibia - Description,NA,IMPC_HIS_249_001
+23857,Tibia - Significance score,NA,IMPC_HIS_250_001
+23858,Knee joint - MPATH diagnostic term,NA,IMPC_HIS_251_001
+23859,Knee joint - Free text diagnostic term,NA,IMPC_HIS_252_001
+23860,Knee joint - MPATH process term,NA,IMPC_HIS_253_001
+23861,Knee joint - Severity score,NA,IMPC_HIS_254_001
+23862,Knee joint - Descriptor PATO,,IMPC_HIS_255_001
+23863,Knee joint - Description,NA,IMPC_HIS_256_001
+23864,Knee joint - Significance score,NA,IMPC_HIS_257_001
+23865,Trigeminal V nerve - MPATH diagnostic term,NA,IMPC_HIS_258_001
+23866,Trigeminal V nerve - Free text diagnostic term,NA,IMPC_HIS_259_001
+23867,Trigeminal V nerve - MPATH process term,NA,IMPC_HIS_260_001
+23868,Trigeminal V nerve - Severity score,NA,IMPC_HIS_261_001
+23869,Trigeminal V nerve - Descriptor PATO,NA,IMPC_HIS_262_001
+23870,Trigeminal V nerve - Description,NA,IMPC_HIS_263_001
+23871,Trigeminal V nerve - Significance score,NA,IMPC_HIS_264_001
+23872,Nasal cavity - MPATH diagnostic term,NA,IMPC_HIS_265_001
+23873,Nasal cavity - Free text diagnostic term,NA,IMPC_HIS_266_001
+23874,Nasal cavity - MPATH process term,NA,IMPC_HIS_267_001
+23875,Nasal cavity - Severity score,NA,IMPC_HIS_268_001
+23876,Nasal cavity - Descriptor PATO,NA,IMPC_HIS_269_001
+23877,Nasal cavity - Description,NA,IMPC_HIS_270_001
+23878,Nasal cavity - Significance score,NA,IMPC_HIS_271_001
+23879,Ear - MPATH diagnostic term,NA,IMPC_HIS_272_001
+23880,Ear - Free text diagnostic term,NA,IMPC_HIS_273_001
+23881,Ear - MPATH process term,NA,IMPC_HIS_274_001
+23882,Ear - Severity score,NA,IMPC_HIS_275_001
+23883,Ear - Descriptor PATO,NA,IMPC_HIS_276_001
+23884,Ear - Description,NA,IMPC_HIS_277_001
+23885,Ear - Significance score,NA,IMPC_HIS_278_001
+23886,Tooth - MPATH diagnostic term,NA,IMPC_HIS_279_001
+23887,Tooth - Free text diagnostic term,NA,IMPC_HIS_280_001
+23888,Tooth - MPATH process term,NA,IMPC_HIS_281_001
+23889,Tooth - Severity score,NA,IMPC_HIS_282_001
+23890,Tooth - Descriptor PATO,NA,IMPC_HIS_283_001
+23891,Tooth - Description,NA,IMPC_HIS_284_001
+23892,Tooth - Significance score,NA,IMPC_HIS_285_001
+23893,Tongue - MPATH diagnostic term,NA,IMPC_HIS_286_001
+23894,Tongue - Free text diagnostic term,NA,IMPC_HIS_287_001
+23895,Tongue - MPATH process term,NA,IMPC_HIS_288_001
+23896,Tongue - Severity score,NA,IMPC_HIS_289_001
+23897,Tongue - Descriptor PATO,NA,IMPC_HIS_290_001
+23898,Tongue - Description,NA,IMPC_HIS_291_001
+23899,Tongue - Significance score,NA,IMPC_HIS_292_001
+23900,Sciatic nerve - MPATH diagnostic term,NA,IMPC_HIS_293_001
+23901,Sciatic nerve - Free text diagnostic term,NA,IMPC_HIS_294_001
+23902,Sciatic nerve - MPATH process term,NA,IMPC_HIS_295_001
+23903,Sciatic nerve - Severity score,NA,IMPC_HIS_296_001
+23904,Sciatic nerve - Descriptor PATO,,IMPC_HIS_297_001
+23905,Sciatic nerve - Description,NA,IMPC_HIS_298_001
+23906,Sciatic nerve - Significance score,NA,IMPC_HIS_299_001
+23907,Brain,NA,IMPC_HIS_300_001
+23908,Eye with optic nerve,NA,IMPC_HIS_301_001
+23909,Spinal cord,NA,IMPC_HIS_302_001
+23910,Thymus,NA,IMPC_HIS_303_001
+23911,Thyroid,NA,IMPC_HIS_304_001
+23912,Heart,NA,IMPC_HIS_305_001
+23913,Trachea,NA,IMPC_HIS_306_001
+23914,Esophagus,NA,IMPC_HIS_307_001
+23915,Lung,NA,IMPC_HIS_308_001
+23916,Liver,NA,IMPC_HIS_309_001
+23917,Gall bladder,NA,IMPC_HIS_310_001
+23918,Stomach,NA,IMPC_HIS_311_001
+23919,Small intestine,NA,IMPC_HIS_312_001
+23920,Large intestine,NA,IMPC_HIS_313_001
+23921,Pancreas,NA,IMPC_HIS_314_001
+23922,Spleen,NA,IMPC_HIS_315_001
+23923,Kidney,NA,IMPC_HIS_316_001
+23924,Adrenal gland,NA,IMPC_HIS_317_001
+23925,Mammary gland,NA,IMPC_HIS_318_001
+23926,Lymph node,NA,IMPC_HIS_319_001
+23927,Skin,NA,IMPC_HIS_320_001
+23928,Skeletal muscle,NA,IMPC_HIS_321_001
+23929,Urinary bladder,NA,IMPC_HIS_322_001
+23930,Testes,NA,IMPC_HIS_323_001
+23931,Epididymis,NA,IMPC_HIS_324_001
+23932,Prostate,NA,IMPC_HIS_325_001
+23933,Seminal vesicle,NA,IMPC_HIS_326_001
+23934,Ovary,NA,IMPC_HIS_327_001
+23935,Uterus,NA,IMPC_HIS_328_001
+23936,Salivary gland,NA,IMPC_HIS_329_001
+23937,Sternum,NA,IMPC_HIS_330_001
+23938,Femur,NA,IMPC_HIS_331_001
+23939,Bone marrow,NA,IMPC_HIS_332_001
+23940,Brown adipose tissue,NA,IMPC_HIS_333_001
+23941,Tibia,NA,IMPC_HIS_334_001
+23942,Knee joint,NA,IMPC_HIS_335_001
+23943,Trigeminal V nerve,NA,IMPC_HIS_336_001
+23944,Nasal cavity,NA,IMPC_HIS_337_001
+23945,Ear,NA,IMPC_HIS_338_001
+23946,Tooth,NA,IMPC_HIS_339_001
+23947,Tongue,NA,IMPC_HIS_340_001
+23948,Sciatic nerve,NA,IMPC_HIS_341_001
+23949,Bone - MPATH diagnostic term,,IMPC_HIS_342_001
+23950,Bone - Free text diagnostic term,NA,IMPC_HIS_343_001
+23951,Bone - MPATH process term,,IMPC_HIS_344_001
+23952,Bone - Severity score,NA,IMPC_HIS_345_001
+23953,Bone - Descriptor PATO,NA,IMPC_HIS_346_001
+23954,Bone - Description,NA,IMPC_HIS_347_001
+23955,Bone - Significance score,NA,IMPC_HIS_348_001
+23956,Bone,NA,IMPC_HIS_349_001
 42916,Alive,alive,IMPC_GEM_001_001
 42917,Scored,scored,IMPC_GEM_002_001
 42918,Cardiovascular System,cardiovascular_system,IMPC_GEM_003_001
 42919,Cardiovascular Development,cardiovascular_development,IMPC_GEM_004_001
 42920,Vascular Development,vascular_development,IMPC_GEM_005_001
 42921,Outflow tract development,outflow_tract_development,IMPC_GEM_006_001
+42922,Pericardium Morphology,pericardium_morphology,IMPC_GEM_007_001
 42923,Absent heartbeat,absent_heartbeat,IMPC_GEM_008_001
 42924,Craniofacial,craniofacial,IMPC_GEM_009_001
 42925,Craniofacial Development,craniofacial_development,IMPC_GEM_010_001
@@ -3283,26 +4620,49 @@ impcParameterOrigId,name,description,parameterId
 42929,Vitelline vasculature morphology,vitelline_vasculature_morphology,IMPC_GEM_014_001
 42930,Vitelline vein morphology,vitelline_vein_morphology,IMPC_GEM_015_001
 42931,Pale yolk sac,pale_yolk_sac,IMPC_GEM_016_001
+42932,Visceral yolk sac morphology,visceral_yolk_sac_morphology,IMPC_GEM_017_001
 42933,Chorioallantoic fusion,chorioallantoic_fusion,IMPC_GEM_018_001
+42934,Embryo Size,embryo_size,IMPC_GEM_019_001
 42935,Hearing/Vestibular/Ear Phenotype,hearing_vestibular_ear_phenotype,IMPC_GEM_020_001
+42936,Ear Morphology,abnormal_ear_morphology,IMPC_GEM_021_001
 42937,Ear Development,ear_development,IMPC_GEM_022_001
 42938,Integument,integument,IMPC_GEM_023_001
+42939,Skin Appearance,skin_appearance,IMPC_GEM_024_001
 42940,Pallor,pallor,IMPC_GEM_025_001
 42941,Blebs,blebs,IMPC_GEM_026_001
+42942,Limb Bud Morphology,limb_bud_morphology,IMPC_GEM_027_001
+42943,Limb Plate Morphology,limb_plate_morphology,IMPC_GEM_028_001
+42944,Tail Morphology,tail_morphology,IMPC_GEM_029_001
 42945,Liver/Biliary,liver_biliary,IMPC_GEM_030_001
 42946,Liver Morphology,liver_morphology,IMPC_GEM_031_001
+42947,Liver Size,liver_size,IMPC_GEM_032_001
 42948,Pale Liver,pale_liver,IMPC_GEM_033_001
 42949,Gastroschisis (herniated abdominal wall),gastroschisis_herniated_abdominal_wall,IMPC_GEM_034_001
 42950,Nervous System,nervous_system,IMPC_GEM_035_001
+42951,Neural Tube Closure,neural_tube_closure,IMPC_GEM_036_001
 42952,Forebrain development,forebrain_development,IMPC_GEM_037_001
 42953,Midbrain development,midbrain_development,IMPC_GEM_038_001
 42954,Hindbrain development,hindbrain_development,IMPC_GEM_039_001
 42955,Vision/Eye,vision_eye,IMPC_GEM_040_001
+42956,Eye Morphology,eye_morphology,IMPC_GEM_041_001
 42957,Eye Size,eye_size,IMPC_GEM_042_001
 42958,Microphthalmia,microphthalmia,IMPC_GEM_043_001
 42959,Anophthalmia,anophthalmia,IMPC_GEM_044_001
 42960,Failure heart looping,failure_heart_looping,IMPC_GEM_045_001
 42961,Gastrulation,abnormal_gastrulation,IMPC_GEM_046_001
+42962,Head shape,head_shape,IMPC_GEM_047_001
+42963,Comment on image,comment_on_image,IMPC_GEM_048_001
+42964,Images,images,IMPC_GEM_049_001
+42965,Experimenter ID,experimenter_id,IMPC_GEM_050_001
+42966,Equipment ID,equipment_id,IMPC_GEM_051_001
+42967,Equipment Manufacturer,equipment_manufacturer,IMPC_GEM_052_001
+42968,Equipment Model,equipment_model,IMPC_GEM_053_001
+42969,Fixative,fixative,IMPC_GEM_054_001
+42970,Time of Dissection,time_of_dissection,IMPC_GEM_055_001
+42971,Somite Stage,somite_stage,IMPC_GEM_056_001
+42972,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEM_057_001
+42973,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEM_058_001
+42974,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEM_059_001
 36068,Outcome,,IMPC_EVL_001_001
 36069,Total embryos,,IMPC_EVL_002_001
 36070,% embryos WT,NA,IMPC_EVL_003_001
@@ -3330,6 +4690,94 @@ impcParameterOrigId,name,description,parameterId
 36092,Total live heterozygous,NA,IMPC_EVL_025_001
 36093,Total live WT,NA,IMPC_EVL_026_001
 36094,Total live homozygous,NA,IMPC_EVL_027_001
+85868,Eye,eye,IMPC_EYE_001_001
+85869,Bulging eye,bulging_eye,IMPC_EYE_002_001
+85870,Eye Hemorrhage or Blood Presence,eye_hemorrhage_or_blood_presence,IMPC_EYE_003_001
+85871,Eyelid morphology,eyelid_morphology,IMPC_EYE_004_001
+85872,Eyelid closure,eyelid_closure,IMPC_EYE_005_001
+85873,Narrow eye opening,narrow_eye_opening,IMPC_EYE_006_001
+85874,Cornea,cornea,IMPC_EYE_007_001
+85875,Corneal opacity,corneal_opacity,IMPC_EYE_008_001
+85876,Corneal vascularization,corneal_vascularization,IMPC_EYE_009_001
+85877,Iris/Pupil,iris_pupil,IMPC_EYE_010_001
+85878,Pupil Position,pupil_position,IMPC_EYE_011_001
+85879,Pupil Shape,pupil_shape,IMPC_EYE_012_001
+85880,Pupil Dilation,pupil_dilation,IMPC_EYE_013_001
+85881,Pupil Light Response,pupil_light_response,IMPC_EYE_014_001
+85882,Iris Pigmentation,iris_pigmentation,IMPC_EYE_015_001
+85883,Lens,lens,IMPC_EYE_016_001
+85884,Lens Opacity,lens_opacity,IMPC_EYE_017_001
+85885,Fusion between cornea and lens,fusion_between_cornea_and_lens,IMPC_EYE_018_001
+85886,Synechia,synechia,IMPC_EYE_019_001
+85887,Optic Disc,optic_disc,IMPC_EYE_023_001
+85888,Retinal Blood Vessels,retinal_blood_vessels,IMPC_EYE_024_001
+85889,Retinal Blood Vessels Structure,retinal_blood_vessels_structure,IMPC_EYE_025_001
+85890,Retinal Blood Vessels Pattern,retinal_blood_vessels_pattern,IMPC_EYE_026_001
+85891,Persistence of hyaloid vascular system,persistence_of_hyaloid_vascular_system,IMPC_EYE_027_001
+85892,Slit Lamp observation,slit_lamp_observation,IMPC_EYE_028_001
+85893,Ophthalmoscope Observation,ophthalmoscope_observation,IMPC_EYE_029_001
+85894,Slit Lamp Equipment ID,slit_lamp_equipment_id,IMPC_EYE_030_001
+85895,Slit Lamp Equipment Manufacturer,slit_lamp_equipment_manufacturer,IMPC_EYE_031_001
+85896,Slit Lamp Equipment Model,slit_lamp_equipment_model,IMPC_EYE_032_001
+85897,Ophthalmoscope Equipment ID,ophthalmoscope_equipment_id,IMPC_EYE_033_001
+85898,Ophthalmoscope Equipment Manufacturer,ophthalmoscope_equipment_manufacturer,IMPC_EYE_034_001
+85899,Ophthalmoscope Equipment Model,ophthalmoscope_equipment_model,IMPC_EYE_035_001
+85900,Experimenter ID,experimenter_id,IMPC_EYE_036_001
+85901,Optical Coherence Tomography Equipment ID,optical_coherence_tomography_equipment_id,IMPC_EYE_037_001
+85902,Optical Coherence Tomography Equipment Manufacturer,optical_coherence_tomography_equipment_manufacturer,IMPC_EYE_038_001
+85903,Optical Coherence Tomography Equipment Model,optical_coherence_tomography_equipment_model,IMPC_EYE_039_001
+85904,Scheimpflug Equipment ID,scheimpflug_equipment_id,IMPC_EYE_040_001
+85905,Scheimpflug Equipment Manufacturer,scheimpflug_equipment_manufacturer,IMPC_EYE_041_001
+85906,Scheimpflug Equipment Model,scheimpflug_equipment_model,IMPC_EYE_042_001
+85907,Dilation Method,dilation_method,IMPC_EYE_043_001
+85908,Topical Anesthetic,topical_anesthetic,IMPC_EYE_044_001
+85909,General Anesthetic,general_anesthetic,IMPC_EYE_045_001
+85910,Date Slit Lamp equipment last calibrated,,IMPC_EYE_046_001
+85911,Date Ophthalmoscope equipment last calibrated,,IMPC_EYE_047_001
+85912,Date Scheimpflug equipment last calibrated,,IMPC_EYE_048_001
+85913,Date OCT equipment last calibrated,,IMPC_EYE_049_001
+85914,Images Ophthalmoscopy,,IMPC_EYE_050_001
+85915,Images Slit Lamp,,IMPC_EYE_051_001
+85916,Sheimpflug Lens description,,IMPC_EYE_052_001
+85917,Scheimpflug description,,IMPC_EYE_053_001
+85918,Min left eye lens density,,IMPC_EYE_054_001
+85919,Max left eye lens density,,IMPC_EYE_055_001
+85920,Mean left eye lens density,,IMPC_EYE_056_001
+85921,Min right eye lens density,,IMPC_EYE_057_001
+85922,Max right eye lens density,,IMPC_EYE_058_001
+85923,Mean right eye lens density,,IMPC_EYE_059_001
+85924,Right corneal thickness,,IMPC_EYE_060_001
+85925,Right anterior chamber depth,,IMPC_EYE_061_001
+85926,Right total retinal thickness,,IMPC_EYE_062_001
+85927,Right inner nuclear layer,,IMPC_EYE_063_001
+85928,Right outer nuclear layer,,IMPC_EYE_064_001
+85929,Right posterior chamber depth,NA,IMPC_EYE_065_001
+85930,Left corneal thickness,,IMPC_EYE_066_001
+85931,Left anterior chamber depth,,IMPC_EYE_067_001
+85932,Left total retinal thickness,,IMPC_EYE_068_001
+85933,Left inner nuclear layer,,IMPC_EYE_069_001
+85934,Left outer nuclear layer,,IMPC_EYE_070_001
+85935,Left posterior chamber depth,NA,IMPC_EYE_071_001
+85936,B-scan of right retina,,IMPC_EYE_072_001
+85937,B-scan of left retina,,IMPC_EYE_073_001
+85938,VIP of right fundus,,IMPC_EYE_074_001
+85939,VIP of left fundus,,IMPC_EYE_075_001
+85940,B-scan of right cornea and lens,,IMPC_EYE_076_001
+85941,B-scan of left cornea and lens,,IMPC_EYE_077_001
+85942,VIP of right eye,,IMPC_EYE_078_001
+85943,VIP of left eye,,IMPC_EYE_079_001
+85944,Corneal Sclerization,,IMPC_EYE_080_001
+85945,Corneal deposits,,IMPC_EYE_081_001
+85946,Iris transilumination,,IMPC_EYE_082_001
+85947,Vitreous,,IMPC_EYE_083_001
+85948,Corneal mineralization,,IMPC_EYE_084_001
+85949,Corneal ulcer,,IMPC_EYE_085_001
+85950,Lacrimation,,IMPC_EYE_086_001
+85951,Right vitreous humor thickness,,IMPC_EYE_087_001
+85952,Left vitreous humour thickness,,IMPC_EYE_088_001
+85953,Ophthalmoscope Lens Model,NA,IMPC_EYE_089_001
+85954,Right eye diameter,NA,IMPC_EYE_090_001
+85955,Left eye diameter,NA,IMPC_EYE_091_001
 85956,Retina (combined),,IMPC_EYE_092_002
 27185,Body weight,body_weight,IMPC_BWT_001_001
 27186,General comments about the mouse,general_comments_about_the_mouse,IMPC_BWT_002_001
@@ -3391,20 +4839,66 @@ impcParameterOrigId,name,description,parameterId
 74092,Percentage center movement time,percentage_center_movement_time,IMPC_OFD_050_001
 90893,Resting definition threshold,Parameter measuring how the equipment defines a 'resting' animal,IMPC_OFD_051_001
 90894,Rearing definition threshold,Parameter measuring how the equipment defines a 'rearing' animal,IMPC_OFD_052_001
+43231,Alive,alive,IMPC_GEO_001_001
+43232,Scored,scored,IMPC_GEO_002_001
+43233,Cardiovascular System,cardiovascular_system,IMPC_GEO_003_001
+43234,Cardiovascular Development,cardiovascular_development,IMPC_GEO_004_001
+43235,Heart Development,heart_development,IMPC_GEO_005_001
+43236,Outflow tract development,outflow_tract_development,IMPC_GEO_006_001
 43237,Absent heartbeat,absent_heartbeat,IMPC_GEO_007_001
+43238,Heart Morphology,heart_morphology,IMPC_GEO_008_001
 43239,Hemorrhage,hemorrhage,IMPC_GEO_009_001
 43240,Skin Hemorrhage,skin_hemorrhage,IMPC_GEO_010_001
+43241,Blood Vessel Morphology,blood_vessel_morphology,IMPC_GEO_011_001
+43242,Developmental Vascular Remodelling,developmental_vascular_remodelling,IMPC_GEO_012_001
+43243,Craniofacial,craniofacial,IMPC_GEO_013_001
+43244,Craniofacial Development,craniofacial_development,IMPC_GEO_014_001
+43245,Head shape,head_shape,IMPC_GEO_015_001
+43246,Head size,head_size,IMPC_GEO_016_001
 43247,Facial Cleft,facial_cleft,IMPC_GEO_017_001
 43248,Cleft Palate,cleft_palate,IMPC_GEO_018_001
+43249,Embryo Size,embryo_size,IMPC_GEO_019_001
+43250,Body wall morphology,body_wall_morphology,IMPC_GEO_020_001
+43251,Hearing/Vestibular/Ear,hearing_vestibular_ear,IMPC_GEO_021_001
+43252,Ear Morphology,abnormal_ear_morphology,IMPC_GEO_022_001
+43253,Ear Development,ear_development,IMPC_GEO_023_001
+43254,Homeostasis/metabolism,homeostasis_metabolism,IMPC_GEO_024_001
 43255,Hydrops fetalis (fetal adema),hydrops_fetalis_fetal_adema,IMPC_GEO_025_001
 43256,Gastroschisis (herniated abdominal wall),gastroschisis_herniated_abdominal_wall,IMPC_GEO_026_001
+43257,Integument,integument,IMPC_GEO_027_001
+43258,Vibrissa Morphology,vibrissa_morphology,IMPC_GEO_028_001
+43259,Skin Appearance,skin_appearance,IMPC_GEO_029_001
+43260,Skin Coloration,skin_coloration,IMPC_GEO_030_001
+43261,Limb Bud Morphology,limb_bud_morphology,IMPC_GEO_031_001
+43262,Limb Plate Morphology,limb_plate_morphology,IMPC_GEO_032_001
+43263,Tail Morphology,tail_morphology,IMPC_GEO_033_001
 43264,Polydactyly,polydactyly,IMPC_GEO_034_001
+43265,Liver/Biliary,liver_biliary,IMPC_GEO_035_001
+43266,Liver Morphology,liver_morphology,IMPC_GEO_036_001
+43267,Liver Size,liver_size,IMPC_GEO_037_001
 43268,Pale Liver,pale_liver,IMPC_GEO_038_001
+43269,Nervous System,nervous_system,IMPC_GEO_039_001
+43270,Brain Development,brain_development,IMPC_GEO_040_001
 43271,Exencephaly,exencephaly,IMPC_GEO_041_001
 43272,Holoprosencephaly,holoprosencephaly,IMPC_GEO_042_001
 43273,spina bifida,spina_bifida,IMPC_GEO_043_001
+43274,Vision/Eye,vision_eye,IMPC_GEO_044_001
+43275,Eye Morphology,eye_morphology,IMPC_GEO_045_001
+43276,Eye Size,eye_size,IMPC_GEO_046_001
 43277,Microphthalmia,microphthalmia,IMPC_GEO_047_001
 43278,Anophthalmia,anophthalmia,IMPC_GEO_048_001
+43279,Comment on image,comment_on_image,IMPC_GEO_049_001
+43280,Images,images,IMPC_GEO_050_001
+43281,Experimenter ID,experimenter_id,IMPC_GEO_051_001
+43282,Equipment ID,equipment_id,IMPC_GEO_052_001
+43283,Equipment Manufacturer,equipment_manufacturer,IMPC_GEO_053_001
+43284,Equipment Model,equipment_model,IMPC_GEO_054_001
+43285,Fixative,fixative,IMPC_GEO_055_001
+43286,Time of Dissection,time_of_dissection,IMPC_GEO_056_001
+43287,Somite Stage,somite_stage,IMPC_GEO_057_001
+43288,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEO_058_001
+43289,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEO_059_001
+43290,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEO_060_001
 36285,Outcome,NA,IMPC_EVM_001_001
 36286,Decision,,IMPC_EVM_002_001
 36287,Comment on Decision (in English),,IMPC_EVM_003_001
@@ -3432,29 +4926,127 @@ impcParameterOrigId,name,description,parameterId
 36309,Total live heterozygous,NA,IMPC_EVM_025_001
 36310,Total live WT,NA,IMPC_EVM_026_001
 36311,Total live homozygous,NA,IMPC_EVM_027_001
+43546,Alive,alive,IMPC_GEP_001_001
+43547,Scored,scored,IMPC_GEP_002_001
+43548,Behavior/neurological,behavior_neurological,IMPC_GEP_003_001
 43549,No spontaneous movement,no_spontaneous_movement,IMPC_GEP_004_001
 43550,Unresponsive to tactile stimuli,unresponsive_to_tactile_stimuli,IMPC_GEP_005_001
+43551,Cardiovascular System,cardiovascular_system,IMPC_GEP_006_001
+43552,Cardiovascular Development,cardiovascular_development,IMPC_GEP_007_001
+43553,Heart Development,heart_development,IMPC_GEP_008_001
+43554,Outflow tract development,outflow_tract_development,IMPC_GEP_009_001
+43555,Heart Morphology,heart_morphology,IMPC_GEP_010_001
 43556,Hemorrhage,hemorrhage,IMPC_GEP_011_001
 43557,Skin Hemorrhage,skin_hemorrhage,IMPC_GEP_012_001
+43558,Blood Vessel Morphology,blood_vessel_morphology,IMPC_GEP_013_001
+43559,Craniofacial,craniofacial,IMPC_GEP_014_001
+43560,Head shape,head_shape,IMPC_GEP_015_001
+43561,Head size,head_size,IMPC_GEP_016_001
+43562,Facial Morphology,facial_morphology,IMPC_GEP_017_001
 43563,Facial Cleft,facial_cleft,IMPC_GEP_018_001
 43564,Cleft Palate,cleft_palate,IMPC_GEP_019_001
+43565,Digestive/alimentary,digestive_alimentary,IMPC_GEP_020_001
+43566,Digestive System Morphology,digestive_system_morphology,IMPC_GEP_021_001
+43567,Embryo Size,embryo_size,IMPC_GEP_022_001
+43568,Embryo weight,embryo_weight,IMPC_GEP_023_001
+43569,Body wall morphology,body_wall_morphology,IMPC_GEP_024_001
+43570,Hearing/Vestibular/Ear,hearing_vestibular_ear,IMPC_GEP_025_001
+43571,Outer ear morpholgy,outer_ear_morpholgy,IMPC_GEP_026_001
+43572,Ear Development,ear_development,IMPC_GEP_027_001
+43573,Homeostasis/metabolism,homeostasis_metabolism,IMPC_GEP_028_001
 43574,Cyanosis,cyanosis,IMPC_GEP_029_001
 43575,Edema,edema,IMPC_GEP_030_001
 43576,Hydrops fetalis (fetal adema),hydrops_fetalis_fetal_adema,IMPC_GEP_031_001
+43577,Integument,integument,IMPC_GEP_032_001
+43578,Vibrissa Morphology,vibrissa_morphology,IMPC_GEP_033_001
+43579,Skin Appearance,skin_appearance,IMPC_GEP_034_001
+43580,Pallor,pallor,IMPC_GEP_035_001
+43581,Skin Coloration,skin_coloration,IMPC_GEP_036_001
+43582,Limb Morphology,limb_morphology,IMPC_GEP_037_001
+43583,Tail Morphology,tail_morphology,IMPC_GEP_038_001
 43584,Polydactyly,polydactyly,IMPC_GEP_039_001
+43585,Liver/Biliary,liver_biliary,IMPC_GEP_040_001
+43586,Liver Morphology,liver_morphology,IMPC_GEP_041_001
+43587,Liver Size,liver_size,IMPC_GEP_042_001
+43588,Muscle,muscle,IMPC_GEP_043_001
+43589,Diaphragm Morphology,diaphragm_morphology,IMPC_GEP_044_001
+43590,Nervous System,nervous_system,IMPC_GEP_045_001
+43591,Brain Development,brain_development,IMPC_GEP_046_001
 43592,Exencephaly,exencephaly,IMPC_GEP_047_001
 43593,Holoprosencephaly,holoprosencephaly,IMPC_GEP_048_001
 43594,spina bifida,spina_bifida,IMPC_GEP_049_001
+43595,Renal/Urinary,renal_urinary,IMPC_GEP_050_001
+43596,Kidney,kidney,IMPC_GEP_051_001
+43597,Respiratory System,respiratory_system,IMPC_GEP_052_001
+43598,Lung Morphology,lung_morphology,IMPC_GEP_053_001
+43599,Lung Development,lung_development,IMPC_GEP_054_001
 43600,Respiratory Failure,respiratory_failure,IMPC_GEP_055_001
+43601,Vision/Eye,vision_eye,IMPC_GEP_056_001
+43602,Eye Morphology,eye_morphology,IMPC_GEP_057_001
+43603,Eye Size,eye_size,IMPC_GEP_058_001
 43604,Microphthalmia,microphthalmia,IMPC_GEP_059_001
 43605,Anophthalmia,anophthalmia,IMPC_GEP_060_001
 43606,Failure of Eyelid Fusion,failure_of_eyelid_fusion,IMPC_GEP_061_001
+43607,Number of cervical vertebrae,number_of_cervical_vertebrae,IMPC_GEP_062_001
+43608,Comment on image,comment_on_image,IMPC_GEP_063_001
+43609,Images,images,IMPC_GEP_064_001
+43610,Experimenter ID,experimenter_id,IMPC_GEP_065_001
+43611,Equipment ID,equipment_id,IMPC_GEP_066_001
+43612,Equipment Manufacturer,equipment_manufacturer,IMPC_GEP_067_001
+43613,Equipment Model,equipment_model,IMPC_GEP_068_001
+43614,Fixative,fixative,IMPC_GEP_069_001
+43615,Time of Dissection,time_of_dissection,IMPC_GEP_070_001
+43616,Somite Stage,somite_stage,IMPC_GEP_071_001
+43617,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEP_072_001
+43618,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEP_073_001
+43619,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEP_074_001
+16825,Tail - presence,tail_presence,IMPC_CSD_001_001
+16826,Tail - length,tail_length,IMPC_CSD_002_001
+16827,Tail - thickness,tail_thickness,IMPC_CSD_003_001
+16828,Tail - morphology,tail_morphology,IMPC_CSD_004_001
+16829,Coat - color - back,coat_color_back,IMPC_CSD_005_001
+16830,Coat - color - head,coat_color_head,IMPC_CSD_006_001
+16831,Coat - color - abdomen,coat_color_abdomen,IMPC_CSD_007_001
+16832,Coat - color pattern - back,coat_color_pattern_back,IMPC_CSD_008_001
+16833,Coat - color pattern - head,coat_color_pattern_head,IMPC_CSD_009_001
+16834,Coat - color pattern - abdomen,coat_color_pattern_abdomen,IMPC_CSD_010_001
+16835,Coat - hair distribution - back,coat_hair_distribution_back,IMPC_CSD_011_001
+16836,Coat - hair distribution - head,coat_hair_distribution_head,IMPC_CSD_012_001
+16837,Coat - hair distribution - abdomen,coat_hair_distribution_abdomen,IMPC_CSD_013_001
+16838,Coat - hair texture / appearance - back,coat_hair_texture_appearance_back,IMPC_CSD_014_001
+16839,Coat - hair texture / appearance - head,coat_hair_texture_appearance_head,IMPC_CSD_015_001
+16840,Coat - hair texture / appearance - abdomen,coat_hair_texture_appearance_abdomen,IMPC_CSD_016_001
+16841,Forelimbs - position,forelimbs_position,IMPC_CSD_017_001
+16842,Forelimbs - shape,forelimbs_shape,IMPC_CSD_018_001
+16843,Forelimbs - size,forelimbs_size,IMPC_CSD_019_001
+16844,Hindlimbs - position,hindlimbs_position,IMPC_CSD_020_001
+16845,Hindlimbs - shape,hindlimbs_shape,IMPC_CSD_021_001
+16846,Hindlimbs - size,hindlimbs_size,IMPC_CSD_022_001
+16847,Vibrissae - presence,vibrissae_presence,IMPC_CSD_023_001
+16848,Vibrissae - appearance,vibrissae_appearance,IMPC_CSD_024_001
+16849,Head size,head_size,IMPC_CSD_025_001
+16850,Head morphology,head_morphology,IMPC_CSD_026_001
+16851,Ears,ears,IMPC_CSD_027_001
+16852,Snout size,snout_size,IMPC_CSD_028_001
+16853,Activity (body position),activity_body_position_,IMPC_CSD_029_001
+16854,Tremor,tremor,IMPC_CSD_030_001
+16855,Transfer arousal,transfer_arousal,IMPC_CSD_031_001
+16856,Locomotor activity,locomotor_activity,IMPC_CSD_032_001
+16857,Gait,gait,IMPC_CSD_033_001
+16858,Tail elevation,tail_elevation,IMPC_CSD_034_001
+16859,Touch escape,touch_escape,IMPC_CSD_035_001
+16860,Startle response,startle_response,IMPC_CSD_036_001
+16861,Unexpected behaviors,unexpected_behaviors,IMPC_CSD_037_001
+16862,Trunk curl,trunk_curl,IMPC_CSD_038_001
+16863,Limb grasp,limb_grasp,IMPC_CSD_039_001
 16864,Forepaw - size,forepaw_size,IMPC_CSD_040_001
 16865,Hindpaw - size,hindpaw_size,IMPC_CSD_041_001
 16866,Forepaw - shape,forepaw_shape,IMPC_CSD_042_001
 16867,Hindpaw - shape,hindpaw_shape,IMPC_CSD_043_001
 16868,Forelimb digit - number,forelimb_digit_number,IMPC_CSD_044_001
 16869,Hindlimb digit - number,hindlimb_digit_number,IMPC_CSD_045_001
+16870,Forelimb digit - size,forelimb_digit_size,IMPC_CSD_046_001
+16871,Hindlimb digit - size,hindlimb_digit_size,IMPC_CSD_047_001
 16872,Forelimb digit - shape,forelimb_digit_shape,IMPC_CSD_048_001
 16873,Hindlimb digit - shape,hindlimb_digit_shape,IMPC_CSD_049_001
 16874,Forelimb nail - number,forelimb_nail_number,IMPC_CSD_050_001
@@ -3463,6 +5055,38 @@ impcParameterOrigId,name,description,parameterId
 16877,Hindlimb nail - length,hindlimb_nail_length,IMPC_CSD_053_001
 16878,Forelimb nail - shape,forelimb_nail_shape,IMPC_CSD_054_001
 16879,Hindlimb nail - shape,hindlimb_nail_shape,IMPC_CSD_055_001
+16880,Skin color - whole body,skin_color_whole_body,IMPC_CSD_056_001
+16881,Skin color - snout,skin_color_snout,IMPC_CSD_057_001
+16882,Skin color - ear,skin_color_ear,IMPC_CSD_058_001
+16883,Skin color - front paws,skin_color_front_paws,IMPC_CSD_059_001
+16884,Skin color - back paws,skin_color_back_paws,IMPC_CSD_060_001
+16885,Skin color - tail,skin_color_tail,IMPC_CSD_061_001
+16886,Skin texture - whole body,skin_texture_whole_body,IMPC_CSD_062_001
+16887,Skin texture - snout,skin_texture_snout,IMPC_CSD_063_001
+16888,Skin texture - ear,skin_texture_ear,IMPC_CSD_064_001
+16889,Skin texture - front paws,skin_texture_front_paws,IMPC_CSD_065_001
+16890,Skin texture - back paws,skin_texture_back_paws,IMPC_CSD_066_001
+16891,Skin texture - tail,skin_texture_tail,IMPC_CSD_067_001
+16892,Teeth presence,teeth_presence,IMPC_CSD_068_001
+16893,Upper teeth appearance,upper_teeth_appearance,IMPC_CSD_069_001
+16894,Lower teeth appearance,lower_teeth_appearance,IMPC_CSD_070_001
+16895,Genitalia - presence,genitalia_presence,IMPC_CSD_071_001
+16896,Genitalia - size,genitalia_size,IMPC_CSD_072_001
+16897,Genitalia - morphology,genitalia_morphology,IMPC_CSD_073_001
+16898,Mouth morphology,mouth_morphology,IMPC_CSD_074_001
+16899,Upper lip morphology,upper_lip_morphology,IMPC_CSD_075_001
+16900,Lower lip morphology,lower_lip_morphology,IMPC_CSD_076_001
+16901,Contact righting,contact_righting,IMPC_CSD_077_001
+16902,Vocalization,vocalization,IMPC_CSD_078_001
+16903,Aggression,aggression,IMPC_CSD_079_001
+16904,Head bobbing,head_bobbing,IMPC_CSD_080_001
+16905,Experimenter ID,,IMPC_CSD_081_001
+16906,Location of test,location_of_test,IMPC_CSD_082_001
+16907,Number of animals in cage,number_of_animals,IMPC_CSD_083_001
+16908,Number of days since cage changed,,IMPC_CSD_084_001
+16909,Images,,IMPC_CSD_085_001
+16910,Size of squares in arena,,IMPC_CSD_086_001
+16911,Comments (in English),General comments in English,IMPC_CSD_087_001
 27320,Gross Findings Male,gross_findings,IMPC_FER_001_001
 27321,Pups born (primary),pups_born_primary_,IMPC_FER_002_001
 27322,Total matings (primary),total_matings_primary_,IMPC_FER_003_001
@@ -3488,6 +5112,18 @@ impcParameterOrigId,name,description,parameterId
 27342,Time spent in breeding (Female screen),,IMPC_FER_023_001
 92844,Heterozygous - Gross Findings Male,,IMPC_FER_024_001
 92845,Heterozygous - Gross Findings Female,,IMPC_FER_025_001
+72162,Embryo reconstruction,,IMPC_EOL_001_001
+72163,Experimenter ID,NA,IMPC_EOL_002_001
+72164,Equipment ID,NA,IMPC_EOL_003_001
+72165,Equipment Manufacturer,NA,IMPC_EOL_004_001
+72166,Equipment Model,NA,IMPC_EOL_005_001
+72167,Image Pixel Size,NA,IMPC_EOL_006_001
+72168,E9.5 OPT preperation protocol,NA,IMPC_EOL_007_001
+72169,Date equipment last calibrated,NA,IMPC_EOL_008_001
+72170,Date of Sacrifice,NA,IMPC_EOL_009_001
+72171,Date Preparation Finished,NA,IMPC_EOL_010_001
+72172,Date of Scan,NA,IMPC_EOL_011_001
+72173,Screenshots,,IMPC_EOL_012_001
 72174,Hindbrain,NA,IMPC_EOL_013_001
 72175,4th ventricle,NA,IMPC_EOL_014_001
 72176,Mesencephalic vesicle,NA,IMPC_EOL_015_001
@@ -3529,6 +5165,23 @@ impcParameterOrigId,name,description,parameterId
 72212,Sinus venosus,NA,IMPC_EOL_051_001
 72213,Annotator ID,,IMPC_EOL_052_001
 72720,Date of Annotation,,IMPC_EOL_053_001
+72219,Camera to Source,NA,IMPC_EML_010_001
+72220,Equipment Version,NA,IMPC_EML_006_001
+72221,Image Pixel Size,NA,IMPC_EML_007_001
+72222,Date of Scan,NA,IMPC_EML_014_001
+72223,Equipment Manufacturer,NA,IMPC_EML_004_001
+72224,Equipment ID,NA,IMPC_EML_003_001
+72225,E9.5 MicroCT Preparation protocol,NA,IMPC_EML_008_001
+72226,Screenshots,NA,IMPC_EML_017_001
+72227,Object to Source,NA,IMPC_EML_009_001
+72228,Source Current,NA,IMPC_EML_016_001
+72229,Date of Sacrifice,NA,IMPC_EML_012_001
+72230,Date Preparation Finished,NA,IMPC_EML_013_001
+72231,Embryo reconstruction,NA,IMPC_EML_001_001
+72232,Experimenter ID,NA,IMPC_EML_002_001
+72233,Source Voltage,NA,IMPC_EML_015_001
+72234,Date equipment last calibrated,NA,IMPC_EML_011_001
+72235,Equipment Model,NA,IMPC_EML_005_001
 72236,Hindbrain,NA,IMPC_EML_018_001
 72237,4th ventricle,NA,IMPC_EML_019_001
 72238,Mesencephalic vesicle,NA,IMPC_EML_020_001
@@ -3597,5 +5250,63 @@ impcParameterOrigId,name,description,parameterId
 36495,Total live heterozygous,NA,IMPC_EVO_025_001
 36496,Total live WT,NA,IMPC_EVO_026_001
 36497,Total live homozygous,NA,IMPC_EVO_027_001
+44181,Alive,alive,IMPC_GEM_001_001
+44182,Scored,scored,IMPC_GEM_002_001
+44183,Cardiovascular System,cardiovascular_system,IMPC_GEM_003_001
+44184,Cardiovascular Development,cardiovascular_development,IMPC_GEM_004_001
+44185,Vascular Development,vascular_development,IMPC_GEM_005_001
+44186,Outflow tract development,outflow_tract_development,IMPC_GEM_006_001
+44187,Pericardium Morphology,pericardium_morphology,IMPC_GEM_007_001
+44188,Craniofacial,craniofacial,IMPC_GEM_009_001
+44189,Craniofacial Development,craniofacial_development,IMPC_GEM_010_001
+44190,Embryogenesis Phenotype,embryogenesis_phenotype,IMPC_GEM_011_001
+44191,Extraembryonic tissue morphology,extraembryonic_tissue_morphology,IMPC_GEM_012_001
+44192,Allantois Morphology,allantois_morphology,IMPC_GEM_013_001
+44193,Vitelline vasculature morphology,vitelline_vasculature_morphology,IMPC_GEM_014_001
+44194,Vitelline vein morphology,vitelline_vein_morphology,IMPC_GEM_015_001
+44195,Visceral yolk sac morphology,visceral_yolk_sac_morphology,IMPC_GEM_017_001
+44196,Chorioallantoic fusion,chorioallantoic_fusion,IMPC_GEM_018_001
+44197,Embryo Size,embryo_size,IMPC_GEM_019_001
+44198,Hearing/Vestibular/Ear Phenotype,hearing_vestibular_ear_phenotype,IMPC_GEM_020_001
+44199,Ear Morphology,abnormal_ear_morphology,IMPC_GEM_021_001
+44200,Ear Development,ear_development,IMPC_GEM_022_001
+44201,Integument,integument,IMPC_GEM_023_001
+44202,Skin Appearance,skin_appearance,IMPC_GEM_024_001
+44203,Limb Bud Morphology,limb_bud_morphology,IMPC_GEM_027_001
+44204,Limb Plate Morphology,limb_plate_morphology,IMPC_GEM_028_001
+44205,Tail Morphology,tail_morphology,IMPC_GEM_029_001
+44206,Liver/Biliary,liver_biliary,IMPC_GEM_030_001
+44207,Liver Morphology,liver_morphology,IMPC_GEM_031_001
+44208,Liver Size,liver_size,IMPC_GEM_032_001
+44209,Nervous System,nervous_system,IMPC_GEM_035_001
+44210,Neural Tube Closure,neural_tube_closure,IMPC_GEM_036_001
+44211,Forebrain development,forebrain_development,IMPC_GEM_037_001
+44212,Midbrain development,midbrain_development,IMPC_GEM_038_001
+44213,Hindbrain development,hindbrain_development,IMPC_GEM_039_001
+44214,Vision/Eye,vision_eye,IMPC_GEM_040_001
+44215,Eye Morphology,eye_morphology,IMPC_GEM_041_001
+44216,Eye Size,eye_size,IMPC_GEM_042_001
+44217,Failure heart looping,failure_heart_looping,IMPC_GEM_045_001
+44218,Gastrulation,abnormal_gastrulation,IMPC_GEM_046_001
+44219,Head shape,head_shape,IMPC_GEM_047_001
+44220,Comment on image,comment_on_image,IMPC_GEM_048_001
+44221,Images,images,IMPC_GEM_049_001
+44222,Experimenter ID,experimenter_id,IMPC_GEM_050_001
+44223,Equipment ID,equipment_id,IMPC_GEM_051_001
+44224,Equipment Manufacturer,equipment_manufacturer,IMPC_GEM_052_001
+44225,Equipment Model,equipment_model,IMPC_GEM_053_001
+44226,Fixative,fixative,IMPC_GEM_054_001
+44227,Time of Dissection,time_of_dissection,IMPC_GEM_055_001
+44228,Somite Stage,somite_stage,IMPC_GEM_056_001
+44229,Time of dark cycle start,time_of_dark_cycle_start,IMPC_GEM_057_001
+44230,Time of dark cycle end,time_of_dark_cycle_end,IMPC_GEM_058_001
+44231,Date equipment last calibrated,date_equipment_last_calibrated,IMPC_GEM_059_001
+44232,Pale yolk sac,pale_yolk_sac,IMPC_GEM_016_002
+44233,Pallor,pallor,IMPC_GEM_025_002
+44234,Blebs,blebs,IMPC_GEM_026_002
+44235,Pale Liver,pale_liver,IMPC_GEM_033_002
+44236,Microphthalmia,microphthalmia,IMPC_GEM_043_002
+44237,Anophthalmia,anophthalmia,IMPC_GEM_044_002
+44238,Severely Dysmorphic,NA,IMPC_GEM_060_001
 44239,Absent Heartbeat,NA,IMPC_GEM_008_002
 44240,Gastroschisis (herniated abdominal wall),NA,IMPC_GEM_034_002
