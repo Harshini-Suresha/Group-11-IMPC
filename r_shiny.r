@@ -1,14 +1,18 @@
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+
 install.packages("shiny", quietly = TRUE)
 install.packages("DBI", quietly = TRUE)
 install.packages("RMariaDB", quietly = TRUE)
 install.packages("ggplot2", quietly = TRUE)
 install.packages("tidyverse", quietly = TRUE)
+install.packages("pheatmap", quietly = TRUE)
 
 library(shiny)
 library(DBI)
 library(RMariaDB)
 library(ggplot2)
 library(tidyverse)
+library(pheatmap)
 
 
 # There are 3 visualisations that they require.
@@ -40,7 +44,10 @@ ui <- fluidPage(
       choices = NULL,
       multiple = FALSE
       ),
-    plotOutput("plot_2") 
+    plotOutput("plot_2"), 
+
+     h3("Gene clustering based on phenotype scores"),
+    plotOutput("plot_3", height = "600px")
 )
 
 # Define server logic required to draw a histogram
@@ -57,26 +64,53 @@ df_phynotype_statistical_scores <- data.frame(
   )
  
  
-MySQL <- dbConnect(MariaDB(), # this is a local test
-                   host     =  "127.0.0.1",
-                   port     = 3306,
-                   user     = "hiro",
-                   #password = Sys.getenv("MYSQL_PWD"),
-                   dbname   = "gr11")
+# MySQL <- dbConnect(MariaDB(), # this is a local test
+#                    host     =  "127.0.0.1",
+#                    port     = 3306,
+#                    user     = "hiro",
+#                    #password = Sys.getenv("MYSQL_PWD"),
+#                    dbname   = "gr11")
 
-onStop(function() dbDisconnect(MySQL))
+# onStop(function() dbDisconnect(MySQL))
 
-df_phynotype_statistical_scores <- dbGetQuery(MySQL, "
-SELECT pg.grouping_name as phenotype,
-MIN(a.p_value) AS p_value,
-g.gene_symbol AS knockout
-FROM analysis a
-JOIN parameter_groupings pg ON pg.parameter_id = a.parameter_id
-JOIN mouse_mgi_gene_symbol g ON g.mouse_mgi_id = a.mouse_mgi_id
-WHERE a.p_value IS NOT NULL
-GROUP BY pg.grouping_name, g.gene_symbol
-")
+# df_phynotype_statistical_scores <- dbGetQuery(MySQL, "
+# SELECT pg.grouping_name as phenotype,
+# MIN(a.p_value) AS p_value,
+# g.gene_symbol AS knockout
+# FROM analysis a
+# JOIN parameter_groupings pg ON pg.parameter_id = a.parameter_id
+# JOIN mouse_mgi_gene_symbol g ON g.mouse_mgi_id = a.mouse_mgi_id
+# WHERE a.p_value IS NOT NULL
+# GROUP BY pg.grouping_name, g.gene_symbol
+# ")
 
+# Check data for Plot 3
+print(head(df_phynotype_statistical_scores))
+print(dim(df_phynotype_statistical_scores))
+print(colSums(is.na(df_phynotype_statistical_scores)))
+print(n_distinct(df_phynotype_statistical_scores$knockout))
+print(n_distinct(df_phynotype_statistical_scores$phenotype))
+print(table(df_phynotype_statistical_scores$phenotype))
+print(summary(df_phynotype_statistical_scores$p_value))
+print(sum(df_phynotype_statistical_scores$p_value == 0, na.rm = TRUE))
+
+# Prepare data for Plot 3
+df_for_plot_3 <- df_phynotype_statistical_scores %>%
+  mutate(neg_log_p = -log10(p_value)) %>%
+  select(knockout, phenotype, neg_log_p) %>%
+  pivot_wider(
+    names_from = phenotype,
+    values_from = neg_log_p
+  )
+
+clustering_matrix <- df_for_plot_3 %>%
+  column_to_rownames("knockout") %>%
+  as.matrix()
+
+print(clustering_matrix)
+
+gene_distance <- dist(clustering_matrix, method = "euclidean")
+gene_clusters <- hclust(gene_distance, method = "complete")
 
   updateSelectInput(session, "knockout_mouse", choices = unique( df_phynotype_statistical_scores$knockout ) )
   updateSelectInput(session, "phenotype", choices = unique( df_phynotype_statistical_scores$phenotype ) )
@@ -126,6 +160,20 @@ GROUP BY pg.grouping_name, g.gene_symbol
       labs(x = "Knockout mouse", y = "-log10(p-value)", fill = "p < 0.05",
            title = paste("Phenotype:", input$phenotype)) +
       theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  })
+
+  output$plot_3 <- renderPlot({
+    pheatmap(
+      clustering_matrix,
+      cluster_rows = gene_clusters,
+      cluster_cols = FALSE,
+      scale = "none",
+      color = colorRampPalette(c("white", "firebrick"))(100),
+      border_color = "grey80",
+      angle_col = 45,
+      main = "Gene clustering based on phenotype scores",
+      legend = TRUE
+    )
   })
 }
 
