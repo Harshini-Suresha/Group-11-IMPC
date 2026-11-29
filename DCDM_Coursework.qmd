@@ -9,28 +9,42 @@ editor: visual
 ```{r}
 library(dplyr)
 library("tidyverse")
-library(here)
 ```
 
 ## Importing and Cleaning the Datasets
 
 ```{r}
-library(here)
+# Set the project working directory
+setwd("~/Downloads/Group5")
 
-# Find project root and build filepaths
-file_path <- here("IMPC_SOP.csv")
-df <- read.csv(file_path)
+# Import the SOP
+impc_sop <- read.csv(
+  "IMPC_SOP.csv",
+  stringsAsFactors = FALSE
+)
 
+# Import the query genes (the file has no header)
+query_genes <- read.csv(
+  "query_genes.csv",
+  header = FALSE,
+  col.names = "gene_symbol",
+  stringsAsFactors = FALSE
+)
+
+query_genes$gene_symbol <- trimws(query_genes$gene_symbol)
+
+# Inspect imported files
+head(impc_sop)
+print(query_genes)
 ```
 
 ```{r}
-setwd("~/Documents/Applied Bioinformatics MSc/Data Cleaning and Data Management/Group Project/Group11")
-impc_sop = read.csv("IMPC_SOP.csv", sep = ",", header = T)
-head(impc_sop, 5)
-```
+# Create the output folder
+clean_files_dir <- file.path(getwd(), "Clean Files")
 
-```{r}
-query_genes <- read.csv("query_genes.csv")
+if (!dir.exists(clean_files_dir)) {
+  dir.create(clean_files_dir, recursive = TRUE)
+}
 ```
 
 ```{r}
@@ -51,7 +65,7 @@ cat("\n")
 summary(impc_param_desc)
 ```
 
-#Remove duplicate values from ParameterID
+Checking Duplicate Rows and Repeated Parameter IDs
 
 ```{r}
 cat("Total no. rows:\n")
@@ -71,24 +85,49 @@ nrow(unique(impc_param_desc)) # number of unique rows
 ```
 
 ```{r}
-cat("Unique Orig Parameter ID values:\n")
-length(unique(impc_param_clean$impcParameterOrigId)) # number of unique orig parameter ID values
 
-impc_param_desc[duplicated(impc_param_clean$impcParameterOrigId), ] #display duplicates of orig paramID
+# Check unique Original Parameter IDs
+
+cat("Unique Original Parameter ID values:\n")
+
+length(unique(impc_param_desc$impcParameterOrigId))
+
+# Count duplicated Original Parameter IDs
+
+cat("Duplicated Original Parameter ID occurrences:\n")
+
+sum(duplicated(impc_param_desc$impcParameterOrigId))
+
+# Display parameter IDs that occur more than once
+
+impc_param_desc %>%
+  count(impcParameterOrigId, sort = TRUE) %>%
+  filter(n > 1)
+
 ```
 
 ```{r}
-impc_param_desc[duplicated(impc_param_desc), ] #display duplicate rows
-impc_param_desc[duplicated(impc_param_desc$parameterId), ] #display duplicates of paramID
+impc_param_desc[duplicated(impc_param_desc), ] %>%
+  head(5) #display a sample of duplicate rows
+impc_param_desc[duplicated(impc_param_desc$parameterId), c("parameterId", "name")] %>%
+  head(10) #display a sample of duplicates of paramID
 
 
-# remove whitespaces from all chr columns
+# Remove leading and trailing whitespace
+# Remove exact duplicate rows while retaining distinct descriptions
 impc_param_clean <- impc_param_desc %>%
-  mutate(across(where(is.character), trimws))
+  mutate(across(where(is.character), trimws)) %>%
+  distinct()
 
-impc_param_clean <- impc_param_clean[!duplicated(impc_param_clean$parameterId), ] #remove duplicates of paramID
+# Verify parameter-description cleaning
+sum(duplicated(impc_param_clean))
 
-impc_param_clean[duplicated(impc_param_clean$parameterId), ]
+impc_param_clean %>%
+  distinct(parameterId, name) %>%
+  count(parameterId) %>%
+  filter(n > 1)
+
+nrow(impc_param_clean)
 
 glimpse(impc_param_clean)
 
@@ -100,16 +139,6 @@ summary(impc_param_clean)
 ### Saving the IMPC Param File
 
 ```{r}
-
-# Create the folder if it doesn't exist
-
-clean_files_dir <- here("Clean Files")
-
-if (!dir.exists(clean_files_dir)) {
-  dir.create(clean_files_dir, recursive = TRUE)
-}
-
-
 write_csv(impc_param_clean, file.path(clean_files_dir, "impc_param_clean.csv"))
 ```
 
@@ -151,42 +180,81 @@ summary(impc_proc_clean)
 
 ```{r}
 #Setting True and False values to 1 and 0
-impc_proc_clean$isMandatory <- as.integer(toupper(trimws(impc_proc$isMandatory)) == "TRUE")
-
+impc_proc_clean$isMandatory <- as.integer(
+  toupper(trimws(impc_proc_clean$isMandatory)) == "TRUE"
+)
+table(impc_proc_clean$isMandatory, useNA = "ifany")
 ```
 
 **Saving the IMPC Proc File**
 
 ```{r}
-
-# Create the folder if it doesn't exist
-
-clean_files_dir <- here("Clean Files")
-
-if (!dir.exists(clean_files_dir)) {
-  dir.create(clean_files_dir, recursive = TRUE)
-}
-
-
 write_csv(impc_proc_clean, file.path(clean_files_dir, "impc_proc_clean.csv"))
 ```
 
 ## Batch import data files
 
 ```{r}
-files <- list.files("data", pattern = "\\.csv$", full.names = TRUE)
+# Find all CSV files in the data folder
+files <- list.files(
+  "data",
+  pattern = "\\.csv$",
+  full.names = TRUE
+)
 
+# Check that files were found
+length(files)
+stopifnot(length(files) > 0)
+
+# Import and reshape one individual file
 read_one <- function(f) {
-  read_csv(f, col_names = c("field", "value"),
-           col_types = "cc", trim_ws = TRUE, show_col_types = FALSE) %>%
-    mutate(field = tolower(field)) %>%   #lower case column names since there is inconsistency
-    pivot_wider(names_from = field, values_from = value)
+  read_csv(
+    f,
+    col_names = c("field", "value"),
+    col_types = "cc",
+    trim_ws = TRUE,
+    show_col_types = FALSE
+  ) %>%
+    mutate(field = tolower(field)) %>%
+    pivot_wider(
+      names_from = field,
+      values_from = value
+    )
 }
 
-raw <- map_dfr(files, read_one)
+# Import and combine all individual files
+raw_data <- map_dfr(files, read_one)
 
-results <- raw %>%
+# Create the master results dataset
+results <- raw_data %>%
   mutate(pvalue = as.numeric(pvalue))
+
+# Inspect the imported data
+dim(results)
+glimpse(results)
+```
+
+```{r}
+# Select only the four required genes
+results_selected <- results %>%
+  filter(gene_symbol %in% query_genes$gene_symbol)
+
+# Check retained genes
+unique(results_selected$gene_symbol)
+
+# Count selected records
+nrow(results_selected)
+
+# Standardise gene accession ID formatting
+results_selected <- results_selected %>%
+  mutate(
+    gene_accession_id = toupper(trimws(gene_accession_id))
+  )
+
+# Check unique gene and accession ID combinations
+results_selected %>%
+  distinct(gene_symbol, gene_accession_id) %>%
+  arrange(gene_symbol)
 ```
 
 ```{r}
@@ -195,37 +263,133 @@ cat("\n")
 summary(results)
 ```
 
+```{r}
+# Check missing values
+colSums(is.na(results))
+
+# Check invalid p-values
+invalid_pvalues <- results %>%
+  filter(pvalue < 0 | pvalue > 1)
+
+nrow(invalid_pvalues)
+
+# Display invalid p-values
+head(invalid_pvalues)
+
+# Check missing life stages
+results %>%
+  filter(is.na(mouse_life_stage)) %>%
+  count()
+
+# Check mouse strain distribution
+results %>%
+  count(mouse_strain, sort = TRUE)
+
+# Check life-stage distribution
+results %>%
+  count(mouse_life_stage, sort = TRUE)
+
+# Check duplicate analysis IDs
+sum(duplicated(results$analysis_id))
+```
+
+```{r}
+
+# Count negative p-values
+results %>%
+  filter(pvalue < 0) %>%
+  summarise(
+    negative_values = n(),
+    minimum_value = min(pvalue)
+  )
+
+# Count p-values greater than 1
+results %>%
+  filter(pvalue > 1) %>%
+  summarise(
+    values_above_one = n(),
+    maximum_value = max(pvalue)
+  )
+
+# Inspect the invalid records
+invalid_pvalues %>%
+  select(
+    analysis_id,
+    gene_accession_id,
+    gene_symbol,
+    pvalue
+  ) %>%
+  arrange(pvalue) %>%
+  print(n = 20)
+
+# Examine the distribution
+summary(invalid_pvalues$pvalue)
+
+```
+
+```{r}
+# Extract records with missing life stages
+missing_life_stage <- results %>%
+  filter(is.na(mouse_life_stage))
+
+# Inspect missing records
+head(missing_life_stage, 20)
+
+# Check whether missing life stages are associated with particular strains
+missing_life_stage %>%
+  count(mouse_strain, sort = TRUE)
+```
+
+```{r}
+sort(unique(results$mouse_life_stage))
+```
+
 ## Data Conversion
 
 **#Check whether values outside what is listed should be converted or excluded**
 
 ```{r}
-unique(raw$mouse_strain) # Values are C57BL; B6J; C3H; 129SV
-```
+# Check unique mouse strain values in the selected genes
+unique(results_selected$mouse_strain)
 
-```{r}
-results %>%
-  filter(str_detect(results$mouse_strain, "C3H")) # Check for the above values in mouse_strain
-```
-
-NB: There is no mouse strain with value 'C3H'
-
-```{r}
+# Strain values listed in the SOP
 strain_values <- c("C57BL", "B6J", "C3H", "129SV")
 
-results %>%
-  filter(!mouse_strain %in% strain_values) %>%  # count each no. values outside the list
+# Identify records with strain values not listed in the SOP
+unexpected_strain_records <- results_selected %>%
+  filter(!mouse_strain %in% strain_values)
+
+# Count unexpected strain values
+unexpected_strain_records %>%
   count(mouse_strain, sort = TRUE)
 ```
 
-Keeping only values in SOP
-
 ```{r}
-permissible_values <- results %>%
-  filter(mouse_strain %in% strain_values)
+results_selected %>%
+  filter(str_detect(mouse_strain, "C3H")) # Check for C3H in the selected genes
 ```
 
-Converting the all values to values in SOP
+The check above confirms that no C3H records are present in the selected genes.
+
+```{r}
+# Life-stage distribution before SOP strain filtering
+results_selected %>%
+  count(mouse_life_stage, sort = TRUE)
+```
+
+```{r}
+# Retain records with strain values listed in the SOP
+permissible_values <- results_selected %>%
+  filter(mouse_strain %in% strain_values)
+
+# Count records retained for the four-gene analysis
+nrow(permissible_values)
+
+# Count records excluded for reporting
+nrow(unexpected_strain_records)
+```
+
+Unverified recoding is not applied.
 
 ```{r}
 # Since values in mouse strain are C57BL; B6J; C3H; 129SV, correct values that aren't
@@ -255,52 +419,64 @@ Converting the all values to values in SOP
 unique(results$mouse_life_stage)  # Values are E12.5; E15.5; E18.5; E9.5; Early adult; Late adult; Middle aged adult
 
 
+# Standardise mouse life-stage values
 permissible_values <- permissible_values %>%
-  mutate(mouse_life_stage = trimws(str_to_title(mouse_life_stage))) # Sentence case values in 'mouse_life_stage' column
+  mutate(
+    mouse_life_stage = trimws(mouse_life_stage),
+    mouse_life_stage = case_when(
+      tolower(mouse_life_stage) == "na" ~ NA_character_,
+      toupper(mouse_life_stage) %in%
+        c("E9.5", "E12.5", "E15.5", "E18.5") ~
+        toupper(mouse_life_stage),
+      TRUE ~ str_to_sentence(mouse_life_stage)
+    )
+  )
 
-unique(permissible_values$mouse_life_stage) 
+# Check standardised life-stage values
+sort(unique(permissible_values$mouse_life_stage))
 
+# Count missing values
+sum(is.na(permissible_values$mouse_life_stage))
 
-permissible_values$mouse_life_stage[permissible_values$mouse_life_stage == "Na"] <- NA # Set 'Na' values to NA
+# Display records with missing life stages
+permissible_values %>%
+  filter(is.na(mouse_life_stage))
 ```
 
 ```{r}
-
-sum(is.na(permissible_values$mouse_life_stage)) # count NA mouse_life_stage values
-permissible_values %>% filter(is.na(mouse_life_stage)) # show the above values
+# Life-stage distribution after SOP strain filtering
+permissible_values %>%
+  count(mouse_life_stage, sort = TRUE)
 ```
 
-**Check for duplicate ID values and clean**
+**Check data relationships in the retained records**
 
 ```{r}
-permissible_values[duplicated(permissible_values), ] #display duplicate rows
+# Check whether a gene accession maps to multiple gene symbols
+permissible_values %>%
+  distinct(gene_accession_id, gene_symbol) %>%
+  count(gene_accession_id) %>%
+  filter(n > 1)
 
-permissible_values[duplicated(permissible_values$gene_accession_id), ] #display duplicates of gene_accession_id
+# Check whether a parameter ID maps to multiple names
+permissible_values %>%
+  distinct(parameter_id, parameter_name) %>%
+  count(parameter_id) %>%
+  filter(n > 1)
 
-permissible_values[duplicated(permissible_values$parameter_id), ] #display duplicates of parameter_id
+# Check whether analysis IDs are unique
+sum(duplicated(permissible_values$analysis_id))
 ```
 
-**Check for duplicates in gene symbol, since there duplicates in gene_accession_id**
-
-```{r}
-
-#display duplicates of gene_symbol
-permissible_values[duplicated(permissible_values$gene_symbol), ] 
-
-
-# display the number of gene symbols each gene_accession_id has
-permissible_values %>% distinct(gene_accession_id, gene_symbol) %>%  
-  count(gene_accession_id) %>% filter(n > 1)
-```
-
-NB: From our analysis, the gene symbols are only different because some are capitalised. All the gene_accession IDs say 'MGI', proving they are mouse genes. Hence we convert to title format.
+Gene symbols were inspected for inconsistent formatting. Leading and trailing whitespace was removed while preserving the original gene-symbol capitalisation. The MGI accession prefix identifies the identifier namespace, but does not independently validate the gene-symbol mapping.
 
 **Standardise casing in Gene_Symbol**
 
 ```{r}
-# Convert the values in 'gene_symbol' to title format
+# Remove leading and trailing whitespace from gene symbols
 permissible_values <- permissible_values %>%
-  mutate(gene_symbol = trimws(str_to_title(gene_symbol)))
+  mutate(gene_symbol = trimws(gene_symbol))
+unique(permissible_values$gene_symbol)
 ```
 
 **Standardise Gene_Accession_ID and Parameter_ID values**
@@ -312,84 +488,523 @@ permissible_values <- permissible_values %>%
          ) # Upper case the values in 'gene_accession_id' and parameter_id' columns
 ```
 
-From our analysis, Gene_accession_ID and parameter_ID have duplicates due to inconsistent capitalisation. Hence, we standardise the casing.
-
-**Check if parameter_id has more than one parameter_name**
-
 ```{r}
-permissible_values %>% distinct(parameter_id, parameter_name) %>%  
-  count(parameter_id) %>% filter(n > 1)
+# Flag p-value validity without altering the source values
+permissible_values <- permissible_values %>%
+  mutate(
+    pvalue_valid = !is.na(pvalue) & pvalue >= 0 & pvalue <= 1,
+    pvalue_qc_status = case_when(
+      is.na(pvalue) ~ "Missing p-value",
+      pvalue < 0 | pvalue > 1 ~ "Source value outside expected range",
+      TRUE ~ "Valid"
+    )
+  )
+
+permissible_values %>%
+  count(pvalue_qc_status, sort = TRUE)
 ```
 
-**Creating a new table with parameterID values from the batch data files and IMPC_param**
+```{r}
+# Check for missing parameter IDs and names
+sum(is.na(permissible_values$parameter_id))
+sum(is.na(permissible_values$parameter_name))
+
+# Check for blank parameter IDs and names
+sum(trimws(permissible_values$parameter_id) == "")
+sum(trimws(permissible_values$parameter_name) == "")
+```
+
+**Parameter name comparison and conflict resolution**
 
 ```{r}
-# Combine paramID values from both tables into one
-parameter_clean <- bind_rows(
-  permissible_values %>% distinct(parameter_id, parameter_name),
-  impc_param_clean %>% distinct(parameter_id = parameterId, name)) %>%
-  
-  #select value from 'name' column if 'parameter_name' is NA
-  mutate(parameter_name = coalesce(parameter_name, name)) %>%
-  select(-name) %>%
+# Prepare parameter names from batch data
+batch_parameter_names <- permissible_values %>%
+  transmute(
+    parameter_id = toupper(trimws(parameter_id)),
+    parameter_name = trimws(parameter_name)
+  ) %>%
+  filter(
+    !is.na(parameter_id),
+    parameter_id != "",
+    !is.na(parameter_name),
+    parameter_name != ""
+  ) %>%
   distinct()
-  
 
+# Prepare parameter names from IMPC metadata
+metadata_parameter_names <- impc_param_clean %>%
+  transmute(
+    parameter_id = toupper(trimws(parameterId)),
+    parameter_name = trimws(name)
+  ) %>%
+  filter(
+    !is.na(parameter_id),
+    parameter_id != "",
+    !is.na(parameter_name),
+    parameter_name != ""
+  ) %>%
+  distinct()
 
-# Check data types of each column
-glimpse(parameter_clean)
+# Combine both sources for conflict investigation
+parameter_name_comparison <- bind_rows(
+  batch_parameter_names %>%
+    mutate(source = "Batch data"),
+  metadata_parameter_names %>%
+    mutate(source = "IMPC parameter description")
+) %>%
+  distinct()
 
-cat("\n")
+# Identify parameter IDs associated with multiple names
+parameter_conflicts <- parameter_name_comparison %>%
+  group_by(parameter_id) %>%
+  filter(n_distinct(parameter_name) > 1) %>%
+  arrange(parameter_id, source) %>%
+  ungroup()
 
-# Summarise the data to get a snapshot
-summary(parameter_clean)
+# Count conflicting parameter IDs
+n_distinct(parameter_conflicts$parameter_id)
+
+# Inspect conflicting parameter names
+parameter_conflicts
 ```
+
+```{r}
+# Retain only unambiguous names from batch data
+batch_parameter_unique <- batch_parameter_names %>%
+  group_by(parameter_id) %>%
+  filter(n_distinct(parameter_name) == 1) %>%
+  slice(1) %>%
+  ungroup()
+
+# Retain only unambiguous names from metadata
+metadata_parameter_unique <- metadata_parameter_names %>%
+  group_by(parameter_id) %>%
+  filter(n_distinct(parameter_name) == 1) %>%
+  slice(1) %>%
+  ungroup()
+
+# Combine the unambiguous parameter names
+parameter_clean <- full_join(
+  batch_parameter_unique,
+  metadata_parameter_unique,
+  by = "parameter_id",
+  suffix = c("_batch", "_metadata")
+) %>%
+  mutate(
+    parameter_name = coalesce(
+      parameter_name_batch,
+      parameter_name_metadata
+    )
+  ) %>%
+  select(parameter_id, parameter_name) %>%
+  distinct(parameter_id, .keep_all = TRUE)
+
+# Verify the final parameter table
+dim(parameter_clean)
+
+n_distinct(parameter_clean$parameter_id)
+
+parameter_clean %>%
+  count(parameter_id) %>%
+  filter(n > 1)
+
+sum(is.na(parameter_clean$parameter_name))
+```
+
+Parameter names were compared between the batch data and IMPC metadata. Names that were inconsistent within a source were excluded from that source's lookup and recorded in the conflict table. Where both sources provided an unambiguous name, the batch-data name was prioritised. Where only the metadata provided an unambiguous name, the metadata name was used. This approach preserves usable names while keeping conflicting entries available for review.
 
 ### Parameter Groupings
 
 ```{r}
-parameter %>%
-  mutate(parameter_group = case_when(
-    str_detect(parameter_name, regex("grip strength", ignore_case = TRUE)) ~ "Grip Strength",
-    str_detect(parameter_name, regex("weight", ignore_case = TRUE)) ~ "Weight",
-    str_detect(parameter_name, regex("brain",  ignore_case = TRUE)) ~ "Brain",
-    .default = "other"
-  ))
+# Group parameters based on their names
+parameter_clean <- parameter_clean %>%
+  mutate(
+    parameter_group = case_when(
+      str_detect(parameter_name, regex("grip strength", ignore_case = TRUE)) ~ "Grip Strength",
+      str_detect(parameter_name, regex("weight", ignore_case = TRUE)) ~ "Weight",
+      str_detect(parameter_name, regex("brain", ignore_case = TRUE)) ~ "Brain",
+      TRUE ~ "Other"
+    )
+  )
+
+# Check the parameter groups
+count(parameter_clean, parameter_group, sort = TRUE)
 ```
 
-### Saving results to .csv files
+## Saving and Verifying the Cleaned Datasets
 
 ```{r}
-# keeping unique sets of gene_accession_id and gene_symbol
-gene <- permissible_values %>% distinct(gene_accession_id, gene_symbol)
+# Create the gene table
+gene <- permissible_values %>%
+  distinct(gene_accession_id, gene_symbol)
 
-# Save to .csv
+# Save the gene table
 write_csv(gene, file.path(clean_files_dir, "gene_clean.csv"))
 
-
-# Save parameter table to .csv
+# Save the parameter table
 write_csv(parameter_clean, file.path(clean_files_dir, "parameter_clean.csv"))
 
+# Save parameter conflicts separately for review
+write_csv(
+  parameter_conflicts,
+  file.path(clean_files_dir, "parameter_conflicts.csv")
+)
 
-# create analysis table with parameter id from parameter table
-analysis <- permissible_values %>% select(analysis_id, gene_accession_id, parameter_id,
-                                          mouse_strain, mouse_life_stage, pvalue) %>%
-  left_join(parameter_clean %>% select(parameter_id),
-            by = "parameter_id")
+# Save excluded strain records for review
+write_csv(
+  unexpected_strain_records,
+  file.path(clean_files_dir, "excluded_strain_records.csv")
+)
 
+# Check p-value validity in the final retained dataset
+permissible_values %>%
+  summarise(
+    total_records = n(),
+    missing_pvalues = sum(is.na(pvalue)),
+    negative_pvalues = sum(pvalue < 0, na.rm = TRUE),
+    pvalues_above_one = sum(pvalue > 1, na.rm = TRUE),
+    minimum_pvalue = min(pvalue, na.rm = TRUE),
+    maximum_pvalue = max(pvalue, na.rm = TRUE)
+  )
 
-# Save to .csv
-write_csv(analysis, file.path(clean_files_dir, "analysis_clean.csv"))
+# Inspect invalid p-values in the final retained dataset
+invalid_final_pvalues <- permissible_values %>%
+  filter(pvalue < 0 | pvalue > 1) %>%
+  select(
+    analysis_id,
+    gene_symbol,
+    gene_accession_id,
+    parameter_id,
+    pvalue,
+    pvalue_valid,
+    pvalue_qc_status
+  ) %>%
+  arrange(pvalue)
 
+print(invalid_final_pvalues, n = Inf, width = Inf)
+
+# Export the p-value QC audit
+write_csv(
+  invalid_final_pvalues,
+  file.path(clean_files_dir, "pvalue_qc_audit.csv")
+)
+```
+
+These out-of-range values are retained rather than deleted. Each was traced to its original source CSV, where the same value is already present in the `pvalue` field (`Pvalue` in one file), so the import code is not the cause. Queries to the IMPC statistical-result SOLR API by marker accession ID and parameter ID found no verified replacement: eight pairs had no matching record, one matched record had no p-value, and two matched pairs returned valid but non-matching p-values that could not be uniquely matched because zygosity is absent from the supplied files. No values were changed. All 11 are recorded as `Source value outside expected range` in `pvalue_qc_status`; no `Verified correction` was assigned.
+
+```{r}
+# Reproduce the IMPC statistical-result API check for each flagged record
+query_impc <- function(gene_id, parameter_id) {
+  response <- httr::GET(
+    "https://www.ebi.ac.uk/mi/impc/solr/statistical-result/select",
+    query = list(
+      q = paste0(
+        'marker_accession_id:"', gene_id,
+        '" AND parameter_stable_id:"', parameter_id, '"'
+      ),
+      fl = paste(
+        "marker_accession_id",
+        "marker_symbol",
+        "parameter_stable_id",
+        "parameter_name",
+        "p_value",
+        "life_stage_name",
+        "strain_name",
+        "zygosity",
+        "metadata_group",
+        sep = ","
+      ),
+      rows = 100,
+      wt = "json"
+    )
+  )
+
+  httr::stop_for_status(response)
+  parsed <- httr::content(response, as = "parsed", simplifyVector = TRUE)
+  docs <- parsed$response$docs
+
+  if (is.null(docs)) {
+    return(list())
+  }
+
+  if (is.data.frame(docs)) {
+    docs <- lapply(seq_len(nrow(docs)), function(i) as.list(docs[i, ]))
+  }
+
+  docs
+}
+
+reconcile_impc <- function(row) {
+  docs <- query_impc(row$gene_accession_id, row$parameter_id)
+
+  pvals <- vapply(
+    docs,
+    function(d) {
+      if (is.null(d$p_value)) NA_real_ else as.numeric(d$p_value)
+    },
+    numeric(1)
+  )
+
+  status <- if (length(docs) == 0) {
+    "No matching IMPC record"
+  } else if (all(is.na(pvals))) {
+    "Matched record without p-value"
+  } else if (any(pvals == row$pvalue)) {
+    "Source value confirmed by IMPC"
+  } else {
+    "No verified replacement"
+  }
+
+  tibble(
+    analysis_id = row$analysis_id,
+    gene_symbol = row$gene_symbol,
+    gene_accession_id = row$gene_accession_id,
+    parameter_id = row$parameter_id,
+    source_pvalue = row$pvalue,
+    source_file = file.path("data", paste0(row$analysis_id, ".csv")),
+    api_query = paste0(
+      'marker_accession_id:"', row$gene_accession_id,
+      '" AND parameter_stable_id:"', row$parameter_id, '"'
+    ),
+    api_record_count = length(docs),
+    api_pvalues = paste(na.omit(pvals), collapse = "; "),
+    reconciliation_status = status,
+    action_taken = "Retained; no verified replacement"
+  )
+}
+
+api_reconciliation <- map_dfr(
+  seq_len(nrow(invalid_final_pvalues)),
+  function(i) reconcile_impc(invalid_final_pvalues[i, ])
+)
+
+api_reconciliation %>%
+  count(reconciliation_status, sort = TRUE)
+
+api_reconciliation %>%
+  select(
+    analysis_id,
+    parameter_id,
+    source_pvalue,
+    api_record_count,
+    api_pvalues,
+    reconciliation_status
+  )
+
+# Export the API reconciliation log
+write_csv(
+  api_reconciliation,
+  file.path(clean_files_dir, "impc_pvalue_reconciliation.csv")
+)
 ```
 
 ```{r}
-#display number of duplicate analysis ID values
-sum(duplicated(analysis$analysis_id)) 
+# Create the final analysis table
+analysis <- permissible_values %>%
+  select(
+    analysis_id,
+    gene_accession_id,
+    parameter_id,
+    mouse_strain,
+    mouse_life_stage,
+    pvalue
+  )
 
-#display number of NA values of analysis_ID
-length(analysis$analysis_id[analysis$analysis_id == "NA"])
+# Check the analysis table
+glimpse(analysis)
 
-# display number of unique analysis ID values
-length(unique(analysis$analysis_id))
+# Check the number of records
+nrow(analysis)
+
+# Check duplicate analysis IDs
+sum(duplicated(analysis$analysis_id))
+
+# Check missing analysis IDs
+sum(is.na(analysis$analysis_id))
+
+# Check unique analysis IDs
+n_distinct(analysis$analysis_id)
+
+# Save the analysis table
+write_csv(analysis, file.path(clean_files_dir, "analysis_clean.csv"))
+```
+
+```{r}
+# Check exported files
+list.files(clean_files_dir)
+
+# Read the exported datasets
+gene_export <- read_csv(
+  file.path(clean_files_dir, "gene_clean.csv"),
+  show_col_types = FALSE
+)
+
+parameter_export <- read_csv(
+  file.path(clean_files_dir, "parameter_clean.csv"),
+  show_col_types = FALSE
+)
+
+analysis_export <- read_csv(
+  file.path(clean_files_dir, "analysis_clean.csv"),
+  show_col_types = FALSE
+)
+
+# Read the audit files
+conflicts_export <- read_csv(
+  file.path(clean_files_dir, "parameter_conflicts.csv"),
+  show_col_types = FALSE
+)
+
+excluded_export <- read_csv(
+  file.path(clean_files_dir, "excluded_strain_records.csv"),
+  show_col_types = FALSE
+)
+
+pvalue_qc_export <- read_csv(
+  file.path(clean_files_dir, "pvalue_qc_audit.csv"),
+  show_col_types = FALSE
+)
+
+reconciliation_export <- read_csv(
+  file.path(clean_files_dir, "impc_pvalue_reconciliation.csv"),
+  show_col_types = FALSE
+)
+
+# Check dimensions
+dim(gene_export)
+dim(parameter_export)
+dim(analysis_export)
+
+# Verify audit file dimensions
+dim(conflicts_export)
+dim(excluded_export)
+dim(pvalue_qc_export)
+dim(reconciliation_export)
+
+# Check duplicate gene-accession combinations
+gene_export %>%
+  count(gene_accession_id) %>%
+  filter(n > 1)
+
+# Check duplicate parameter IDs
+parameter_export %>%
+  count(parameter_id) %>%
+  filter(n > 1)
+
+# Check duplicate analysis IDs
+sum(duplicated(analysis_export$analysis_id))
+
+# Check missing analysis IDs
+sum(is.na(analysis_export$analysis_id))
+```
+
+```{r}
+#| eval: false
+parameter_clean <- parameter_clean %>%
+  mutate(parameter_group = case_when(
+    parameter_group != "Other" ~ parameter_group,
+    str_detect(parameter_name, regex("image",  ignore_case = TRUE)) ~ "Image",
+    str_detect(parameter_name, regex("heart",  ignore_case = TRUE)) ~ "Heart",
+    str_detect(parameter_name, regex("liver",  ignore_case = TRUE)) ~ "Liver",
+    str_detect(parameter_name, regex("kidney",  ignore_case = TRUE)) ~ "Kidney",
+    str_detect(parameter_name, regex("eye",  ignore_case = TRUE)) ~ "Eye",
+    str_detect(parameter_name, regex("muscle",  ignore_case = TRUE)) ~ "Muscle",
+    str_detect(parameter_name, regex("bone",  ignore_case = TRUE)) ~ "Bone",
+    str_detect(parameter_name, regex("leg",  ignore_case = TRUE)) ~ "Leg",
+    str_detect(parameter_name, regex("arm",  ignore_case = TRUE)) ~ "Arm",
+    str_detect(parameter_name, regex("skin",  ignore_case = TRUE)) ~ "Skin",
+    str_detect(parameter_name, regex("sense",  ignore_case = TRUE)) ~ "Sense",
+    str_detect(parameter_name, regex("size",  ignore_case = TRUE)) ~ "Size",
+    TRUE ~ "Other"
+  ))
+
+parameter_clean$parameter_group <- as.factor(parameter_clean$parameter_group)
+summary(parameter_clean$parameter_group)
+```
+
+### MySQL export of the 10 tables
+
+```{r}
+#| eval: false
+MySQL <- dbConnect(MariaDB(),
+                   host = DB_host,
+                   port = DB_port,
+                   user = DB_User,
+                   #password = rstudioapi::askForPassword(),
+                   dbname = DB_name)
+
+mouse <- permissible_values %>%
+  distinct(strain = mouse_strain, life_stage = mouse_life_stage)
+mouse$mouse_id <- seq_len(nrow(mouse))
+
+united_results <- permissible_values %>%
+  left_join(mouse, by = c("mouse_strain" = "strain",
+                          "mouse_life_stage" = "life_stage")) %>%
+  left_join(impc_param_clean %>% select(-name), by = c("parameter_id" = "parameterId")) %>%
+  rename(
+    mouse_mgi_id = gene_accession_id,
+    life_stage = mouse_life_stage,
+    p_value = pvalue,
+    original_parameter_id = impcParameterOrigId,
+    parameter_description = description
+  ) %>%
+  left_join(parameter_clean %>% select(-parameter_name), by = "parameter_id") %>%
+  left_join(impc_proc_clean %>% rename(
+    original_description = description,
+    original_name = name,
+    parameter_is_mandatory = isMandatory
+  ), by = c("original_parameter_id" = "impcParameterOrigId"))
+
+dbAppendTable(MySQL, "mouse", mouse)
+
+original_parameter <- impc_param_clean %>%
+  distinct(original_parameter_id = impcParameterOrigId,
+           original_name = name,
+           original_description = description)
+dbAppendTable(MySQL, "original_parameter", original_parameter)
+
+mouse_mgi <- united_results %>% distinct(mouse_mgi_id)
+dbAppendTable(MySQL, "mouse_mgi", mouse_mgi)
+
+parameter <- united_results %>%
+  distinct(parameter_id, parameter_description, parameter_name,
+           original_parameter_id, parameter_is_mandatory)
+dbAppendTable(MySQL, "parameter", parameter)
+
+analysis <- united_results %>%
+  distinct(analysis_id, p_value, mouse_mgi_id, parameter_id, mouse_id)
+dbAppendTable(MySQL, "analysis", analysis)
+
+disease_long <- disease_info %>%
+  separate_longer_delim(OMIM.IDs, delim = "|") %>%
+  mutate(omim_id = trimws(OMIM.IDs)) %>%
+  filter(!is.na(omim_id))
+
+omim <- disease_long %>% distinct(omim_id = OMIM.IDs)
+dbAppendTable(MySQL, "omim", omim)
+
+do_disease <- disease_info %>%
+  distinct(do_disease_id = DO.Disease.ID, disease_name = DO.Disease.Name)
+dbAppendTable(MySQL, "do_disease", do_disease)
+
+mouse_mgi_gene_symbol <- united_results %>%
+  distinct(gene_symbol, mouse_mgi_id) %>%
+  mutate(mouse_mgi_gene_symbol_id = row_number()) %>%
+  select(mouse_mgi_gene_symbol_id, gene_symbol, mouse_mgi_id)
+dbAppendTable(MySQL, "mouse_mgi_gene_symbol", mouse_mgi_gene_symbol)
+
+mouse_mgi_omim_do_disease <- disease_long %>%
+  mutate(do_disease_id = trimws(DO.Disease.ID),
+         omim_id = trimws(OMIM.IDs),
+         mouse_mgi_id = trimws(Mouse.MGI.ID)) %>%
+  filter(!is.na(do_disease_id), !is.na(omim_id), !is.na(mouse_mgi_id),
+         mouse_mgi_id %in% mouse_mgi$mouse_mgi_id) %>%
+  distinct(do_disease_id, omim_id, mouse_mgi_id) %>%
+  mutate(mouse_mgi_omim_do_disease_id = row_number())
+dbAppendTable(MySQL, "mouse_mgi_omim_do_disease", mouse_mgi_omim_do_disease)
+
+parameter_groupings <- united_results %>%
+  distinct(parameter_id, grouping_name = parameter_group) %>%
+  mutate(grouping_name_id = row_number())
+dbAppendTable(MySQL, "parameter_groupings", parameter_groupings)
 ```
