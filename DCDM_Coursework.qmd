@@ -1,6 +1,7 @@
 ---
 title: "DCDM_Coursework"
 format: html
+editor: visual
 ---
 
 ## Loading necessary libraries
@@ -689,7 +690,7 @@ write_csv(
 )
 ```
 
-These out-of-range values are retained rather than deleted. Each was traced to its original source CSV, where the same value is already present in the `pvalue` field (`Pvalue` in one file), so the import code is not the cause. Queries to the IMPC statistical-result SOLR API by marker accession ID and parameter ID found no verified replacement: eight pairs had no matching record, one matched record had no p-value, and two matched pairs returned valid but non-matching p-values that could not be uniquely matched because zygosity is absent from the supplied files. No values were changed. All 11 are recorded as `Source value outside expected range` in `pvalue_qc_status`; no `Verified correction` was assigned. The p-values in the final analysis are therefore not fully validated.
+These out-of-range values are retained rather than deleted. Each was traced to its original source CSV, where the same value is already present in the `pvalue` field (`Pvalue` in one file), so the import code is not the cause. Queries to the IMPC statistical-result SOLR API by marker accession ID and parameter ID found no verified replacement: eight pairs had no matching record, one matched record had no p-value, and two matched pairs returned valid but non-matching p-values that could not be uniquely matched because zygosity is absent from the supplied files. No values were changed. All 11 are recorded as `Source value outside expected range` in `pvalue_qc_status`; no `Verified correction` was assigned.
 
 ```{r}
 # Reproduce the IMPC statistical-result API check for each flagged record
@@ -895,4 +896,115 @@ sum(duplicated(analysis_export$analysis_id))
 
 # Check missing analysis IDs
 sum(is.na(analysis_export$analysis_id))
+```
+
+```{r}
+#| eval: false
+parameter_clean <- parameter_clean %>%
+  mutate(parameter_group = case_when(
+    parameter_group != "Other" ~ parameter_group,
+    str_detect(parameter_name, regex("image",  ignore_case = TRUE)) ~ "Image",
+    str_detect(parameter_name, regex("heart",  ignore_case = TRUE)) ~ "Heart",
+    str_detect(parameter_name, regex("liver",  ignore_case = TRUE)) ~ "Liver",
+    str_detect(parameter_name, regex("kidney",  ignore_case = TRUE)) ~ "Kidney",
+    str_detect(parameter_name, regex("eye",  ignore_case = TRUE)) ~ "Eye",
+    str_detect(parameter_name, regex("muscle",  ignore_case = TRUE)) ~ "Muscle",
+    str_detect(parameter_name, regex("bone",  ignore_case = TRUE)) ~ "Bone",
+    str_detect(parameter_name, regex("leg",  ignore_case = TRUE)) ~ "Leg",
+    str_detect(parameter_name, regex("arm",  ignore_case = TRUE)) ~ "Arm",
+    str_detect(parameter_name, regex("skin",  ignore_case = TRUE)) ~ "Skin",
+    str_detect(parameter_name, regex("sense",  ignore_case = TRUE)) ~ "Sense",
+    str_detect(parameter_name, regex("size",  ignore_case = TRUE)) ~ "Size",
+    TRUE ~ "Other"
+  ))
+
+parameter_clean$parameter_group <- as.factor(parameter_clean$parameter_group)
+summary(parameter_clean$parameter_group)
+```
+
+### MySQL export of the 10 tables
+
+```{r}
+#| eval: false
+MySQL <- dbConnect(MariaDB(),
+                   host = DB_host,
+                   port = DB_port,
+                   user = DB_User,
+                   #password = rstudioapi::askForPassword(),
+                   dbname = DB_name)
+
+mouse <- permissible_values %>%
+  distinct(strain = mouse_strain, life_stage = mouse_life_stage)
+mouse$mouse_id <- seq_len(nrow(mouse))
+
+united_results <- permissible_values %>%
+  left_join(mouse, by = c("mouse_strain" = "strain",
+                          "mouse_life_stage" = "life_stage")) %>%
+  left_join(impc_param_clean %>% select(-name), by = c("parameter_id" = "parameterId")) %>%
+  rename(
+    mouse_mgi_id = gene_accession_id,
+    life_stage = mouse_life_stage,
+    p_value = pvalue,
+    original_parameter_id = impcParameterOrigId,
+    parameter_description = description
+  ) %>%
+  left_join(parameter_clean %>% select(-parameter_name), by = "parameter_id") %>%
+  left_join(impc_proc_clean %>% rename(
+    original_description = description,
+    original_name = name,
+    parameter_is_mandatory = isMandatory
+  ), by = c("original_parameter_id" = "impcParameterOrigId"))
+
+dbAppendTable(MySQL, "mouse", mouse)
+
+original_parameter <- impc_param_clean %>%
+  distinct(original_parameter_id = impcParameterOrigId,
+           original_name = name,
+           original_description = description)
+dbAppendTable(MySQL, "original_parameter", original_parameter)
+
+mouse_mgi <- united_results %>% distinct(mouse_mgi_id)
+dbAppendTable(MySQL, "mouse_mgi", mouse_mgi)
+
+parameter <- united_results %>%
+  distinct(parameter_id, parameter_description, parameter_name,
+           original_parameter_id, parameter_is_mandatory)
+dbAppendTable(MySQL, "parameter", parameter)
+
+analysis <- united_results %>%
+  distinct(analysis_id, p_value, mouse_mgi_id, parameter_id, mouse_id)
+dbAppendTable(MySQL, "analysis", analysis)
+
+disease_long <- disease_info %>%
+  separate_longer_delim(OMIM.IDs, delim = "|") %>%
+  mutate(omim_id = trimws(OMIM.IDs)) %>%
+  filter(!is.na(omim_id))
+
+omim <- disease_long %>% distinct(omim_id = OMIM.IDs)
+dbAppendTable(MySQL, "omim", omim)
+
+do_disease <- disease_info %>%
+  distinct(do_disease_id = DO.Disease.ID, disease_name = DO.Disease.Name)
+dbAppendTable(MySQL, "do_disease", do_disease)
+
+mouse_mgi_gene_symbol <- united_results %>%
+  distinct(gene_symbol, mouse_mgi_id) %>%
+  mutate(mouse_mgi_gene_symbol_id = row_number()) %>%
+  select(mouse_mgi_gene_symbol_id, gene_symbol, mouse_mgi_id)
+dbAppendTable(MySQL, "mouse_mgi_gene_symbol", mouse_mgi_gene_symbol)
+
+mouse_mgi_omim_do_disease <- disease_long %>%
+  mutate(do_disease_id = trimws(DO.Disease.ID),
+         omim_id = trimws(OMIM.IDs),
+         mouse_mgi_id = trimws(Mouse.MGI.ID)) %>%
+  filter(!is.na(do_disease_id), !is.na(omim_id), !is.na(mouse_mgi_id),
+         mouse_mgi_id %in% mouse_mgi$mouse_mgi_id) %>%
+  distinct(do_disease_id, omim_id, mouse_mgi_id) %>%
+  mutate(mouse_mgi_omim_do_disease_id = row_number())
+dbAppendTable(MySQL, "mouse_mgi_omim_do_disease", mouse_mgi_omim_do_disease)
+
+parameter_groupings <- united_results %>%
+  distinct(parameter_id, grouping_name = parameter_group) %>%
+  mutate(grouping_name_id = row_number())
+dbAppendTable(MySQL, "parameter_groupings", parameter_groupings)
 ```
