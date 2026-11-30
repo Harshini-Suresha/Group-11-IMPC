@@ -17,10 +17,10 @@ zdata <- r"(C:\Users\tomar\Documents\Uni\Group11\Group-11-Data\Group5.zip)"
 data_dir <- r"(C:\Users\tomar\Documents\Uni\Group11\Group-11-Data\)"
 
 # To put results of cleaning into database
-DB_name <- #
-DB_host <- #
-DB_port <- #
-DB_User <- #
+DB_name <- "gr11"
+DB_host <- "localhost"
+DB_port <- 3306
+DB_User <- "hiro"
 
 ```
 
@@ -595,7 +595,7 @@ reconcile_impc <- function(row) {
     status <- "No matching IMPC record"
   } else if (all(is.na(pvals))) {
     status <- "Matched record without p-value"
-  } else if (any(pvals == row$pvalue)) {
+  } else if (any(pvals == row$pvalue, na.rm = TRUE)) {
     status <- "Source value confirmed by IMPC"
   } else {
     status <- "No verified replacement"
