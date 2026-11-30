@@ -30,23 +30,27 @@ library(pheatmap)
 ui <- fluidPage(
 
     # Application title
-    titlePanel("Placeholder"),
-
+    titlePanel("R shiny visualisation of the cleaned database"),
+    checkboxInput("show_all_genes", "Show all genes", value = FALSE),
+    
     # For (0) - they want to select a particular knockout mouse 
     selectInput( "knockout_mouse",
       "Select particular knockout mouse:",
       choices = NULL,
       multiple = FALSE
       ),
+      
+    h4("Phenotype group scores for selected knockout mouse"),
     plotOutput("plot_1"),
      selectInput( "phenotype",
       "Select particular phenotype:",
       choices = NULL,
       multiple = FALSE
       ),
+    h4("Knockout mice scores for selected phenotype group"),
     plotOutput("plot_2"), 
 
-     h3("Gene clustering based on phenotype scores"),
+     h4("Gene clustering based on phenotype scores"),
     plotOutput("plot_3", height = "600px")
 )
 
@@ -65,11 +69,11 @@ df_phynotype_statistical_scores <- data.frame(
  
  
  MySQL <- dbConnect(MariaDB(), # this is a local test
-                    host     =  "127.0.0.1",
+                    host     =  "localhost",
                     port     = 3306,
-                    user     = "hiro",
-                    #password = Sys.getenv("MYSQL_PWD"),
-                    dbname   = "gr11")
+                    user     = "root",
+                    password = askpass::askpass("MySQL password: "),
+                    dbname   = "database5")
 
  onStop(function() dbDisconnect(MySQL))
 
@@ -84,46 +88,64 @@ df_phynotype_statistical_scores <- data.frame(
  GROUP BY pg.grouping_name, g.gene_symbol
  ")
 
+gene_query <- c("Ica1","Dclk1" ,"Lpcat1" ,"Irag2")
+filtered_data <- reactive({
+  df_phynotype_statistical_scores <- df_phynotype_statistical_scores[df_phynotype_statistical_scores$p_value > 0 ,]
+  if (input$show_all_genes){
+    return(df_phynotype_statistical_scores)
+  } else {
+    return(df_phynotype_statistical_scores[df_phynotype_statistical_scores$knockout %in% gene_query,])
+  }
+}
+)
+
+
 # Check data for Plot 3
-print(head(df_phynotype_statistical_scores))
-print(dim(df_phynotype_statistical_scores))
-print(colSums(is.na(df_phynotype_statistical_scores)))
-print(n_distinct(df_phynotype_statistical_scores$knockout))
-print(n_distinct(df_phynotype_statistical_scores$phenotype))
-print(table(df_phynotype_statistical_scores$phenotype))
-print(summary(df_phynotype_statistical_scores$p_value))
-print(sum(df_phynotype_statistical_scores$p_value == 0, na.rm = TRUE))
+#print(head(df_phynotype_statistical_scores))
+#print(dim(df_phynotype_statistical_scores))
+#print(colSums(is.na(df_phynotype_statistical_scores)))
+#print(n_distinct(df_phynotype_statistical_scores$knockout))
+#print(n_distinct(df_phynotype_statistical_scores$phenotype))
+#print(table(df_phynotype_statistical_scores$phenotype))
+#print(summary(df_phynotype_statistical_scores$p_value))
+#print(sum(df_phynotype_statistical_scores$p_value == 0, na.rm = TRUE))
 
 # Prepare data for Plot 3
-df_for_plot_3 <- df_phynotype_statistical_scores %>%
+
+df_for_plot_3 <- reactive({
+  filtered_data() %>%
   mutate(neg_log_p = -log10(p_value)) %>%
   select(knockout, phenotype, neg_log_p) %>%
   pivot_wider(
     names_from = phenotype,
     values_from = neg_log_p
   )
+})
 
-clustering_matrix <- df_for_plot_3 %>%
+clustering_matrix <- reactive(
+  df_for_plot_3() %>%
   column_to_rownames("knockout") %>%
   as.matrix()
+)
+#print(clustering_matrix)
 
-print(clustering_matrix)
+gene_distance <- reactive(dist(clustering_matrix(), method = "euclidean"))
+gene_clusters <- reactive(hclust(gene_distance(), method = "complete"))
+observe({
+  updateSelectInput(session, "knockout_mouse", choices = unique( filtered_data()$knockout ) )
+  updateSelectInput(session, "phenotype", choices = unique( filtered_data()$phenotype ) )
+})
 
-gene_distance <- dist(clustering_matrix, method = "euclidean")
-gene_clusters <- hclust(gene_distance, method = "complete")
-
-  updateSelectInput(session, "knockout_mouse", choices = unique( df_phynotype_statistical_scores$knockout ) )
-  updateSelectInput(session, "phenotype", choices = unique( df_phynotype_statistical_scores$phenotype ) )
     df_for_plots_1 <- reactive({
     req(input$phenotype)
-    df_phynotype_statistical_scores %>%
+    filtered_data() %>%
       filter(knockout == input$knockout_mouse) %>%
       mutate(neg_log_p = -log10(p_value),
              significant = p_value < 0.05)
   })
   df_for_plots_2 <- reactive({
     req(input$phenotype)
-    df_phynotype_statistical_scores %>%
+    filtered_data() %>%
       filter(phenotype == input$phenotype) %>%
       mutate(neg_log_p = -log10(p_value),
              significant = p_value < 0.05)
@@ -164,8 +186,8 @@ gene_clusters <- hclust(gene_distance, method = "complete")
 
   output$plot_3 <- renderPlot({
     pheatmap(
-      clustering_matrix,
-      cluster_rows = gene_clusters,
+      clustering_matrix(),
+      cluster_rows = gene_clusters(),
       cluster_cols = FALSE,
       scale = "none",
       color = colorRampPalette(c("white", "firebrick"))(100),

@@ -6,7 +6,9 @@ editor: visual
 
 ## Fill in data
 Please fill in the following data for script to work properly.
-Before running this data cleaning, run the ... .sql file to create the database. 
+Before running this data cleaning, run the sql script to create the database. 
+To run SQL script it is required to connect it to a MySQL server. This script was adjusted to work with local server.
+
 
 ```{r}
 
@@ -17,10 +19,11 @@ zdata <- r"(C:\Users\tomar\Documents\Uni\Group11\Group-11-Data\Group5.zip)"
 data_dir <- r"(C:\Users\tomar\Documents\Uni\Group11\Group-11-Data\)"
 
 # To put results of cleaning into database
-DB_name <- "gr11"
+DB_name <- "database5"
 DB_host <- "localhost"
 DB_port <- 3306
-DB_User <- "hiro"
+DB_User <- "root"
+DB_password <- askpass::askpass("MySQL password: ")
 
 ```
 
@@ -665,7 +668,6 @@ reconciliation_export <- read_csv(file.path(clean_files_dir, "impc_pvalue_reconc
 dim(gene_export)
 dim(parameter_export)
 dim(analysis_export)
-
 dim(conflicts_export)
 dim(excluded_export)
 dim(pvalue_qc_export)
@@ -686,17 +688,16 @@ parameter_clean <- parameter_clean %>%
   mutate(parameter_group = case_when(
     parameter_group != "Other" ~ parameter_group,
     str_detect(parameter_name, regex("image",  ignore_case = TRUE)) ~ "Image",
-    str_detect(parameter_name, regex("heart",  ignore_case = TRUE)) ~ "Heart",
-    str_detect(parameter_name, regex("liver",  ignore_case = TRUE)) ~ "Liver",
+    str_detect(parameter_name, regex("eye|retina|lens|vision",  ignore_case = TRUE)) ~ "Vision",
+    str_detect(parameter_name, regex("heart|vessel|artery",  ignore_case = TRUE)) ~ "Cardiovascular",
+    str_detect(parameter_name, regex("liver|hepato",  ignore_case = TRUE)) ~ "Liver",
     str_detect(parameter_name, regex("kidney",  ignore_case = TRUE)) ~ "Kidney",
-    str_detect(parameter_name, regex("eye",  ignore_case = TRUE)) ~ "Eye",
     str_detect(parameter_name, regex("muscle",  ignore_case = TRUE)) ~ "Muscle",
     str_detect(parameter_name, regex("bone",  ignore_case = TRUE)) ~ "Bone",
-    str_detect(parameter_name, regex("leg",  ignore_case = TRUE)) ~ "Leg",
-    str_detect(parameter_name, regex("arm",  ignore_case = TRUE)) ~ "Arm",
-    str_detect(parameter_name, regex("skin",  ignore_case = TRUE)) ~ "Skin",
+    str_detect(parameter_name, regex("skin|ectoderm",  ignore_case = TRUE)) ~ "Skin",
     str_detect(parameter_name, regex("sense",  ignore_case = TRUE)) ~ "Sense",
     str_detect(parameter_name, regex("size",  ignore_case = TRUE)) ~ "Size",
+    str_detect(parameter_name, regex("weight|mass",  ignore_case = TRUE)) ~ "Weight",
     .default = "Other"
   ))
 
@@ -713,12 +714,14 @@ summary(parameter_clean$parameter_group)
 
 # They will be put into the MySQL database, the connection parameters are stored in MySQL variable
 
-MySQL <- dbConnect(MariaDB(),
+  MySQL <- dbConnect(MariaDB(),
                  host = DB_host,
                  port = DB_port,
                  user = DB_User,
-                 #password = rstudioapi::askForPassword(),
+                 password = DB_password,
                  dbname = DB_name)
+
+
 
 # Empty the tables before filling them
 dbExecute(MySQL, "SET FOREIGN_KEY_CHECKS = 0")
