@@ -216,12 +216,10 @@ dim(results)
 glimpse(results)
 ```
 
-**Keeping only the 4 genes from query_genes**
+
 
 ```{r}
-results_selected <- results %>%
-  filter(gene_symbol %in% query_genes$gene_symbol)
-
+results_selected <- results
 unique(results_selected$gene_symbol)
 nrow(results_selected) # number of rows left
 
