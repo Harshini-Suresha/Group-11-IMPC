@@ -26,15 +26,15 @@ CREATE TABLE `analysis` (
   `analysis_id` varchar(15) NOT NULL,
   `p_value` double DEFAULT NULL,
   `mouse_mgi_id` varchar(11) NOT NULL,
-  `parameter_id` varchar(20) DEFAULT NULL,
-  `mouse_id` int DEFAULT NULL,
+  `parameter_id` varchar(20) NOT NULL,
+  `mouse_id` int NOT NULL,
   PRIMARY KEY (`analysis_id`),
   KEY `fk_mouse_mgi1` (`mouse_mgi_id`),
   KEY `fk_parameter1` (`parameter_id`),
   KEY `fk_mouse` (`mouse_id`),
-  CONSTRAINT `fk_mouse` FOREIGN KEY (`mouse_id`) REFERENCES `mouse` (`mouse_id`),
-  CONSTRAINT `fk_mouse_mgi1` FOREIGN KEY (`mouse_mgi_id`) REFERENCES `mouse_mgi` (`mouse_mgi_id`),
-  CONSTRAINT `fk_parameter1` FOREIGN KEY (`parameter_id`) REFERENCES `parameter` (`parameter_id`),
+  CONSTRAINT `fk_mouse` FOREIGN KEY (`mouse_id`) REFERENCES `mouse` (`mouse_id`) ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT `fk_mouse_mgi1` FOREIGN KEY (`mouse_mgi_id`) REFERENCES `mouse_mgi` (`mouse_mgi_id`) ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT `fk_parameter1` FOREIGN KEY (`parameter_id`) REFERENCES `parameter` (`parameter_id`) ON UPDATE CASCADE ON DELETE RESTRICT,
   CONSTRAINT `check_p_value` CHECK ((`p_value` between 0 and 1)),
   CONSTRAINT `min_length_analysis_id` CHECK ((char_length(`analysis_id`) >= 15))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -60,8 +60,9 @@ DROP TABLE IF EXISTS `do_disease`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `do_disease` (
   `do_disease_id` varchar(12) NOT NULL,
-  `disease_name` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`do_disease_id`)
+  `disease_name` varchar(255) NOT NULL,
+  PRIMARY KEY (`do_disease_id`),
+  KEY `idx_disease_name` (`disease_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -139,7 +140,8 @@ CREATE TABLE `mouse_mgi_gene_symbol` (
   `mouse_mgi_id` varchar(11) NOT NULL,
   PRIMARY KEY (`mouse_mgi_gene_symbol_id`),
   KEY `fk_mouse_mgi2` (`mouse_mgi_id`),
-  CONSTRAINT `fk_mouse_mgi2` FOREIGN KEY (`mouse_mgi_id`) REFERENCES `mouse_mgi` (`mouse_mgi_id`),
+  KEY `idx_gene_symbol` (`gene_symbol`),
+  CONSTRAINT `fk_mouse_mgi2` FOREIGN KEY (`mouse_mgi_id`) REFERENCES `mouse_mgi` (`mouse_mgi_id`) ON UPDATE CASCADE ON DELETE RESTRICT,
   CONSTRAINT `min_length_gene_symbol` CHECK ((char_length(`gene_symbol`) >= 1))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -170,9 +172,9 @@ CREATE TABLE `mouse_mgi_omim_do_disease` (
   KEY `fk_mouse_mgi3` (`mouse_mgi_id`),
   KEY `fk_omim` (`omim_id`),
   KEY `fk_do_disease` (`do_disease_id`),
-  CONSTRAINT `fk_do_disease` FOREIGN KEY (`do_disease_id`) REFERENCES `do_disease` (`do_disease_id`),
-  CONSTRAINT `fk_mouse_mgi3` FOREIGN KEY (`mouse_mgi_id`) REFERENCES `mouse_mgi` (`mouse_mgi_id`),
-  CONSTRAINT `fk_omim` FOREIGN KEY (`omim_id`) REFERENCES `omim` (`omim_id`)
+  CONSTRAINT `fk_do_disease` FOREIGN KEY (`do_disease_id`) REFERENCES `do_disease` (`do_disease_id`) ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT `fk_mouse_mgi3` FOREIGN KEY (`mouse_mgi_id`) REFERENCES `mouse_mgi` (`mouse_mgi_id`) ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT `fk_omim` FOREIGN KEY (`omim_id`) REFERENCES `omim` (`omim_id`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -249,7 +251,8 @@ CREATE TABLE `parameter` (
   `original_parameter_id` int DEFAULT NULL,
   PRIMARY KEY (`parameter_id`),
   UNIQUE KEY `original_parameter_id` (`original_parameter_id`),
-  CONSTRAINT `fk_original_parameter` FOREIGN KEY (`original_parameter_id`) REFERENCES `original_parameter` (`original_parameter_id`),
+  KEY `idx_parameter_name` (`parameter_name`),
+  CONSTRAINT `fk_original_parameter` FOREIGN KEY (`original_parameter_id`) REFERENCES `original_parameter` (`original_parameter_id`) ON UPDATE CASCADE ON DELETE RESTRICT,
   CONSTRAINT `min_length_parameter_id` CHECK ((char_length(`parameter_id`) >= 15)),
   CONSTRAINT `min_length_parameter_name` CHECK ((char_length(`parameter_name`) >= 2))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -273,12 +276,13 @@ DROP TABLE IF EXISTS `parameter_groupings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `parameter_groupings` (
-  `parameter_id` varchar(20) DEFAULT NULL,
-  `grouping_name` varchar(255) DEFAULT NULL,
+  `parameter_id` varchar(20) NOT NULL,
+  `grouping_name` varchar(255) NOT NULL,
   `grouping_name_id` int NOT NULL AUTO_INCREMENT,
   PRIMARY KEY (`grouping_name_id`),
   KEY `fk_parameter2` (`parameter_id`),
-  CONSTRAINT `fk_parameter2` FOREIGN KEY (`parameter_id`) REFERENCES `parameter` (`parameter_id`)
+  KEY `idx_grouping_name` (`grouping_name`),
+  CONSTRAINT `fk_parameter2` FOREIGN KEY (`parameter_id`) REFERENCES `parameter` (`parameter_id`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB AUTO_INCREMENT=198 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
