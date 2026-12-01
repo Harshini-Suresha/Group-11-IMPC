@@ -19,7 +19,7 @@ The Shiny app covers those three questions with bar charts and a heatmap.
 | File | What it does |
 | --- | --- |
 | `DCDM_Coursework.rmd` | The main cleaning script. It imports the raw files, cleans them, writes cleaned CSVs, does quality checks, and loads the final tables into MySQL. |
-| `create_database.sql` | Creates the empty `database5` schema with 10 tables and foreign keys. |
+| `create_database.sql` | Creates the empty `database5` schema with 10 connected tables, foreign keys, FK actions, and indexes. |
 | `database5_dump.sql` | A ready-to-import dump of the cleaned database, including the data. |
 | `r_shiny.r` | The Shiny app. It reads from MySQL and draws the three visualisations. |
 | `ER_diagram_dbeaver.png` | The DBeaver ER diagram built from the loaded `database5` database. |
@@ -34,11 +34,15 @@ Here are two views of the same schema. This first figure is the ER diagram we bu
 
 ![DBeaver ER diagram for the database5 schema](ER_diagram_dbeaver.png)
 
-This second figure is a compact version generated from the schema in `create_database.sql` and `database5_dump.sql`. The optional relationships reflect foreign keys that are nullable in the schema.
+This second figure is a compact version generated from the schema in `create_database.sql` and `database5_dump.sql`.
 
 ![ER diagram of the database5 schema](ER_diagram.svg)
 
 You can also open the [PNG version](ER_diagram.png) or the [Mermaid source](ER_diagram.mmd).
+
+Every table is connected in this schema — there are no orphan tables. `mouse`, `mouse_mgi`, `parameter`, `omim`, and `do_disease` are the parent tables, while `analysis`, `mouse_mgi_gene_symbol`, `mouse_mgi_omim_do_disease`, and `parameter_groupings` connect them to the results and lookups. The only deliberately optional FK is `parameter.original_parameter_id`, because some parameters do not have a matching IMPC metadata row.
+
+The SQL uses `ON UPDATE CASCADE` and `ON DELETE RESTRICT` on every FK, so identifier changes flow through but parent rows cannot be deleted accidentally. It also indexes the fields we look up most often: gene symbol, parameter name, grouping name, and disease name.
 
 ## The quick way: use the SQL dump
 
