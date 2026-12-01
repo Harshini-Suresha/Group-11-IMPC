@@ -32,26 +32,28 @@ ui <- fluidPage(
     # Application title
     titlePanel("R shiny visualisation of the cleaned database"),
     checkboxInput("show_all_genes", "Show all genes", value = FALSE),
-    
+    h5("Only phenotypes with not NA p-values are visualised. All parameters in *Image* grouping have NA p-values"),
     # For (0) - they want to select a particular knockout mouse 
+    h4("Phenotype group scores for selected knockout mouse"),
     selectInput( "knockout_mouse",
       "Select particular knockout mouse:",
       choices = NULL,
       multiple = FALSE
       ),
-      
-    h4("Phenotype group scores for selected knockout mouse"),
+    
+    
     plotOutput("plot_1"),
+    h4("Knockout mice scores for selected phenotype group"),
      selectInput( "phenotype",
       "Select particular phenotype:",
       choices = NULL,
       multiple = FALSE
       ),
-    h4("Knockout mice scores for selected phenotype group"),
+    
     plotOutput("plot_2"), 
 
      h4("Gene clustering based on phenotype scores"),
-    plotOutput("plot_3", height = "600px")
+    plotOutput("plot_3" , height = "auto")
 )
 
 # Define server logic required to draw a histogram
@@ -69,11 +71,11 @@ df_phynotype_statistical_scores <- data.frame(
  
  
  MySQL <- dbConnect(MariaDB(), # this is a local test
-                    host     =  "localhost",
-                    port     = 3306,
-                    user     = "root",
+                    host     =  readline("MySQL ip: "),
+                    port     = as.integer(readline("MySQL port number: ")),
+                    user     =  readline("MySQL user: "),
                     password = askpass::askpass("MySQL password: "),
-                    dbname   = "database5")
+                    dbname   = readline("MySQL database name: "))
 
  onStop(function() dbDisconnect(MySQL))
 
@@ -184,6 +186,13 @@ observe({
       theme(axis.text.x = element_text(angle = 45, hjust = 1))
   })
 
+height_plot3 <- reactive(
+  if (input$show_all_genes){
+    return(1200)
+  } else {
+    return(150)
+  }
+)
   output$plot_3 <- renderPlot({
     pheatmap(
       clustering_matrix(),
@@ -196,7 +205,7 @@ observe({
       main = "Gene clustering based on phenotype scores",
       legend = TRUE
     )
-  })
+  },  height = function() height_plot3() , width = "auto")
 }
 
 # Run the application 
