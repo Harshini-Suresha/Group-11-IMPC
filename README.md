@@ -1,6 +1,6 @@
-# Group 11 — IMPC knockout mouse project
+# Group 5 — IMPC knockout mouse project
 
-This is our Group 11 DCDM coursework project. We worked with IMPC knockout-mouse data, cleaned up the messy bits, loaded everything into a small MySQL database, and built a Shiny app so the results are actually easy to explore.
+This is our Group 5 DCDM coursework project. We worked with IMPC knockout-mouse data, cleaned up the messy bits, loaded everything into a small MySQL database, and built a Shiny app so the results are actually easy to explore.
 
 It is not a production system — it is a coursework project — but the cleaning steps and checks are written out properly so you can see how we got from the raw files to the final plots.
 
