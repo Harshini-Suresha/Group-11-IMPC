@@ -25,6 +25,74 @@ The Shiny app covers those three questions with bar charts and a heatmap.
 
 The raw `data/` folder is not tracked in Git because it is large and was provided separately. If you want to rerun the cleaning from scratch, you will need the original `Group5.zip` / `data` folder.
 
+## Database shape
+
+Here is the ER diagram for the MySQL database. It is also the structure described in `create_database.sql`. The optional relationships reflect foreign keys that are nullable in the schema.
+
+```mermaid
+erDiagram
+    MOUSE {
+        int mouse_id PK
+        varchar strain
+        varchar life_stage
+    }
+    MOUSE_MGI {
+        varchar mouse_mgi_id PK
+    }
+    ORIGINAL_PARAMETER {
+        int original_parameter_id PK
+        text original_description
+        varchar original_name
+    }
+    PARAMETER {
+        varchar parameter_id PK
+        text parameter_description
+        bool parameter_is_mandatory
+        varchar parameter_name
+        int original_parameter_id FK
+    }
+    ANALYSIS {
+        varchar analysis_id PK
+        double p_value
+        varchar mouse_mgi_id FK
+        varchar parameter_id FK
+        int mouse_id FK
+    }
+    OMIM {
+        varchar omim_id PK
+    }
+    DO_DISEASE {
+        varchar do_disease_id PK
+        varchar disease_name
+    }
+    MOUSE_MGI_GENE_SYMBOL {
+        int mouse_mgi_gene_symbol_id PK
+        varchar gene_symbol
+        varchar mouse_mgi_id FK
+    }
+    MOUSE_MGI_OMIM_DO_DISEASE {
+        int mouse_mgi_omim_do_disease_id PK
+        varchar mouse_mgi_id FK
+        varchar omim_id FK
+        varchar do_disease_id FK
+    }
+    PARAMETER_GROUPINGS {
+        int grouping_name_id PK
+        varchar parameter_id FK
+        varchar grouping_name
+    }
+
+    MOUSE ||--o{ ANALYSIS : "has results in"
+    MOUSE_MGI ||--o{ ANALYSIS : "appears in"
+    PARAMETER ||--o{ ANALYSIS : "measured in"
+    ORIGINAL_PARAMETER ||--o| PARAMETER : "describes"
+    MOUSE_MGI ||--o{ MOUSE_MGI_GENE_SYMBOL : "has symbol"
+    MOUSE_MGI ||--o{ MOUSE_MGI_OMIM_DO_DISEASE : "linked to disease"
+    OMIM ||--o{ MOUSE_MGI_OMIM_DO_DISEASE : "linked to disease"
+    DO_DISEASE ||--o{ MOUSE_MGI_OMIM_DO_DISEASE : "linked to disease"
+    PARAMETER ||--o{ PARAMETER_GROUPINGS : "grouped into"
+```
+
 ## The quick way: use the SQL dump
 
 If you just want to run the app, you do not need to rerun the cleaning.
