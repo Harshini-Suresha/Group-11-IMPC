@@ -22,14 +22,19 @@ The Shiny app covers those three questions with bar charts and a heatmap.
 | `create_database.sql` | Creates the empty `database5` schema with 10 tables and foreign keys. |
 | `database5_dump.sql` | A ready-to-import dump of the cleaned database, including the data. |
 | `r_shiny.r` | The Shiny app. It reads from MySQL and draws the three visualisations. |
-| `ER_diagram.svg` / `ER_diagram.png` | The rendered ER diagram for the database schema. |
-| `ER_diagram.mmd` | The Mermaid source used to generate the diagram. |
+| `ER_diagram_dbeaver.png` | The DBeaver ER diagram built from the loaded `database5` database. |
+| `ER_diagram.svg` / `ER_diagram.png` | A compact rendered ER diagram for the database schema. |
+| `ER_diagram.mmd` | The Mermaid source used to generate the compact diagram. |
 
 The raw `data/` folder is not tracked in Git because it is large and was provided separately. If you want to rerun the cleaning from scratch, you will need the original `Group5.zip` / `data` folder.
 
 ## Database shape
 
-Here is the ER diagram generated from the schema in `create_database.sql` and `database5_dump.sql`. The optional relationships reflect foreign keys that are nullable in the schema.
+Here are two views of the same schema. This first figure is the ER diagram we built in DBeaver after loading `database5_dump.sql`, so it shows the tables and columns as they appear in the database:
+
+![DBeaver ER diagram for the database5 schema](ER_diagram_dbeaver.png)
+
+This second figure is a compact version generated from the schema in `create_database.sql` and `database5_dump.sql`. The optional relationships reflect foreign keys that are nullable in the schema.
 
 ![ER diagram of the database5 schema](ER_diagram.svg)
 
