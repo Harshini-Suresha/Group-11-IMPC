@@ -80,10 +80,9 @@ It will ask for your MySQL password, then open in the browser.
 
 If you want to see the whole pipeline working:
 
-1. Put the original data back in place. The cleaning script expects `IMPC_SOP.csv`, `query_genes.csv`, `IMPC_procedure.txt`, `IMPC_parameter_description.txt`, `Disease_information.txt`, and a `data/` folder full of result CSVs.
-2. Open `DCDM_Coursework.rmd` and update the paths near the top. The current paths are from a Windows machine, so they will almost certainly need changing.
-3. Run `create_database.sql` against a local MySQL server to create the schema.
-4. Knit/run `DCDM_Coursework.rmd`. It installs missing R packages, cleans the data, writes CSVs into a `clean_files/` folder, and loads the tables into `database5`.
+1. Put the original data back in place. The cleaning script expects an initial data zip folder with the following structure: `IMPC_SOP.csv`, `query_genes.csv`, `IMPC_procedure.txt`, `IMPC_parameter_description.txt`, `Disease_information.txt`, and a `data/` folder full of result CSVs. Script will ask you the path to that zip folder.
+2. Run `step_1_create_db.sql` against a local MySQL server to create the schema.
+3. Run `step_2_cleaning.rmd` or `step_2_cleaning.r`. The script will ask you to enter the path to a zip folder with data, path where can it extract the data, as well as name, login details and address of the MySQL database. Script installs missing R packages, cleans the data, writes CSVs into a `clean_files/` folder, and loads the tables into provided database.
 
 One warning: the cleaning script truncates every table in `database5` before loading. Do not point it at a database you care about.
 
@@ -95,7 +94,7 @@ A few decisions are worth knowing about:
 - Mouse strains outside the SOP list (`C57BL`, `B6J`, `C3H`, `129SV`) are removed, and the removed rows are saved to `excluded_strain_records.csv`.
 - Life stages are tidied up, and `"Na"` is treated as missing.
 - Parameter names are compared between the result files and the IMPC metadata. Where they conflict, the conflict is saved in `parameter_conflicts.csv` instead of being guessed.
-- Eleven p-values were outside the expected 0–1 range. They were checked against the IMPC API and kept in the audit files (`pvalue_qc_audit.csv` and `impc_pvalue_reconciliation.csv`). Since the database has a `CHECK` constraint, those values are stored as `NULL` in the database rather than silently changed.
+- Eleven p-values were outside the expected 0–1 range. Since the database has a `CHECK` constraint, those values are stored as `NULL` in the database rather than silently changed.
 - The Shiny plots use `parameter_groupings`, which groups parameters into things like Weight, Brain, Grip Strength, Image, Vision, and so on.
 
 ## The Shiny app
@@ -110,9 +109,7 @@ By default the app filters to four genes: `Ica1`, `Dclk1`, `Lpcat1`, and `Irag2`
 
 ## Rough edges
 
-- The R paths in the cleaning script are machine-specific.
 - `r_shiny.r` installs most packages itself, but you may need `askpass` and `httr` installed manually.
-- The p-value reconciliation step needs an internet connection because it calls the IMPC API.
 - The reload step clears all tables first, so treat it as a rebuild, not an update.
 
 If you clone this just to look around, the SQL dump is the easiest starting point.
