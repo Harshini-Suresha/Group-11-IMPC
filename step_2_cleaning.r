@@ -1,21 +1,21 @@
 
 ## Fill in data
 #Please fill in the following data for script to work properly.
+#Ideally, create a new R Project with an Existing Directory in the unzipped file location. i.e. 'Group-5-IMPC'
+#Or place 'Group5.zip' in the same location as 'step_2_cleaning.r'.
 #Before running this data cleaning, run the sql script to create the database. 
 #To run SQL script it is required to connect it to a MySQL server. This script was adjusted to work with local server.
 
-# Path to zipped data
-zdata <- readline("Input the path to zipped data folder: ")
 
-# Path where to unzip the data. Warning - if there are files with the same names in the directory - script will overwrite it. 
-data_dir <- readline("Input the path where the data can be extracted: ")
 
 # To put results of cleaning into database
-DB_name <- readline("Input the MySQL database name: ")
-DB_host <- readline("Input the MySQL ip: ")
-DB_port <- readline("Input the MySQL connection port: ")
-DB_User <- readline("Input the MySQL user name: ")
-DB_password <- askpass::askpass("MySQL password: ")
+DB_name <- readline("Input the MySQL database name: ")  # 'database5'
+DB_host <- readline("Input the MySQL ip: ")             # 'localhost'
+DB_port <- readline("Input the MySQL connection port: ")   # Check connection port and enter
+DB_User <- readline("Input the MySQL user name: ")      # 'group5'
+DB_password <- askpass::askpass("MySQL password: ")     # Enter personal MySQL password
+
+
 
 # Setup
 
@@ -30,10 +30,14 @@ library(DBI)
 library(RMariaDB)
 
 
+# Path to zipped folder containing raw files
+zdata <- here("Group5.zip")
 
-unzip(zdata, exdir = data_dir)
+# Unzip Group5.zip file
+unzip(zdata)
 
-target_dir = file.path(data_dir, "Group5")
+# Target directory for raw files
+target_dir = here("Group5")
 
 
 
@@ -118,9 +122,7 @@ cat("\n")
 summary(impc_param_clean)
 
 
-### Saving the IMPC Param File
 
-write_csv(impc_param_clean, file.path(target_dir, "impc_param_clean.csv"))
 
 
 ## Cleaning IMPC_Proc
@@ -160,8 +162,6 @@ impc_proc_clean$isMandatory <- as.integer(toupper(trimws(impc_proc_clean$isManda
 table(impc_proc_clean$isMandatory, useNA = "ifany")
 
 
-#Saving the IMPC Proc File*
-write_csv(impc_proc_clean, file.path(target_dir, "impc_proc_clean.csv"))
 
 ## Batch import data files
 
@@ -271,27 +271,7 @@ nrow(permissible_values) # rows kept
 nrow(unexpected_strain_records) # rows removed
 
 
-#NB: The recoding of the strains below is not used, since it was not verified.
-# Since values in mouse strain are C57BL; B6J; C3H; 129SV, correct values that aren't
 
-# results <- results %>%
-#   mutate(mouse_strain = recode(mouse_strain,
-#                                "C50BL" = "C57BL",
-#                                "C51BL" = "C57BL",
-#                                "C52BL" = "C57BL",
-#                                "C53BL" = "C57BL",
-#                                "C54BL" = "C57BL",
-#                                "C55BL" = "C57BL",
-#                                "C56BL" = "C57BL",
-#                                "C58BL" = "C57BL",
-#                                "C59BL" = "C57BL",
-#                                "B0J" = "B6J",
-#                                "B3J" = "B6J",
-#                                "B8J" = "B6J",
-#                                "126SV" = "129SV",
-#                                "128SV" = "129SV"
-#                                ))
-#Clean mouse_life_stage column. Standardize the casing.
 
 unique(results$mouse_life_stage)  # Values are E12.5; E15.5; E18.5; E9.5; Early adult; Late adult; Middle aged adult
 
@@ -360,7 +340,7 @@ sum(is.na(permissible_values$parameter_name))
 sum(trimws(permissible_values$parameter_id) == "")
 sum(trimws(permissible_values$parameter_name) == "")
 
-#Check if parameter_id has more than one parameter_name
+#Fetching Parameter Names
 
 # parameter names from the batch data files
 batch_parameter_names <- permissible_values %>%
@@ -444,12 +424,14 @@ parameter_clean %>% count(parameter_group, sort = TRUE)
 
 ### Saving results to .csv files
 
-# keeping unique sets of gene_accession_id and gene_symbol
-gene <- permissible_values %>% distinct(gene_accession_id, gene_symbol)
-
 # Create the folder for the results
 clean_files_dir <- file.path(target_dir, "clean_files")
 dir.create(clean_files_dir, showWarnings = FALSE)
+
+
+# keeping unique sets of gene_accession_id and gene_symbol
+gene <- permissible_values %>% distinct(gene_accession_id, gene_symbol)
+
 
 # Save to .csv
 write_csv(gene, file.path(clean_files_dir, "gene_clean.csv"))
@@ -457,6 +439,14 @@ write_csv(gene, file.path(clean_files_dir, "gene_clean.csv"))
 
 # Save parameter table to .csv
 write_csv(parameter_clean, file.path(clean_files_dir, "parameter_clean.csv"))
+
+
+# Save impc param clean table to .csv
+write_csv(impc_param_clean, file.path(clean_files_dir, "impc_param_clean.csv"))
+
+
+# Save impc proc clean table to .csv
+write_csv(impc_proc_clean, file.path(clean_files_dir, "impc_proc_clean.csv"))
 
 
 # Save the paramIDs with several names and the removed strains too
