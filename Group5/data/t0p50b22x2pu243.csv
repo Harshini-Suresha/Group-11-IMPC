@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1933388
+gene_symbol,Bicc1
+mouse_strain,C57BL
+mouse_life_stage,E15.5
+parameter_id,IMPC_ABR_012_001
+pvalue,0.9815831
+parameter_name,30kHz-evoked ABR Threshold
+analysis_id,t0p50b22x2pu243

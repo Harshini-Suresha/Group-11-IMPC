@@ -1,0 +1,273 @@
+gene_accession_id,gene_symbol,mouse_strain,mouse_life_stage,parameter_id,pvalue,parameter_name,analysis_id
+MGI:1345633,Mars1,C50BL,E9.5,JAXLA_CSD_077_001,-0.1001191,Contact righting,01w9mn8fu9a9q75
+MGI:1913335,Eif3f,C51BL,Early adult,IMPC_HEM_004_001,0.475557,Hematocrit,02qq4mju48w664s
+MGI:2447762,Yeats2,C53BL,Early adult,IMPC_ABR_006_001,0.5447419,12kHz-evoked ABR Threshold,04i15o39y32saej
+MGI:1913367,Fmc1,C53BL,Early adult,IMPC_ABR_008_001,0.9730391,18kHz-evoked ABR Threshold,05mai261628364v
+MGI:1915094,Rab32,C56BL,Early adult,IMPC_CBC_011_001,0.4664141,Iron,05t6a7c62ct34o1
+MGI:1919173,Borcs6,C52BL,E9.5,IMPC_HEM_037_001,0.6258917,Basophil cell count,083dv89hd6a85vw
+MGI:2442201,Adap1,C50BL,Early adult,IMPC_CSD_030_001,0.05519277,Tremor,084e264gj90qjdk
+MGI:1927665,Sirt3,C58BL,Early adult,IMPC_DXA_002_001,0.08719166,Fat mass,0cbr4e9hkttqjsc
+MGI:3605773,Cimip2a,C54BL,Early adult,IMPC_HEM_003_001,0.7321358,Hemoglobin,0cua88a2zf8f6d6
+MGI:109242,Spin1,C53BL,E12.5,CCP_XRY_064_001,0.3835734,Thoracic processes,0d7zc0667ih6b9u
+MGI:1347090,Anxa10,C51BL,Early adult,IMPC_EYE_013_001,0.2438318,Pupil Dilation,0o42p8yw2o80409
+MGI:1913367,Fmc1,C51BL,E15.5,UCD_OWT_029_001,0.517281,Body length,0t8738b7064bpe9
+MGI:2444115,Hecw1,C56BL,Early adult,JAXLA_CSD_008_001,0.09471715,Coat - color pattern - back,0y47l52is5r996j
+MGI:1891214,Lhfpl1,C53BL,Early adult,JAXLA_CSD_077_001,0.9408648,Contact righting,0yi8d6c51247z6f
+MGI:1933388,Bicc1,C54BL,E9.5,IMPC_OFD_022_001,0.1204781,Percentage center time,116z5l20j93g86u
+MGI:1933388,Bicc1,C54BL,E9.5,IMPC_CSD_037_001,0.71342970000000006,Unexpected behaviors,1320hlws54bq6qb
+MGI:1330861,Dclk1,C55BL,Early adult,IMPC_OFD_007_001,0.5459181,Whole arena resting time,13bpw75yu1p8pk6
+MGI:1917678,Polr3b,C59BL,E12.5,IMPC_CSD_037_001,0.3224544,Unexpected behaviors,14yz12moc477986
+MGI:2137913,Loxl2,C56BL,Early adult,JAXLA_CSD_007_001,0.1966546,Coat - color - abdomen,15u892ah563n91j
+MGI:96136,Hmgn2,C53BL,NA,IMPC_EYE_013_001,0.5330366,Pupil Dilation,16560ijhzi1k9wp
+MGI:2447762,Yeats2,C51BL,Early adult,ESLIM_008_001_014,0.4858342,Touch escape,184e5n78i8693is
+MGI:1330861,Dclk1,C59BL,Early adult,IMPC_EYE_056_001,0.4657469,Mean left eye lens density,18hhv0rah8qnqc4
+MGI:1930618,Krit1,C58BL,E9.5,IMPC_HEM_033_001,0.718141,Monocyte differential count,19e2h96189w0e3d
+MGI:97361,Nos2,C50BL,Early adult,IMPC_CSD_037_001,0.1906904,Unexpected behaviors,1c05d0fw3eaz6bi
+MGI:2679007,Elmo3,C58BL,Early adult,IMPC_EYE_027_001,0.1565353,Persistence of hyaloid vascular system,1efz87thk4v5128
+MGI:1913367,Fmc1,C52BL,E12.5,IMPC_OFD_012_001,0.7914556,Periphery permanence time,1h496re1v80d2lh
+MGI:1923607,Trmt5,C55BL,E9.5,IMPC_GEP_024_001,0.1978574,Body wall morphology,1n29kc2w23xx18w
+MGI:1919173,Borcs6,C56BL,E9.5,IMPC_EYE_068_001,0.6262396,Left total retinal thickness,2037g7l423nqb5a
+MGI:1345633,Mars1,C53BL,E9.5,IMPC_OFD_013_001,0.7135613,Periphery average speed,21165de7qgtc7m0
+MGI:2444115,Hecw1,C53BL,Middle aged adult,IMPC_OFD_011_001,0.06763419,Periphery resting time,239c465553i4w22
+MGI:107372,Pter,C53BL,Early adult,CCP_XRY_001_001,0.4672864,Skull shape,25hdgtr002yrb05
+MGI:1924285,Kdm8,C52BL,Early adult,IMPC_EYE_056_001,0.816271,Mean left eye lens density,25zr5zrvycer4r4
+MGI:1917678,Polr3b,C58BL,E12.5,CCP_XRY_060_001,0.5269634,Transitional vertebrae,263n5b3ii9nkkc0
+MGI:2143990,Parp12,C50BL,Early adult,IMPC_DXA_003_001,0.1245211,Lean mass,26do73x0s8fxzdr
+MGI:98386,Sptan1,C50BL,E15.5,IMPC_CBC_015_001,0.1345614,Total cholesterol,2737nd8526112p8
+MGI:1927665,Sirt3,C58BL,Early adult,IMPC_GEL_042_001,0.7530339,Otic vesicle morphology,2769955993u99g7
+MGI:1202715,Tcf21,C51BL,Early adult,HRWL_OWT_001_001,0.3730448,Spleen weight,27wp5d7gv228e5t
+MGI:1923607,Trmt5,C58BL,E9.5,IMPC_EYE_092_001,0.9266228,Retina (combined),287pb6pw3df633d
+MGI:2137681,Sfxn5,C59BL,Early adult,IMPC_GEO_069_001,0.5720354,Delayed embryonic development,2c6t0gj59n1p769
+MGI:1345633,Mars1,C52BL,Early adult,IMPC_XRY_005_001,0.2968887,Teeth,2g6j3r754r8ae0h
+MGI:2448415,H2bc21,C56BL,Late adult,MGP_CSD_023_001,0.8829588,Dorsal coat/hair appearance,2q0qs1b1lo980e4
+MGI:1913346,Lamtor4,C50BL,Early adult,IMPC_ACS_035_001,0.6052405,% Pre-pulse inhibition - PPI3,2u88qd4ob0270x2
+MGI:1860083,Cd320,C50BL,Early adult,IMPC_CBC_011_001,0.8486756,Iron,30j779y93241tz6
+MGI:98386,Sptan1,C52BL,E15.5,IMPC_GEL_011_001,0.2091461,Embryo turning,322r5z931619tuo
+MGI:1923607,Trmt5,C50BL,Early adult,IMPC_HEM_037_001,0.9073633,Basophil cell count,32pgp5v700gf28q
+MGI:1349660,Pla2g2e,C55BL,Early adult,IMPC_GEL_063_001,0.3956526,Delayed embryonic development,362i4e5iff6z11g
+MGI:1921740,Mamstr,C56BL,Early adult,ESLIM_007_001_007,0.9944836,Periphery resting time,38u4282r29j448v
+MGI:1860083,Cd320,C59BL,Early adult,IMPC_GRS_010_001,0.9698981,Forelimb grip strength normalised against body weight,394dk00uz895139
+MGI:1917633,Cox10,C59BL,E9.5,ESLIM_011_001_006,0.7509672,110dB startle magnitude,39wc4pi83v6ehn2
+MGI:1336213,Mybpc1,C56BL,Early adult,ESLIM_008_001_003,0.8532619,Defecation,3c9y3i9f33mvylb
+MGI:96136,Hmgn2,C53BL,NA,IMPC_ABR_004_001,0.47221,6kHz-evoked ABR Threshold,3e66lpxi6a85020
+MGI:107444,Efna5,C50BL,Early adult,IMPC_GEL_011_001,0.6213622,Embryo turning,3g52j6zl5172802
+MGI:109242,Spin1,C50BL,E12.5,UCD_OWT_008_001,0.5831898,Liver weight,3h4edy54137by38
+MGI:1933388,Bicc1,C52BL,Early adult,IMPC_GEO_064_001,0.9433896,Edema,3skid044883nxo0
+MGI:1913335,Eif3f,C58BL,Early adult,ESLIM_011_001_703,0.722609,Prepulse inhibition - PP3,3t15y6jfptj6z87
+MGI:2137681,Sfxn5,C54BL,Early adult,ESLIM_007_001_003,0.7453645,Whole arena resting time,3vm30o166z4s9pr
+MGI:1347090,Anxa10,C51BL,Early adult,IMPC_HEM_036_001,0.4090971,Eosinophil cell count,3ws3eiskdf1ea92
+MGI:96391,ICA1,C53BL,Early adult,IMPC_CSD_078_001,0.2936354,Vocalization,3z54235w1169232
+MGI:3700200,Ift70a2,C55BL,Early adult,IMPC_CSD_029_001,0.6758901,Activity (body position),401s381u67348zw
+MGI:2444115,Hecw1,C54BL,Late adult,IMPC_GEP_005_002,0.05309779,Responsive to tactile stimuli,4030jb8ou931j9m
+MGI:2384812,Lpcat1,C54BL,Early adult,IMPC_CSD_033_001,0.7068535,Gait,40xl2ana75qbc1p
+MGI:3700200,Ift70a2,C53BL,Early adult,IMPC_CBC_058_001,0.6032152,Cholesterol ratio,42a400qnpy638g3
+MGI:96136,Hmgn2,C54BL,E15.5,IMPC_ABR_006_001,0.7346224,12kHz-evoked ABR Threshold,450870125u6i70e
+MGI:2158468,Ms4a3,C54BL,Early adult,IMPC_EYE_059_001,0.7267809,Mean right eye lens density,48tly85p454wcwt
+MGI:1920845,Ttll13,C58BL,Early adult,ESLIM_015_001_010,0.5925946,Phosphorus,49opk5133t056vf
+MGI:96743,Lamb1,C51BL,Early adult,IMPC_EYE_062_001,1.34554,Right total retinal thickness,49v3yo88yjuic5f
+MGI:1352449,Cxcl9,C50BL,Early adult,HRWLLA_CBC_010_001,0.6548338,Phosphorus,4gngp1d69i17ip2
+MGI:2448415,H2bc21,C51BL,Early adult,IMPC_EYE_059_001,0.8722119,Mean right eye lens density,4l3j8l06cm9m65n
+MGI:2448415,H2bc21,C53BL,E18.5,CCP_XRY_011_001,0.05512626,Fusion of ribs,4m830nocl79lp67
+MGI:1913367,Fmc1,C50BL,E18.5,IMPC_CBC_010_001,0.9435218,Phosphorus,4o8g6t4u0u935ft
+MGI:98386,Sptan1,C51BL,Early adult,IMPC_EYE_062_001,0.1596458,Right total retinal thickness,4pf85m9ydw9m0o4
+MGI:109242,Spin1,C52BL,E9.5,IMPC_HWT_008_001,0.05029649,Heart weight,4q2979899dieh83
+MGI:1913346,Lamtor4,C54BL,Early adult,ESLIM_011_001_703,0.6766827,Prepulse inhibition - PP3,4uf134s1e5ql858
+MGI:1927665,Sirt3,C53BL,Early adult,IMPC_GEP_024_001,0.9034315,Body wall morphology,51nyzz98fey8bz9
+MGI:1917377,Dpf3,C59BL,Early adult,JAXLA_CSD_039_001,0.2926899,Limb grasp,593w96zo3464u2e
+MGI:1922684,Cimip2c,C55BL,Early adult,JAX_OFD_013_001,0.5530351,Periphery average speed,5e86f0amdc3013k
+MGI:3700200,Ift70a2,C55BL,Early adult,ESLIM_011_001_705,0.1440442,Global prepulse inhibition,5hp4gblmjkq8j6d
+MGI:1913367,Fmc1,C51BL,Early adult,IMPC_OFD_016_001,0.445721,Center permanence time,607j4sl4uyg1g76
+MGI:2444298,G2e3,C52BL,Early adult,IMPC_CSD_061_001,0.99338630000000006,Skin color - tail,60ce4683k304ofq
+MGI:96743,Lamb1,C51BL,Early adult,IMPC_GEO_009_002,0.9130194,Hemorrhage,612h55jc2twrilh
+MGI:2444115,Hecw1,C56BL,Middle aged adult,IMPC_OFD_016_001,0.2848635,Center permanence time,61n7j57v3544090
+MGI:95707,Gh,C52BL,Early adult,IMPC_OFD_020_001,0.499301,Distance travelled - total,62922t06i7e9vto
+MGI:1891361,Psg29,C50BL,Early adult,ESLIM_011_001_705,0.5346456,Global prepulse inhibition,62a234w2oy24753
+MGI:1933388,Bicc1,C54BL,Early adult,IMPC_ABR_008_001,0.3671814,18kHz-evoked ABR Threshold,635pqy5i82d4k54
+MGI:94903,Dlx3,C58BL,E15.5,IMPC_OFD_007_001,0.2071069,Whole arena resting time,647dx1a1716t8j8
+MGI:1922684,Cimip2c,C56BL,Early adult,IMPC_CSD_030_001,0.7775916,Tremor,64dlc15wa9lo4kq
+MGI:96136,Hmgn2,C54BL,E15.5,CCP_XRY_010_001,0.7305519,Shape of ribs,66i07ye170iqp29
+MGI:1927594,Itm2c,C50BL,Early adult,IMPC_EYE_083_001,0.2622179,Vitreous,6726vq1afb72870
+MGI:2137681,Sfxn5,C51BL,Early adult,IMPC_LDT_008_001,0.5201764,Percent time in light,686rai736s2oono
+MGI:1930618,Krit1,C59BL,E9.5,ESLIM_008_001_013,0.5613081,Startle response,689vlw6404bn12v
+MGI:1924136,Fam81a,C52BL,Early adult,IMPC_GEL_058_001,0.5154009,Heart morphology,693e7xvmr0n4loi
+MGI:2447762,Yeats2,C55BL,Middle aged adult,MGP_CSD_018_001,1.050656,Head coat/hair appearance,699v490rz1btn90
+MGI:1298386,Tpd52l1,C53BL,Early adult,IMPC_DXA_010_001,0.09270116,Bone Area,6bbctf560r88mk8
+MGI:1917678,Polr3b,C51BL,E12.5,IMPC_DXA_007_001,0.2624239,BMC/Body weight,6bzh1z8ob82enq9
+MGI:98386,Sptan1,C51BL,E15.5,IMPC_LDT_008_001,0.7762582,Percent time in light,6c0v1v0gs8ta4a1
+MGI:1927657,Ms4a8a,C58BL,Early adult,IMPC_GEL_019_001,0.4809127,Chorioallantoic fusion,6ihus3uh047vfw6
+MGI:2443008,Trappc8,C56BL,E9.5,ESLIM_011_001_705,0.1392925,Global prepulse inhibition,6m0r8x723kw1ahf
+MGI:1927657,Ms4a8a,C53BL,Early adult,IMPC_IPG_011_001,0.3675327,Initial response to glucose challenge,6ou254r81ms912i
+MGI:1927665,Sirt3,C50BL,Early adult,IMPC_GEO_069_001,0.4286685,Delayed embryonic development,725xjh89145808t
+MGI:1929865,Nampt,C53BL,Early adult,UCD_OWT_002_001,0.6455802,Heart weight,74053wjq3w7r50s
+MGI:2442201,Adap1,C59BL,Early adult,IMPC_DXA_010_001,0.08009861,Bone Area,74t81790mq0q297
+MGI:2143990,Parp12,C58BL,Early adult,IMPC_CSD_029_001,0.1371114,Activity (body position),76kk49v625067sc
+MGI:96743,Lamb1,C59BL,E9.5,ESLIM_008_001_001,0.88483,Body position,78083297f8qfcw8
+MGI:1913743,Mrpl51,C59BL,E12.5,IMPC_CSD_078_001,0.2711671,Vocalization,7a90rnstp858ai1
+MGI:1313312,Khdrbs3,C50BL,Early adult,IMPC_OFD_012_001,0.4488241,Periphery permanence time,7ed102p9270891e
+MGI:1929865,Nampt,C51BL,E9.5,IMPC_GRS_010_001,0.6284284,Forelimb grip strength normalised against body weight,7n49p0i2g966ew7
+MGI:1913743,Mrpl51,C52BL,E9.5,IMPC_OFD_012_001,0.06423427,Periphery permanence time,7t0fz65v8hjbo7o
+MGI:2448415,H2bc21,C50BL,Late adult,IMPC_GRS_009_001,0.6860577,Forelimb and hindlimb grip strength measurement mean,7w42t4s4uaiu00q
+MGI:1913346,Lamtor4,C52BL,Early adult,MGP_CSD_018_001,0.9976674,Head coat/hair appearance,7z09n61027ji509
+MGI:2151153,Boc,C51BL,Early adult,IMPC_CSD_033_001,0.3129176,Gait,802b68175d06j95
+MGI:1919173,Borcs6,C56BL,Early adult,IMPC_GEL_063_001,0.6812256,Delayed embryonic development,808527e87x5372b
+MGI:2384860,Slc44a3,C53BL,Early adult,IMPC_CSD_037_001,0.4526903,Unexpected behaviors,80bqsbrf0no9sef
+MGI:2447762,Yeats2,C50BL,Early adult,IMPC_GEO_047_002,0.1288419,Microphthalmia,8114l3214bg7t44
+MGI:1914296,Tbc1d7,C55BL,E18.5,IMPC_GRS_011_001,0.0806589,Forelimb and hindlimb grip strength normalised against body weight,828d5gpk265yt1f
+MGI:1347090,Anxa10,C52BL,Early adult,IMPC_ACS_035_001,0.7534702,% Pre-pulse inhibition - PPI3,8343sf9byr477s6
+MGI:104709,Wbp2,C52BL,Early adult,JAX_LDT_003_001,0.1881355,Time mobile light side,83t7926el8yerg8
+MGI:1917315,Ankrd60,C53BL,Early adult,IMPC_CBC_058_001,0.383065,Cholesterol ratio,85k21o1896lxsi7
+MGI:95707,Gh,C53BL,Early adult,IMPC_HEM_036_001,0.2490285,Eosinophil cell count,8624o36ci080896
+MGI:1100848,Kpna4,C54BL,Early adult,M-G-P_007_001_007,0.7390076,Periphery - resting time,866vxjeiq80jdfd
+MGI:1927665,Sirt3,C56BL,Early adult,ESLIM_011_001_703,0.3218722,Prepulse inhibition - PP3,88k37ngxzx6t989
+MGI:1930618,Krit1,C55BL,E12.5,IMPC_IPG_011_001,0.08757773,Initial response to glucose challenge,8e268y248a6fc30
+MGI:1929865,Nampt,C55BL,E9.5,IMPC_DXA_002_001,0.847433,Fat mass,8m3bs03l77931o0
+MGI:1347090,Anxa10,C53BL,Early adult,IMPC_DXA_005_001,0.8118886,Bone Mineral Content (excluding skull),8o1acowt8c9fevi
+MGI:1915513,Pdhb,C54BL,E12.5,ESLIM_016_001_001,0.7979389,White blood cell count,8pg5rq794n8p06n
+MGI:3605773,Cimip2a,C58BL,Early adult,IMPC_GEP_017_001,0.06643392,Facial Morphology,8wjt160gtj8pid3
+MGI:1913105,Slc28a2,C52BL,Early adult,IMPC_CBC_003_001,0.06212612,Chloride,8y2w8x1i18s8zq6
+MGI:1927665,Sirt3,C51BL,Early adult,ESLIM_007_001_007,0.4838193,Periphery resting time,90z270c9m825hpl
+MGI:3700200,Ift70a2,C55BL,Early adult,ESLIM_019_001_007,0.3579223,IgE,91a4ti3v82593i7
+MGI:1913105,Slc28a2,C59BL,Early adult,IMPC_EYE_069_001,0.1250996,Left inner nuclear layer,91i77h5fs80pkb6
+MGI:2448415,H2bc21,C50BL,Middle aged adult,IMPC_OFD_019_001,0.1006617,Number of center entries,92i6ri6136rebz9
+MGI:1927665,Sirt3,C55BL,Early adult,IMPC_ACS_037_001,0.7741789,% Pre-pulse inhibition - Global,94n9mw96gcj914m
+MGI:2137913,Loxl2,C56BL,Early adult,ESLIM_011_001_703,0.6908139,Prepulse inhibition - PP3,94q3b221049kfyi
+MGI:1202715,Tcf21,C59BL,E15.5,IMPC_OFD_014_001,0.08168456,Center distance travelled,9649qh22tbeuo64
+MGI:1915878,Fbxw9,C50BL,Early adult,ESLIM_011_001_703,0.6696845,Prepulse inhibition - PP3,988444n720t6488
+MGI:99460,Notch3,C59BL,Early adult,tcp_chl_071_001,0.5441264,baseline Inspiratory time,9a91opaj332ff76
+MGI:1913105,Slc28a2,C54BL,Early adult,IMPC_ACS_037_001,0.2445163,% Pre-pulse inhibition - Global,9fk75x0w670k94i
+MGI:1347090,Anxa10,C56BL,Early adult,IMPC_DXA_010_001,0.4462864,Bone Area,9g3880u518k06gp
+MGI:1924136,Fam81a,C56BL,Early adult,IMPC_FEA_015_001,0.3707336,Cue Baseline % Freezing Time,9i369dhwaw386e3
+MGI:2442632,Cacna2d4,C58BL,Early adult,IMPC_ACS_035_001,0.6925661,% Pre-pulse inhibition - PPI3,9j5751rebc8xsdh
+MGI:1101768,H3f3b,C52BL,Early adult,MGP_CSD_018_001,0.4092047,Head coat/hair appearance,9pprn697832o007
+MGI:99460,Notch3,C59BL,Early adult,IMPC_HEM_002_001,0.748629,Red blood cell count,9r1s9ty9a2e16z2
+MGI:2385891,Zc3h12a,C50BL,Early adult,IMPC_EYE_063_001,0.7008654,Right inner nuclear layer,9rf6c0xbq8pk920
+MGI:98386,Sptan1,C51BL,E15.5,IMPC_OFD_007_001,0.2662839,Whole arena resting time,9ykjatrn667oa7m
+MGI:94903,Dlx3,C55BL,E9.5,IMPC_CSD_029_001,0.4048238,Activity (body position),9ziau3g292vhgk8
+MGI:1933169,Sacm1l,C56BL,Early adult,IMPC_OFD_020_001,0.08463628,Distance travelled - total,a496t9b17q39585
+MGI:1917633,Cox10,C53BL,Early adult,IMPC_CBC_018_001,0.2519553,Glucose,ak95wo97pl6149h
+MGI:2448415,H2bc21,C54BL,Late adult,IMPC_GEL_058_001,0.1253937,Heart morphology,ao92q71nvs029y6
+MGI:1345633,Mars1,C59BL,E9.5,IMPC_ACS_006_001,0.7832257,Response amplitude - S,ar6q34f25c1a02s
+MGI:2385891,Zc3h12a,C53BL,Early adult,IMPC_GEP_018_002,0.9677402,Facial Cleft,b1d0spd0hj6739y
+MGI:98386,Sptan1,C52BL,Early adult,ESLIM_008_001_014,0.79815,Touch escape,bfk8o70tid10m17
+MGI:109242,Spin1,C56BL,E9.5,CCP_XRY_010_001,0.1743364,Shape of ribs,bj6o16c89i49lae
+MGI:2681164,Plekha8,C56BL,Early adult,IMPC_DXA_004_001,0.4226031,Bone Mineral Density (excluding skull),bour0pg9659442d
+MGI:1915878,Fbxw9,C52BL,Early adult,IMPC_HEM_032_001,0.06189951,Lymphocyte cell count,bz769j5202y906f
+MGI:99178,Zfp30,C50BL,Early adult,ESLIM_008_001_013,0.9261626,Startle response,cg8885b0h2fl8cr
+MGI:2442201,Adap1,C52BL,Early adult,IMPC_CSD_028_001,0.9158267,Snout size,d36cp658bt22ps8
+MGI:2447762,Yeats2,C54BL,Late adult,MGP_CSD_018_001,0.4308248,Head coat/hair appearance,d3f5m72808t8x7f
+MGI:2444115,Hecw1,C52BL,Late adult,IMPC_DXA_007_001,0.4743207,BMC/Body weight,d3oclzz4019811e
+MGI:2442632,Cacna2d4,C58BL,Early adult,IMPC_CBC_009_001,0.3341178,Calcium,d664bc8pf6a4008
+MGI:97166,Msmb,C54BL,Early adult,IMPC_IPG_010_001,0.1541637,Fasted blood glucose concentration,d6ufgkj34q15299
+MGI:94903,Dlx3,C56BL,Early adult,JAXLA_CSD_039_001,0.3743442,Limb grasp,dh64u7ufl30iv0i
+MGI:2137681,Sfxn5,C50BL,Early adult,IMPC_OFD_012_001,0.7098428,Periphery permanence time,di321545kz68396
+MGI:1933388,Bicc1,C59BL,E15.5,ccp_imm_028_002,0.2231081,Effector CD4+ T helper cells - % of live leukocytes,dp875w95bfxo527
+MGI:1930618,Krit1,C59BL,E9.5,IMPC_GEO_069_001,0.1499385,Delayed embryonic development,dz600w9u1leqid5
+MGI:2681164,Plekha8,C53BL,Early adult,JAXLA_CSD_039_001,0.3020883,Limb grasp,e1m720493hh95zr
+MGI:94903,Dlx3,C55BL,E15.5,MGP_CSD_023_001,0.1856754,Dorsal coat/hair appearance,e5zzo556cq7231p
+MGI:2443008,Trappc8,C54BL,Early adult,ESLIM_011_001_010,0.3805181,PP4 + pulse startle magnitude,er7cj59l79p9ko1
+MGI:97749,Ppia,C56BL,Early adult,IMPC_ABR_008_001,0.9773924,18kHz-evoked ABR Threshold,erxj5dj1r4x2u74
+MGI:1913743,Mrpl51,C59BL,E12.5,IMPC_IPG_011_001,0.2777937,Initial response to glucose challenge,f152i7swxe937jh
+MGI:1917678,Polr3b,C55BL,E12.5,JAXLA_CSD_039_001,0.9350361,Limb grasp,f2u631ubj30w433
+MGI:2385891,Zc3h12a,C58BL,Early adult,IMPC_OFD_017_001,0.5625112,Center average speed,f4l226tx68hnpcx
+MGI:2448415,H2bc21,C51BL,Middle aged adult,IMPC_EYE_024_001,0.3284308,Retinal Blood Vessels,f7k054pyp09216f
+MGI:2137913,Loxl2,C59BL,Early adult,IMPC_EYE_069_001,0.7962667,Left inner nuclear layer,fl71e44j007v72x
+MGI:97166,Msmb,C56BL,Early adult,TCP_CHL_071_001,0.2873467,baseline Inspiratory time,fn85v4153svj368
+MGI:2443008,Trappc8,C53BL,Early adult,IMPC_CSD_010_001,0.7059588,Coat - color pattern - abdomen,g0gda6i40l11d07
+MGI:107444,Efna5,C55BL,Early adult,HRWLLA_CBC_010_001,0.4503304,Phosphorus,g87sg73n4586406
+MGI:1913105,Slc28a2,C58BL,Early adult,IMPC_OFD_014_001,0.2830129,Center distance travelled,g8el99uvd952x3g
+MGI:98386,SPTAN1,C58BL,E9.5,IMPC_GPO_003_001,0.7695595,Placenta Vasculature,g9s98462bdep96d
+MGI:1913105,Slc28a2,C55BL,Early adult,IMPC_DXA_007_001,0.9553126,BMC/Body weight,giv646cz7utm9hq
+MGI:1924285,Kdm8,C51BL,Early adult,IMPC_OFD_020_001,0.6808928,Distance travelled - total,gj2762lw6ns26jl
+MGI:1929865,Nampt,C58BL,Early adult,IMPC_EYE_058_001,0.4721356,Max right eye lens density,gr7tl0xis689205
+MGI:2443008,Trappc8,C50BL,E9.5,ESLIM_011_001_009,0.665074,PP3 + pulse startle magnitude,gswdx0t2t156pyx
+MGI:1917678,Polr3b,C53BL,E9.5,IMPC_CSD_029_001,0.8081156,Activity (body position),h10372597et9e7l
+MGI:1914296,Tbc1d7,C58BL,Early adult,IMPC_CBC_016_001,0.9631241,HDL-cholesterol,h13g3ry646ii804
+MGI:1933388,Bicc1,C51BL,E15.5,MGP_IMM_100_001,0.5955705,Resting NK cells - % of CD45+,h2i14a4iv60yqr1
+MGI:1924136,Fam81a,C52BL,Early adult,MGP_IMM_100_001,0.2175365,Resting NK cells - % of CD45+,h7gsyrb245rg800
+MGI:109242,Spin1,C54BL,E9.5,IMPC_OFD_020_001,0.2344375,Distance travelled - total,h7i88e167gr3om0
+MGI:109242,Spin1,C51BL,E12.5,CCP_IMM_032_002,0.1963551,Effector CD8+ T cells - % of live leukocytes,ha702qu0o4iw2h4
+MGI:2442201,Adap1,C56BL,Early adult,IMPC_ABR_006_001,0.625665,12kHz-evoked ABR Threshold,hn43w091fd39u7h
+MGI:1933946,Ptov1,C53BL,E18.5,UCD_OWT_002_001,0.9071386,Heart weight,i30904xv5w5w984
+MGI:1933388,Bicc1,C59BL,Early adult,IMPC_XRY_005_001,0.2740728,Teeth,i67tkcfx6ns637d
+MGI:2444298,G2e3,C56BL,Early adult,IMPC_EYE_069_001,0.4546637,Left inner nuclear layer,i70hyl729qn4kz4
+MGI:1933388,Bicc1,C52BL,Early adult,ESLIM_011_001_010,0.8692722,PP4 + pulse startle magnitude,i93xxo2corzhnpp
+MGI:2444115,Hecw1,C58BL,Middle aged adult,IMPC_EYE_013_001,0.3653309,Pupil Dilation,ic13q09zv09ry51
+MGI:104709,Wbp2,C52BL,Early adult,CCP_XRY_011_001,0.6256258,Fusion of ribs,j1fd32fop216e95
+MGI:96391,Ica1,C58BL,Early adult,JAXLA_CSD_008_001,0.7679971,Coat - color pattern - back,j34122t41n5f359
+MGI:3644478,Defb47,C55BL,Early adult,ucd_owt_004_001,0.5892373,Left kidney,j67qm9k2q4d2557
+MGI:2443008,Trappc8,C59BL,Early adult,IMPC_OFD_017_001,0.4600291,Center average speed,jd71k4uyg1mkh2p
+MGI:97308,Nfe2,C54BL,Early adult,IMPC_HEM_002_001,0.401001,Red blood cell count,jk651b75c9f4r72
+MGI:1921116,Pabir3,C55BL,Early adult,IMPC_DXA_010_001,0.4629771,Bone Area,k3u22kcmu9gsswx
+MGI:1919173,Borcs6,C53BL,Early adult,JAXLA_CSD_077_001,0.5759716,Contact righting,k71it7z12j6649n
+MGI:2137681,Sfxn5,C55BL,Early adult,IMPC_HEM_032_001,0.70051,Lymphocyte cell count,kc636y1c9884ngj
+MGI:97361,Nos2,C58BL,Early adult,IMPC_EYE_026_001,0.9784509,Retinal Blood Vessels Pattern,kmtf02eiejgzaz1
+MGI:106638,Pla2g2c,C58BL,Early adult,IMPC_GEO_069_001,0.74278979999999994,Delayed embryonic development,ks4k09z11q2c6ll
+MGI:3647046,Tmem170b,C58BL,Early adult,IMPC_GPO_002_001,0.1144016,Placenta Morphology,l37vbs06ux4u89n
+MGI:104709,Wbp2,C55BL,Early adult,IMPC_HEM_036_001,0.4288244,Eosinophil cell count,l658lb4whu4l3h6
+MGI:1920845,Ttll13,C52BL,Early adult,TCP_CHL_071_001,0.6343501,baseline Inspiratory time,lh3p8074wum8042
+MGI:1920845,Ttll13,C50BL,Early adult,IMPC_CBC_018_001,0.571775,Glucose,lifc104629md37c
+MGI:1924136,Fam81a,C54BL,Early adult,IMPC_ABR_008_001,0.5525209,18kHz-evoked ABR Threshold,ljgnk91395ktb57
+MGI:1915513,Pdhb,C54BL,E9.5,HRWLIP_CSD_077_001,0.9074763,Contact righting,ljgt2caf11n8lcu
+MGI:1330861,Dclk1,C56BL,Early adult,ESLIM_011_001_007,0.9667895,PP1 + pulse startle magnitude,lkf0w2s108kl846
+MGI:103258,Adad1,C53BL,Early adult,ESLIM_007_001_003,0.1185869,Whole arena resting time,lzt308982v0a41q
+MGI:1933946,Ptov1,C53BL,Early adult,MGP_CSD_023_001,0.2558142,Dorsal coat/hair appearance,m81i8pk9a1j96c5
+MGI:2384812,Lpcat1,C55BL,Early adult,IMPC_IPG_011_001,0.9441991,Initial response to glucose challenge,mh20qf2dh881527
+MGI:1924285,Kdm8,C51BL,Early adult,UCD_OWT_008_001,0.8192715,Liver weight,n0uo4tsez9u4665
+MGI:3644478,Defb47,C56BL,Early adult,IMPC_EYE_067_001,0.1375948,Left anterior chamber depth,n24vj3ea1bd2u85
+MGI:1930618,Krit1,C55BL,Early adult,IMPC_OFD_013_001,0.7703472,Periphery average speed,n2j18nrnvxe26yi
+MGI:96391,Ica1,C52BL,Early adult,HRWL_OWT_001_001,0.2221407,Spleen weight,n6yb0k0e6il6yf1
+MGI:2447762,Yeats2,C53BL,E9.5,JAX_LDT_003_001,0.5950705,Time mobile light side,n9bw5zvxi545m67
+MGI:1917678,Polr3b,C55BL,E9.5,IMPC_OFD_019_001,0.3716408,Number of center entries,n9q61s18hhrc0ky
+MGI:1917678,Polr3b,C54BL,Early adult,JAXLA_CSD_077_001,0.5610796,Contact righting,njo3407492d898a
+MGI:1924285,Kdm8,C56BL,Early adult,IMPC_HWT_008_001,0.3600718,Heart weight,nm2q4fgc11gr53t
+MGI:1349660,Pla2g2e,C51BL,Early adult,IMPC_CBC_012_001,0.08638545,Aspartate aminotransferase,o497eh6i94qb68x
+MGI:96743,Lamb1,C52BL,Early adult,IMPC_GEO_011_001,0.6522105,Blood Vessel Morphology,o4p06t03q11i650
+MGI:1202715,Tcf21,C50BL,E15.5,IMPC_CBC_023_001,0.9903122,Alpha-amylase,ojul42879z182xx
+MGI:108424,Irag2,C52BL,Early adult,IMPC_EYE_017_001,0.1902112,Lens Opacity,ok0st2296s3k228
+MGI:1913743,Mrpl51,C56BL,Early adult,IMPC_OFD_014_001,0.542365,Center distance travelled,ov5838ha0z3ja08
+MGI:1920845,TTLL13,C54BL,Early adult,IMPC_CBC_016_001,0.1748992,HDL-cholesterol,p0z7p665200mm1a
+MGI:2448415,H2bc21,C56BL,Early adult,IMPC_ABR_012_001,0.5683755,30kHz-evoked ABR Threshold,p75renokm032uu5
+MGI:1913346,Lamtor4,C50BL,Early adult,IMPC_EYE_013_001,0.7655153,Pupil Dilation,pjkhq6t71fu3238
+MGI:1922684,Cimip2c,C56BL,Early adult,IMPC_CBC_015_001,0.9353938,Total cholesterol,pov38z87f763o4m
+MGI:2442632,Cacna2d4,C59BL,Early adult,IMPC_OFD_012_001,0.6667678,Periphery permanence time,qefhd99ms16qk11
+MGI:1933126,Cdk5rap3,C54BL,Early adult,IMPC_EYE_027_001,1.29288e-9,Persistence of hyaloid vascular system,qgpx44u1c24s5mw
+MGI:1913743,Mrpl51,C51BL,E12.5,IMPC_CBC_023_001,0.2628405,Alpha-amylase,qju58873kk0a734
+MGI:98386,Sptan1,C52BL,E9.5,IMPC_GEO_064_001,0.3558762,Edema,qtja5r82jn146x2
+MGI:1330861,Dclk1,C50BL,Early adult,ESLIM_011_001_705,0.9304587,Global prepulse inhibition,rpq9ur7795qnj7t
+MGI:1336213,Mybpc1,C51BL,Early adult,MGP_IMM_033_001,0.5279787,Total NK cells - % of CD45+,rs0e7j9z03m5h0d
+MGI:1202715,Tcf21,C59BL,Early adult,IMPC_HEM_006_001,0.3944256,Mean corpuscular hemoglobin,rwzp7cw913hjdm1
+MGI:2443008,Trappc8,C59BL,Early adult,IMPC_DXA_003_001,0.298879,Lean mass,s10ez8nq04pt1p6
+MGI:2384812,Lpcat1,C53BL,Early adult,CCP_XRY_064_001,0.8602443,Thoracic processes,sug49235136hu21
+MGI:96743,Lamb1,C58BL,Early adult,IMPC_CBC_018_001,0.2589435,Glucose,tv01zd5sdqe4001
+MGI:1929865,Nampt,C50BL,E9.5,IMPC_IPG_010_001,0.5389531,Fasted blood glucose concentration,u25d3q9xl3qv666
+MGI:1860075,Ppt2,C53BL,Early adult,IMPC_EYE_063_001,0.6956422,Right inner nuclear layer,u43ukf7n0ya4343
+MGI:1927665,Sirt3,C51BL,Early adult,IMPC_EYE_013_001,0.1094298,Pupil Dilation,u59bf1v5cvw4iwj
+MGI:1922684,Cimip2c,C58BL,Early adult,JAXLA_CSD_008_001,0.2984819,Coat - color pattern - back,u5c48r664qfso67
+MGI:104709,Wbp2,C56BL,Early adult,IMPC_XRY_005_001,0.151657,Teeth,u81k9rktz582p1f
+MGI:99779,Chrna7,C55BL,Early adult,ESLIM_005_001_004,0.8128339,Bone Mineral Density (excluding skull),u873c3hi9v9l630
+MGI:1915878,Fbxw9,C54BL,Early adult,IMPC_HWT_008_001,0.1286131,Heart weight,uj0xpo02wqa24po
+MGI:96136,Hmgn2,C53BL,NA,IMPC_CBC_007_001,0.2643913,Albumin,uj4cw739x75r634
+MGI:1100867,Asic2,C52BL,Early adult,IMPC_GEO_069_001,0.1544743,Delayed embryonic development,uksc13zs28a36r2
+MGI:1933169,Sacm1l,C53BL,Early adult,IMPC_GEO_011_001,0.7037854,Blood Vessel Morphology,ul6e0pub737075q
+MGI:2143990,Parp12,C56BL,early adult,IMPC_DXA_009_001,0.2321768,Fat/Body weight,v3i3t0e0qaow373
+MGI:109242,Spin1,C50BL,E9.5,IMPC_LDT_007_001,0.2718113,Percent time in dark,v58678zzsy7ozb9
+MGI:96743,Lamb1,C51BL,Early adult,ESLIM_007_001_003,0.7130078,Whole arena resting time,w15329yj7jp5b71
+MGI:104709,Wbp2,C58BL,Early adult,MGP_CSD_023_001,0.2705925,Dorsal coat/hair appearance,wb894d416iz9ce8
+MGI:1923607,Trmt5,C59BL,Early adult,IMPC_HEM_029_001,0.4430325,Neutrophil differential count,wg363z24k16v92j
+MGI:2137681,Sfxn5,C58BL,Early adult,IMPC_CBC_058_001,0.1083619,Cholesterol ratio,wh21l68ld83cq00
+MGI:1919173,Borcs6,C54BL,E9.5,IMPC_DXA_009_001,0.2675952,Fat/Body weight,ws1i26r367y12wd
+MGI:108424,Irag2,C58BL,Early adult,IMPC_EYE_007_001,0.8818858,Cornea,wte4c8n8ozl49pr
+MGI:1860075,Ppt2,C59BL,Early adult,IMPC_HEM_027_001,0.563285,Red blood cell distribution width,x100l59r20cw5oo
+MGI:2448415,H2bc21,C55BL,Middle aged adult,IMPC_HEM_004_001,0.9880291,Hematocrit,x16g1sxv9deqkv7
+MGI:1347354,Homer2,C58BL,Early adult,IMPC_GEL_014_001,0.3741288,Allantois Morphology,x9h03361hbx4x78
+MGI:1917678,Polr3b,C53BL,E9.5,IMPC_GEL_060_001,1.090696,Neural tube morphology,xpv611537lz26o2
+MGI:2151153,Boc,C50BL,Early adult,IMPC_GEP_024_001,0.6099252,Body wall morphology,xy834n3z17ld601
+MGI:2685720,Acss3,C58BL,Early adult,IMPC_CBC_004_001,0.9645387,Urea (Blood Urea Nitrogen - BUN),y2t51mu48w4998i
+MGI:1101768,H3f3b,C56BL,Early adult,IMPC_ACS_006_001,2.466434e-6,Response amplitude - S,y356508ohtge581
+MGI:1913335,Eif3f,C52BL,Early adult,IMPC_EYE_056_001,0.9805121,Mean left eye lens density,yb2976s1r50t1t4
+MGI:1921116,Pabir3,C58BL,Early adult,IMPC_DXA_002_001,0.550717,Fat mass,yn55r5r36kh49m6
+MGI:1917678,Polr3b,C59BL,Early adult,IMPC_GEL_011_001,0.7535352,Embryo turning,yqj6437b7taw257
+MGI:2681164,Plekha8,C52BL,Early adult,ESLIM_011_001_705,0.9836683,Global prepulse inhibition,yx06x37v05k1984
+MGI:94903,Dlx3,C51BL,E15.5,IMPC_ACS_037_001,0.5824663,% Pre-pulse inhibition - Global,z135908j0v95l5y
+MGI:1919173,Borcs6,C54BL,E9.5,IMPC_CSD_039_001,0.6793387,Limb grasp,zj9rqxj0y3bv58h
+MGI:1347090,Anxa10,C59BL,Early adult,IMPC_OFD_016_001,0.4873673,Center permanence time,zjr89797h299jg4

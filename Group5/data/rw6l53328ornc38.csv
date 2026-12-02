@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1923607
+gene_symbol,Trmt5
+mouse_strain,C57BL
+mouse_life_stage,E9.5
+parameter_id,IMPC_ABR_006_001
+pvalue,0.06488391
+parameter_name,12kHz-evoked ABR Threshold
+analysis_id,rw6l53328ornc38

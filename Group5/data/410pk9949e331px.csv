@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1913346
+gene_symbol,Lamtor4
+mouse_strain,C57BL
+mouse_life_stage,Early adult
+parameter_id,IMPC_ABR_010_001
+pvalue,0.641211
+parameter_name,24kHz-evoked ABR Threshold
+analysis_id,410pk9949e331px

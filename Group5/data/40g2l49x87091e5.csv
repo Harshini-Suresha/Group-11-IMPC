@@ -1,0 +1,8 @@
+gene_accession_id,MGI:109242
+gene_symbol,Spin1
+mouse_strain,C57BL
+mouse_life_stage,E12.5
+parameter_id,IMPC_LDT_008_001
+pvalue,0.9455084
+parameter_name,Percent time in light
+analysis_id,40g2l49x87091e5

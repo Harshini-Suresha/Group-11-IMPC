@@ -1,0 +1,8 @@
+analysis_id,ra051ms24l0f042
+parameter_id,IMPC_GEO_064_001
+gene_symbol,Pdhb
+gene_accession_id,MGI:1915513
+mouse_strain,C57BL
+parameter_name,Edema
+mouse_life_stage,E12.5
+pvalue,0.2625654

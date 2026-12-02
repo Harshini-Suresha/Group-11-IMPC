@@ -1,0 +1,8 @@
+parameter_name,Mean corpuscular hemoglobin
+parameter_id,IMPC_HEM_006_001
+analysis_id,tgxyd02dq56aa3l
+gene_accession_id,MGI:1933946
+mouse_strain,C57BL
+gene_symbol,Ptov1
+pvalue,0.2384032
+mouse_life_stage,Early adult

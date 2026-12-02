@@ -1,0 +1,8 @@
+gene_accession_id,MGI:109242
+gene_symbol,SPIN1
+mouse_strain,C57BL
+mouse_life_stage,E12.5
+parameter_id,IMPC_HEM_033_001
+pvalue,0.5078758
+parameter_name,Monocyte differential count
+analysis_id,d53qk5i8a67a984
