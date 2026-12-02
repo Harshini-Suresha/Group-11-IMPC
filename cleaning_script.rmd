@@ -13,16 +13,16 @@ To run SQL script it is required to connect it to a MySQL server. This script wa
 ```{r}
 
 # Path to zipped data
-zdata <- r"(C:\Users\tomar\Documents\Uni\Group11\Group-11-Data\Group5.zip)"
+zdata <- readline("Input the path to zipped data folder: ")
 
 # Path where to unzip the data. Warning - if there are files with the same names in the directory - script will overwrite it. 
-data_dir <- r"(C:\Users\tomar\Documents\Uni\Group11\Group-11-Data\)"
+data_dir <- readline("Input the path where the data can be extracted: ")
 
 # To put results of cleaning into database
-DB_name <- "database5"
-DB_host <- "localhost"
-DB_port <- 3306
-DB_User <- "root"
+DB_name <- readline("Input the MySQL database name: ")
+DB_host <- readline("Input the MySQL ip: ")
+DB_port <- readline("Input the MySQL connection port: ")
+DB_User <- readline("Input the MySQL user name: ")
 DB_password <- askpass::askpass("MySQL password: ")
 
 ```
@@ -561,74 +561,6 @@ print(invalid_final_pvalues, n = Inf, width = Inf)
 write_csv(invalid_final_pvalues, file.path(clean_files_dir, "pvalue_qc_audit.csv"))
 ```
 
-NB: We keep these 11 p-values and don't change them. They are the same in the original csv files (column `pvalue`, in one file `Pvalue`), so it is not a mistake of our import. They were also searched in the IMPC API by gene_accession_id and parameter_id: 8 had no record, 1 had a record without a p-value, and 2 had other valid p-values, but we can't tell if it is the same result because there is no zygosity in our files. So all 11 are marked as `Source value outside expected range` in `pvalue_qc_status`.
-
-```{r}
-# Search for one gene + parameter in the IMPC API
-query_impc <- function(gene_id, parameter_id) {
-  response <- httr::GET(
-    "https://www.ebi.ac.uk/mi/impc/solr/statistical-result/select",
-    query = list(
-      q = paste0('marker_accession_id:"', gene_id, '" AND parameter_stable_id:"', parameter_id, '"'),
-      fl = "marker_accession_id,marker_symbol,parameter_stable_id,parameter_name,p_value,life_stage_name,strain_name,zygosity,metadata_group",
-      rows = 100,
-      wt = "json"))
-
-  httr::stop_for_status(response)
-  docs <- httr::content(response, as = "parsed", simplifyVector = TRUE)$response$docs
-
-  if (is.null(docs)) {
-    return(list())
-  }
-
-  if (is.data.frame(docs)) {
-    docs <- lapply(seq_len(nrow(docs)), function(i) as.list(docs[i, ])) # every row becomes a list
-  }
-
-  docs
-}
-
-# Compare our p-value with the ones from the API
-reconcile_impc <- function(row) {
-  docs <- query_impc(row$gene_accession_id, row$parameter_id)
-
-  pvals <- vapply(docs, function(d) if (is.null(d$p_value)) NA_real_ else as.numeric(d$p_value), numeric(1))
-
-  if (length(docs) == 0) {
-    status <- "No matching IMPC record"
-  } else if (all(is.na(pvals))) {
-    status <- "Matched record without p-value"
-  } else if (any(pvals == row$pvalue, na.rm = TRUE)) {
-    status <- "Source value confirmed by IMPC"
-  } else {
-    status <- "No verified replacement"
-  }
-
-  tibble(analysis_id = row$analysis_id,
-         gene_symbol = row$gene_symbol,
-         gene_accession_id = row$gene_accession_id,
-         parameter_id = row$parameter_id,
-         source_pvalue = row$pvalue,
-         source_file = file.path("data", paste0(row$analysis_id, ".csv")),
-         api_query = paste0('marker_accession_id:"', row$gene_accession_id, '" AND parameter_stable_id:"', row$parameter_id, '"'),
-         api_record_count = length(docs),
-         api_pvalues = paste(na.omit(pvals), collapse = "; "),
-         reconciliation_status = status,
-         action_taken = "Retained; no verified replacement")
-}
-
-api_reconciliation <- map_dfr(seq_len(nrow(invalid_final_pvalues)),
-                              function(i) reconcile_impc(invalid_final_pvalues[i, ]))
-
-api_reconciliation %>% count(reconciliation_status, sort = TRUE)
-
-api_reconciliation %>%
-  select(analysis_id, parameter_id, source_pvalue, api_record_count, api_pvalues, reconciliation_status)
-
-# Save to .csv
-write_csv(api_reconciliation, file.path(clean_files_dir, "impc_pvalue_reconciliation.csv"))
-```
-
 ```{r}
 # create analysis table
 analysis <- permissible_values %>%
@@ -663,7 +595,6 @@ analysis_export <- read_csv(file.path(clean_files_dir, "analysis_clean.csv"), sh
 conflicts_export <- read_csv(file.path(clean_files_dir, "parameter_conflicts.csv"), show_col_types = FALSE)
 excluded_export <- read_csv(file.path(clean_files_dir, "excluded_strain_records.csv"), show_col_types = FALSE)
 pvalue_qc_export <- read_csv(file.path(clean_files_dir, "pvalue_qc_audit.csv"), show_col_types = FALSE)
-reconciliation_export <- read_csv(file.path(clean_files_dir, "impc_pvalue_reconciliation.csv"), show_col_types = FALSE)
 
 dim(gene_export)
 dim(parameter_export)
@@ -671,7 +602,6 @@ dim(analysis_export)
 dim(conflicts_export)
 dim(excluded_export)
 dim(pvalue_qc_export)
-dim(reconciliation_export)
 
 # display duplicates of gene_accession_id and parameter_id
 gene_export %>% count(gene_accession_id) %>% filter(n > 1)
