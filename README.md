@@ -80,7 +80,7 @@ It will ask for your MySQL password, then open in the browser.
 
 If you want to see the whole pipeline working:
 
-1. Put the original data back in place. The cleaning script expects an initial data zip folder with the following structure: `IMPC_SOP.csv`, `query_genes.csv`, `IMPC_procedure.txt`, `IMPC_parameter_description.txt`, `Disease_information.txt`, and a `data/` folder full of result CSVs. Script will ask you the path to that zip folder.
+1. Download the `Group-5-IMPC` zip file and unzip it. Create a new R Project with an Existing Directory in the unzipped file location. i.e. `Group-5-IMPC`, or place `Group5.zip` in the same location as `step_2_cleaning.r` or `step_2_cleaning.rmd`.
 2. Run `step_1_create_db.sql` against a local MySQL server to create the schema.
 3. Run `step_2_cleaning.rmd` or `step_2_cleaning.r`. The script will ask you to enter the path to a zip folder with data, path where can it extract the data, as well as name, login details and address of the MySQL database. Script installs missing R packages, cleans the data, writes CSVs into a `clean_files/` folder, and loads the tables into provided database.
 

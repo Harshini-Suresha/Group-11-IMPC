@@ -2,7 +2,7 @@ CREATE DATABASE IF NOT EXISTS database5;
 USE database5;
 
 
-CREATE TABLE mouse (
+CREATE TABLE IF NOT EXISTS mouse (
   mouse_id int PRIMARY KEY,
   strain varchar(5) NOT NULL,
   life_stage varchar(17),
@@ -10,18 +10,19 @@ CREATE TABLE mouse (
   CONSTRAINT min_length_life_stage CHECK (CHAR_LENGTH(life_stage) >= 4)
 );
 
-CREATE TABLE mouse_mgi (
+CREATE TABLE IF NOT EXISTS mouse_mgi (
   mouse_mgi_id varchar(11) PRIMARY KEY NOT NULL,
   CONSTRAINT min_length_mouse_mgi_id CHECK (CHAR_LENGTH(mouse_mgi_id) >= 9)
 );
 
-CREATE TABLE procedure_info (
+CREATE TABLE IF NOT EXISTS procedure_info (
   original_parameter_id int PRIMARY KEY,
   procedure_name varchar(255),
   procedure_description TEXT
 );
 
-CREATE TABLE parameter (
+
+CREATE TABLE IF NOT EXISTS parameter (
   parameter_id varchar(20) PRIMARY KEY,
   parameter_description TEXT,
   parameter_is_mandatory bool,
@@ -36,7 +37,9 @@ CREATE TABLE parameter (
     ON DELETE RESTRICT
 );
 
-CREATE TABLE analysis (
+
+
+CREATE TABLE IF NOT EXISTS analysis (
   analysis_id varchar(15) PRIMARY KEY,
   p_value double,
   mouse_mgi_id varchar(11) NOT NULL,
@@ -61,16 +64,21 @@ CREATE TABLE analysis (
     ON DELETE RESTRICT
 );
 
-CREATE TABLE omim (
+
+
+CREATE TABLE IF NOT EXISTS omim (
   omim_id varchar(11) PRIMARY KEY NOT NULL
 );
 
-CREATE TABLE do_disease (
+
+CREATE TABLE IF NOT EXISTS do_disease (
   do_disease_id varchar(12) PRIMARY KEY NOT NULL,
   disease_name varchar(255) NOT NULL
 );
 
-CREATE TABLE mouse_mgi_gene_symbol (
+
+
+CREATE TABLE IF NOT EXISTS mouse_mgi_gene_symbol (
   mouse_mgi_gene_symbol_id int PRIMARY KEY,
   gene_symbol varchar(13) NOT NULL,
   mouse_mgi_id varchar(11) NOT NULL,
@@ -82,7 +90,9 @@ CREATE TABLE mouse_mgi_gene_symbol (
     ON DELETE RESTRICT
 );
 
-CREATE TABLE mouse_mgi_omim_do_disease (
+
+
+CREATE TABLE IF NOT EXISTS mouse_mgi_omim_do_disease (
   mouse_mgi_omim_do_disease_id int PRIMARY KEY,
   mouse_mgi_id varchar(11) NOT NULL,
   omim_id varchar(11) NOT NULL,
@@ -104,7 +114,8 @@ CREATE TABLE mouse_mgi_omim_do_disease (
     ON DELETE RESTRICT
 );
 
-CREATE TABLE parameter_groupings (
+
+CREATE TABLE IF NOT EXISTS parameter_groupings (
   parameter_id varchar(20) NOT NULL,
   grouping_name varchar(255) NOT NULL,
   grouping_name_id int AUTO_INCREMENT PRIMARY KEY,
@@ -114,6 +125,7 @@ CREATE TABLE parameter_groupings (
     ON UPDATE CASCADE
     ON DELETE RESTRICT
 );
+
 
 CREATE INDEX idx_parameter_name ON parameter (parameter_name);
 CREATE INDEX idx_gene_symbol ON mouse_mgi_gene_symbol (gene_symbol);

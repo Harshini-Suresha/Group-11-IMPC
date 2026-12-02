@@ -5,49 +5,51 @@ editor: visual
 ---
 
 ## Fill in data
-Please fill in the following data for script to work properly.
-Before running this data cleaning, run the sql script to create the database. 
-To run SQL script it is required to connect it to a MySQL server. This script was adjusted to work with local server.
 
+Please fill in the following data for script to work properly. Ideally, create a new R Project with an Existing Directory in the unzipped file location. i.e. 'Group-5-IMPC', or place 'Group5.zip' in the same location as 'step_2_cleaning.rmd'.
+
+Before running this data cleaning, run the sql script to create the database. To run SQL script it is required to connect it to a MySQL server. This script was adjusted to work with local server.
 
 ```{r}
 
-# Path to zipped data
-zdata <- readline("Input the path to zipped data folder: ")
-
-# Path where to unzip the data. Warning - if there are files with the same names in the directory - script will overwrite it. 
-data_dir <- readline("Input the path where the data can be extracted: ")
-
 # To put results of cleaning into database
-DB_name <- readline("Input the MySQL database name: ")
-DB_host <- readline("Input the MySQL ip: ")
-DB_port <- readline("Input the MySQL connection port: ")
-DB_User <- readline("Input the MySQL user name: ")
-DB_password <- askpass::askpass("MySQL password: ")
+DB_name <- readline("Input the MySQL database name: ")  # 'database5'
+DB_host <- readline("Input the MySQL ip: ")             # '127.0.0.1'
+DB_port <- readline("Input the MySQL connection port: ")   # Check connection port and enter
+DB_User <- readline("Input the MySQL user name: ")      # 'root'
+DB_password <- askpass::askpass("MySQL password: ")     # Enter personal MySQL password
+
+
 
 ```
 
-
+NB: Port number and host vary for each user
 
 ## Setup
 
 ```{r}
 install.packages("tidyverse")
-install.packages("here")
+install.packages("here")     # makes filepaths relative 
 install.packages("DBI")
 install.packages("RMariaDB")
+install.packages("dplyr")
+
 
 library(tidyverse)
 library(here)
 library(DBI)
 library(RMariaDB)
+library(dplyr)
 
 
+# Path to zipped folder containing raw files
+zdata <- here("Group5.zip")
 
-unzip(zdata, exdir = data_dir)
+# Unzip Group5.zip file
+unzip(zdata)
 
-target_dir = file.path(data_dir, "Group5")
-
+# Target directory for raw files
+target_dir = here("Group5")
 ```
 
 ## Importing and Cleaning the Datasets
@@ -140,12 +142,6 @@ cat("\n")
 summary(impc_param_clean)
 ```
 
-### Saving the IMPC Param File
-
-```{r}
-write_csv(impc_param_clean, file.path(target_dir, "impc_param_clean.csv"))
-```
-
 ## Cleaning IMPC_Proc
 
 ```{r}
@@ -189,12 +185,6 @@ impc_proc_clean$isMandatory <- as.integer(toupper(trimws(impc_proc_clean$isManda
 table(impc_proc_clean$isMandatory, useNA = "ifany")
 ```
 
-**Saving the IMPC Proc File**
-
-```{r}
-write_csv(impc_proc_clean, file.path(target_dir, "impc_proc_clean.csv"))
-```
-
 ## Batch import data files
 
 ```{r}
@@ -219,8 +209,6 @@ dim(results)
 glimpse(results)
 ```
 
-
-
 ```{r}
 results_selected <- results
 unique(results_selected$gene_symbol)
@@ -235,36 +223,36 @@ results_selected %>% distinct(gene_symbol, gene_accession_id) %>% arrange(gene_s
 ```
 
 ```{r}
-glimpse(results)
+glimpse(results_selected)
 cat("\n")
-summary(results)
+summary(results_selected)
 ```
 
 ```{r}
-colSums(is.na(results)) # count NAs in each column
+colSums(is.na(results_selected)) # count NAs in each column
 
 # p-value can't be below 0 or above 1
-invalid_pvalues <- results %>% filter(pvalue < 0 | pvalue > 1)
+invalid_pvalues <- results_selected %>% filter(pvalue < 0 | pvalue > 1)
 
 nrow(invalid_pvalues)
 head(invalid_pvalues)
 
-results %>% filter(is.na(mouse_life_stage)) %>% count() # count NA mouse_life_stage values
+results_selected %>% filter(is.na(mouse_life_stage)) %>% count() # count NA mouse_life_stage values
 
-results %>% count(mouse_strain, sort = TRUE)
-results %>% count(mouse_life_stage, sort = TRUE)
+results_selected %>% count(mouse_strain, sort = TRUE)
+results_selected %>% count(mouse_life_stage, sort = TRUE)
 
-sum(duplicated(results$analysis_id)) #display number of duplicate analysis ID values
+sum(duplicated(results_selected$analysis_id)) #display number of duplicate analysis ID values
 ```
 
 ```{r}
 # p-values below 0
-results %>%
+results_selected %>%
   filter(pvalue < 0) %>%
   summarise(negative_values = n(), minimum_value = min(pvalue))
 
 # p-values above 1
-results %>%
+results_selected %>%
   filter(pvalue > 1) %>%
   summarise(values_above_one = n(), maximum_value = max(pvalue))
 
@@ -278,7 +266,7 @@ summary(invalid_pvalues$pvalue)
 ```
 
 ```{r}
-missing_life_stage <- results %>% filter(is.na(mouse_life_stage))
+missing_life_stage <- results_selected %>% filter(is.na(mouse_life_stage))
 
 head(missing_life_stage, 20)
 
@@ -286,7 +274,7 @@ missing_life_stage %>% count(mouse_strain, sort = TRUE) # is it only some strain
 ```
 
 ```{r}
-sort(unique(results$mouse_life_stage))
+sort(unique(results_selected$mouse_life_stage))
 ```
 
 ## Data Conversion
@@ -325,34 +313,10 @@ nrow(permissible_values) # rows kept
 nrow(unexpected_strain_records) # rows removed
 ```
 
-NB: The recoding of the strains below is not used, since it was not verified.
-
-```{r}
-# Since values in mouse strain are C57BL; B6J; C3H; 129SV, correct values that aren't
-
-# results <- results %>%
-#   mutate(mouse_strain = recode(mouse_strain,
-#                                "C50BL" = "C57BL",
-#                                "C51BL" = "C57BL",
-#                                "C52BL" = "C57BL",
-#                                "C53BL" = "C57BL",
-#                                "C54BL" = "C57BL",
-#                                "C55BL" = "C57BL",
-#                                "C56BL" = "C57BL",
-#                                "C58BL" = "C57BL",
-#                                "C59BL" = "C57BL",
-#                                "B0J" = "B6J",
-#                                "B3J" = "B6J",
-#                                "B8J" = "B6J",
-#                                "126SV" = "129SV",
-#                                "128SV" = "129SV"
-#                                ))
-```
-
 **#Clean mouse_life_stage column. Standardize the casing.**
 
 ```{r}
-unique(results$mouse_life_stage)  # Values are E12.5; E15.5; E18.5; E9.5; Early adult; Late adult; Middle aged adult
+unique(results_selected$mouse_life_stage)  # Values are E12.5; E15.5; E18.5; E9.5; Early adult; Late adult; Middle aged adult
 
 
 permissible_values <- permissible_values %>%
@@ -442,7 +406,7 @@ sum(trimws(permissible_values$parameter_id) == "")
 sum(trimws(permissible_values$parameter_name) == "")
 ```
 
-**Check if parameter_id has more than one parameter_name**
+**Fetching Parameter Names**
 
 ```{r}
 # parameter names from the batch data files
@@ -530,19 +494,30 @@ parameter_clean %>% count(parameter_group, sort = TRUE)
 ### Saving results to .csv files
 
 ```{r}
+
+# Create the folder for the clean files
+clean_files_dir <- file.path(here("Clean_Files"))
+dir.create(clean_files_dir, showWarnings = FALSE)
+
+
 # keeping unique sets of gene_accession_id and gene_symbol
 gene <- permissible_values %>% distinct(gene_accession_id, gene_symbol)
 
-# Create the folder for the results
-clean_files_dir <- file.path(target_dir, "clean_files")
-dir.create(clean_files_dir, showWarnings = FALSE)
 
-# Save to .csv
+# Save to gene table .csv
 write_csv(gene, file.path(clean_files_dir, "gene_clean.csv"))
 
 
 # Save parameter table to .csv
 write_csv(parameter_clean, file.path(clean_files_dir, "parameter_clean.csv"))
+
+
+# Save impc param clean table to .csv
+write_csv(impc_param_clean, file.path(clean_files_dir, "impc_param_clean.csv"))
+
+
+# Save impc proc clean table to .csv
+write_csv(impc_proc_clean, file.path(clean_files_dir, "impc_proc_clean.csv"))
 
 
 # Save the paramIDs with several names and the removed strains too
@@ -650,7 +625,6 @@ summary(parameter_clean$parameter_group)
 ```
 
 ### Putting the tables into MySQL
-
 
 ```{r}
 
@@ -786,4 +760,3 @@ dbDisconnect(MySQL)
 
 
 ```
-
