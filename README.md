@@ -34,15 +34,15 @@ The raw `data/` folder is not tracked in Git because it is large and was provide
 
 Here are two views of the same schema. This first figure is the ER diagram we built in DBeaver after loading `database5_dump.sql`, so it shows the tables and columns as they appear in the database:
 
-![DBeaver ER diagram for the database5 schema](ER_diagram_dbeaver.png)
+![DBeaver ER diagram for the database5 schema](db_schema.png)
 
-This second figure is a compact version generated from the schema in `create_database.sql` and `database5_dump.sql`.
+This second figure is a compact version generated from the schema in `step_1_create_db.sql` and `database5_dump.sql`.
 
 ![ER diagram of the database5 schema](ER_diagram.svg)
 
 You can also open the [PNG version](ER_diagram.png) or the [Mermaid source](ER_diagram.mmd).
 
-Every table is connected in this schema — there are no orphan tables. `mouse`, `mouse_mgi`, `parameter`, `omim`, and `do_disease` are the parent tables, while `analysis`, `mouse_mgi_gene_symbol`, `mouse_mgi_omim_do_disease`, and `parameter_groupings` connect them to the results and lookups. The only deliberately optional FK is `parameter.original_parameter_id`, because some parameters do not have a matching IMPC metadata row.
+Every table is connected in this schema — there are no orphan tables. `mouse`, `mouse_mgi`, `procedure_info`, `parameter`, `omim`, and `do_disease` are the parent tables, while `analysis`, `mouse_mgi_gene_symbol`, `mouse_mgi_omim_do_disease`, and `parameter_groupings` connect them to the results and lookups. `parameter.original_parameter_id` links each parameter to the procedure it belongs to in `procedure_info`.
 
 The SQL uses `ON UPDATE CASCADE` and `ON DELETE RESTRICT` on every FK, so identifier changes flow through but parent rows cannot be deleted accidentally. It also indexes the fields we look up most often: gene symbol, parameter name, grouping name, and disease name.
 
@@ -80,9 +80,9 @@ It will ask for your MySQL password, then open in the browser.
 
 If you want to see the whole pipeline working:
 
-1. Download the `Group-5-IMPC` zip file and unzip it. Create a new R Project with an Existing Directory in the unzipped file location. i.e. `Group-5-IMPC`, or place `Group5.zip` in the same location as `step_2_cleaning.r` or `step_2_cleaning.rmd`.
+1. Download the `Group-11-IMPC` zip file and unzip it. Create a new R Project with an Existing Directory in the unzipped file location, or place `Group5.zip` in the same location as `step_2_cleaning.r` or `step_2_cleaning.rmd`.
 2. Run `step_1_create_db.sql` against a local MySQL server to create the schema.
-3. Run `step_2_cleaning.rmd` or `step_2_cleaning.r`. The script will ask you to enter the path to a zip folder with data, path where can it extract the data, as well as name, login details and address of the MySQL database. Script installs missing R packages, cleans the data, writes CSVs into a `clean_files/` folder, and loads the tables into provided database.
+3. Run `step_2_cleaning.rmd` or `step_2_cleaning.r`. The script finds `Group5.zip` automatically and asks for the name, login details and address of the MySQL database. It installs the required R packages, cleans the data, writes CSVs into a `clean_files/` folder, and loads the tables into the provided database.
 
 One warning: the cleaning script truncates every table in `database5` before loading. Do not point it at a database you care about.
 
@@ -91,11 +91,13 @@ One warning: the cleaning script truncates every table in `database5` before loa
 A few decisions are worth knowing about:
 
 - Text fields are trimmed and IDs are standardised to upper case.
+- Gene symbols with inconsistent capitalisation for the same MGI ID (e.g. `IRAG2` / `Irag2`) are standardised to one mouse-style symbol.
 - Mouse strains outside the SOP list (`C57BL`, `B6J`, `C3H`, `129SV`) are removed, and the removed rows are saved to `excluded_strain_records.csv`.
 - Life stages are tidied up, and `"Na"` is treated as missing.
 - Parameter names are compared between the result files and the IMPC metadata. Where they conflict, the conflict is saved in `parameter_conflicts.csv` instead of being guessed.
+- Procedure names and descriptions from `IMPC_procedure.txt` are stored in `procedure_info`.
 - Eleven p-values were outside the expected 0–1 range. Since the database has a `CHECK` constraint, those values are stored as `NULL` in the database rather than silently changed.
-- The Shiny plots use `parameter_groupings`, which groups parameters into things like Weight, Brain, Grip Strength, Image, Vision, and so on.
+- The Shiny plots use `parameter_groupings`. Weight, Brain and Grip Strength are assigned by parameter name; Image, Vision, Cardiovascular, Blood, Behaviour and Embryo are assigned by procedure name.
 
 ## The Shiny app
 
@@ -105,11 +107,11 @@ There are three views:
 2. **Scores for one phenotype group across knockouts** — same idea, but comparing genes instead of phenotypes.
 3. **Gene clustering** — a heatmap of genes against phenotype scores.
 
-By default the app filters to four genes: `Ica1`, `Dclk1`, `Lpcat1`, and `Irag2`. There is a **Show all genes** checkbox if you want to see everything.
+By default the app filters to four genes: `Ica1`, `Dclk1`, `Lpcat1`, and `Irag2`. There is an **Include all genes in the database** checkbox if you want to see everything.
 
 ## Rough edges
 
-- `r_shiny.r` installs most packages itself, but you may need `askpass` and `httr` installed manually.
+- `step_3_r_shiny.r` installs most packages itself, but you may need `askpass` and `httr` installed manually.
 - The reload step clears all tables first, so treat it as a rebuild, not an update.
 
 If you clone this just to look around, the SQL dump is the easiest starting point.
