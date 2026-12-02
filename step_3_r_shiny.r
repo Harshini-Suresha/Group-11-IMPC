@@ -8,14 +8,13 @@ library(grid)
 
 # 1. DATABASE CONNECTION AND DATA
 
-MySQL <- dbConnect(
-  RMariaDB::MariaDB(),
-  host = "127.0.0.1",
-  port = 3306,
-  user = "root",
-  password = askpass::askpass("Enter MySQL password"),
-  dbname = "database5"
-)
+ 
+ MySQL <- dbConnect(MariaDB(), # this is a local test
+                    host     =  readline("MySQL ip: "),
+                    port     = as.integer(readline("MySQL port number: ")),
+                    user     =  readline("MySQL user: "),
+                    password = askpass::askpass("MySQL password: "),
+                    dbname   = readline("MySQL database name: "))
 
 onStop(function() {
   if (DBI::dbIsValid(MySQL)) {
