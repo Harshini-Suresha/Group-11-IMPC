@@ -18,13 +18,15 @@ The Shiny app covers those three questions with bar charts and a heatmap.
 
 | File | What it does |
 | --- | --- |
-| `DCDM_Coursework.rmd` | The main cleaning script. It imports the raw files, cleans them, writes cleaned CSVs, does quality checks, and loads the final tables into MySQL. |
-| `create_database.sql` | Creates the empty `database5` schema with 10 connected tables, foreign keys, FK actions, and indexes. |
+| `step_1_create_db.sql` | Creates the empty `database5` schema with 10 connected tables, foreign keys, FK actions, and indexes. |
+| `step_2_cleaning.r` | The main cleaning script in R script form. It imports the raw files, cleans them, writes cleaned CSVs, does quality checks, and loads the final tables into MySQL. |
+| `step_2_cleaning.rmd` | The main cleaning script in R Markdown form. It imports the raw files, cleans them, writes cleaned CSVs, does quality checks, and loads the final tables into MySQL. |
+| `step_3_r_shiny.r` | The Shiny app. It reads from MySQL and draws the three visualisations. |
 | `database5_dump.sql` | A ready-to-import dump of the cleaned database, including the data. |
-| `r_shiny.r` | The Shiny app. It reads from MySQL and draws the three visualisations. |
 | `ER_diagram_dbeaver.png` | The DBeaver ER diagram built from the loaded `database5` database. |
 | `ER_diagram.svg` / `ER_diagram.png` | A compact rendered ER diagram for the database schema. |
 | `ER_diagram.mmd` | The Mermaid source used to generate the compact diagram. |
+
 
 The raw `data/` folder is not tracked in Git because it is large and was provided separately. If you want to rerun the cleaning from scratch, you will need the original `Group5.zip` / `data` folder.
 
