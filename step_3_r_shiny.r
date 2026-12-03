@@ -29,15 +29,10 @@ df_phenotype_scores <- dbGetQuery(MySQL, "
     MIN(a.p_value) AS p_value,
     g.gene_symbol AS knockout
   FROM analysis a
-  JOIN parameter_groupings pg
-    ON pg.parameter_id = a.parameter_id
-  JOIN (
-    SELECT mouse_mgi_id, MAX(gene_symbol COLLATE utf8mb4_bin) AS gene_symbol
-    FROM mouse_mgi_gene_symbol
-    GROUP BY mouse_mgi_id
-  ) g ON g.mouse_mgi_id = a.mouse_mgi_id
+  JOIN parameter_groupings pg ON pg.parameter_id = a.parameter_id
+  JOIN mouse_mgi_gene_symbol g ON g.mouse_mgi_id = a.mouse_mgi_id
   WHERE a.p_value IS NOT NULL
-  GROUP BY pg.grouping_name, a.mouse_mgi_id, g.gene_symbol
+  GROUP BY pg.grouping_name, g.gene_symbol
 ")
 
 group_sizes <- dbGetQuery(MySQL, "
@@ -1317,4 +1312,4 @@ server <- function(input, output, session) {
 
 # 5. RUN APPLICATION
 
-shinyApp(ui = ui, server = server)
+runApp(shinyApp(ui = ui, server = server))
