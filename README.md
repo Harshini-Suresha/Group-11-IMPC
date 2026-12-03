@@ -23,9 +23,10 @@ The Shiny app covers those three questions with bar charts and a heatmap.
 | `step_2_cleaning.rmd` | The main cleaning script in R Markdown form. It imports the raw files, cleans them, writes cleaned CSVs, does quality checks, and loads the final tables into MySQL. |
 | `step_3_r_shiny.r` | The Shiny app. It reads from MySQL and draws the three visualisations. |
 | `database5_dump.sql` | A ready-to-import dump of the cleaned database, including the data. |
-| `ER_diagram_dbeaver.png` | The DBeaver ER diagram built from the loaded `database5` database. |
+| `db_schema.png` | The DBeaver ER diagram built from the loaded `database5` database. |
 | `ER_diagram.svg` / `ER_diagram.png` | A compact rendered ER diagram for the database schema. |
 | `ER_diagram.mmd` | The Mermaid source used to generate the compact diagram. |
+| `My_SQL_query_commands` | Contains 4 SQL queries for collaborator to retieve data from the database related to the 4 selected genes |
 
 
 The raw `data/` folder is not tracked in Git because it is large and was provided separately. If you want to rerun the cleaning from scratch, you will need the original `Group5.zip` / `data` folder.
@@ -57,7 +58,7 @@ If you just want to run the app, you do not need to rerun the cleaning.
    mysql -u root -p database5 < database5_dump.sql
    ```
 
-   On Windows, you can also do this through MySQL Workbench.
+   On Windows PowerShell, use `cmd /c "mysql -u root -p database5 < database5_dump.sql"`, or import it through MySQL Workbench or DBeaver.
 
 3. Install the R packages the app needs:
 
@@ -69,12 +70,12 @@ If you just want to run the app, you do not need to rerun the cleaning.
    ```
 
 4. Run the app:
-
+5. 
    ```r
-   source("r_shiny.r")
+   source("step_3_r_shiny.r", print.eval = TRUE)
    ```
 
-It will ask for your MySQL password, then open in the browser.
+It will ask for your MySQL connection details (IP, user, database name, port and password), then open in the browser.
 
 ## The full way: rebuild from the raw files
 
@@ -92,18 +93,18 @@ A few decisions are worth knowing about:
 
 - Text fields are trimmed and IDs are standardised to upper case.
 - Gene symbols with inconsistent capitalisation for the same MGI ID (e.g. `IRAG2` / `Irag2`) are standardised to one mouse-style symbol.
-- Mouse strains outside the SOP list (`C57BL`, `B6J`, `C3H`, `129SV`) are removed, and the removed rows are saved to `excluded_strain_records.csv`.
+- Mouse strains outside the SOP list (`C57BL`, `B6J`, `C3H`, `129SV`) are removed, and the removed rows are saved to `excluded_strain_records.csv`. These were 272 records with values `C50BL` to `C59BL`; all remaining records are `C57BL`, as no other SOP strain occurs in the data.
 - Life stages are tidied up, and `"Na"` is treated as missing.
 - Parameter names are compared between the result files and the IMPC metadata. Where they conflict, the conflict is saved in `parameter_conflicts.csv` instead of being guessed.
 - Procedure names and descriptions from `IMPC_procedure.txt` are stored in `procedure_info`.
-- Eleven p-values were outside the expected 0–1 range. Since the database has a `CHECK` constraint, those values are stored as `NULL` in the database rather than silently changed.
+- 318 p-values were outside the expected 0–1 range. Since the database has a `CHECK` constraint, those values are stored as `NULL` in the database rather than silently changed.
 - The Shiny plots use `parameter_groupings`. Weight, Brain and Grip Strength are assigned by parameter name; Image, Vision, Cardiovascular, Blood, Behaviour and Embryo are assigned by procedure name.
 
 ## The Shiny app
 
 There are three views:
 
-1. **Phenotype scores for one knockout mouse** — bars show `-log10(p-value)` for each phenotype group, with a dashed line at the `p = 0.05` cutoff.
+1. **Phenotype scores for one knockout mouse** — bars show `-log10(p-value)` for each phenotype group, with a dotted line at the `p = 0.05` cutoff.
 2. **Scores for one phenotype group across knockouts** — same idea, but comparing genes instead of phenotypes.
 3. **Gene clustering** — a heatmap of genes against phenotype scores.
 
