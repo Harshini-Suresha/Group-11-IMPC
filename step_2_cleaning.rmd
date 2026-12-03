@@ -371,6 +371,16 @@ permissible_values <- permissible_values %>%
          ) # Upper case the values in 'gene_accession_id' and parameter_id' columns
 ```
 
+**Standardise gene symbol capitalisation**
+
+```{r}
+# One symbol per MGI ID, preferring the mouse-style spelling (Irag2 over IRAG2)
+permissible_values <- permissible_values %>%
+  group_by(gene_accession_id) %>%
+  mutate(gene_symbol = first(na.omit(c(gene_symbol[gene_symbol != toupper(gene_symbol)], gene_symbol)))) %>%
+  ungroup()
+```
+
 ### p-value check
 
 ```{r}
@@ -587,24 +597,28 @@ sum(is.na(analysis_export$analysis_id)) #display number of NA values of analysis
 ```
 
 ```{r}
+# More groupings created here, based on the procedure name
+proc_names <- impc_param_clean %>%
+  distinct(parameterId, .keep_all = TRUE) %>%
+  left_join(impc_proc_clean %>% distinct(impcParameterOrigId, .keep_all = TRUE),
+            by = "impcParameterOrigId", suffix = c("_param", "_proc")) %>%
+  transmute(parameter_id = toupper(trimws(parameterId)), procedure_name = name_proc)
 
-# More groupings go here
 parameter_clean <- parameter_clean %>%
+  left_join(proc_names, by = "parameter_id") %>%
   mutate(parameter_group = case_when(
-    parameter_group != "Other" ~ parameter_group,
-    str_detect(parameter_name, regex("image",  ignore_case = TRUE)) ~ "Image",
-    str_detect(parameter_name, regex("eye|retina|lens|vision",  ignore_case = TRUE)) ~ "Vision",
-    str_detect(parameter_name, regex("heart|vessel|artery",  ignore_case = TRUE)) ~ "Cardiovascular",
-    str_detect(parameter_name, regex("liver|hepato",  ignore_case = TRUE)) ~ "Liver",
-    str_detect(parameter_name, regex("kidney",  ignore_case = TRUE)) ~ "Kidney",
-    str_detect(parameter_name, regex("muscle",  ignore_case = TRUE)) ~ "Muscle",
-    str_detect(parameter_name, regex("bone",  ignore_case = TRUE)) ~ "Bone",
-    str_detect(parameter_name, regex("skin|ectoderm",  ignore_case = TRUE)) ~ "Skin",
-    str_detect(parameter_name, regex("sense",  ignore_case = TRUE)) ~ "Sense",
-    str_detect(parameter_name, regex("size",  ignore_case = TRUE)) ~ "Size",
-    str_detect(parameter_name, regex("weight|mass",  ignore_case = TRUE)) ~ "Weight",
+    str_detect(parameter_name, regex("grip strength", ignore_case = TRUE)) ~ "Grip Strength",
+    str_detect(parameter_name, regex("weight", ignore_case = TRUE)) ~ "Weight",
+    str_detect(parameter_name, regex("brain", ignore_case = TRUE)) ~ "Brain",
+    str_detect(procedure_name, regex("x-ray|imag", ignore_case = TRUE)) ~ "Image",
+    str_detect(procedure_name, regex("eye", ignore_case = TRUE)) ~ "Vision",
+    str_detect(procedure_name, regex("heart|electrocardiogram|echo", ignore_case = TRUE)) ~ "Cardiovascular",
+    str_detect(procedure_name, regex("chemistry|hematology", ignore_case = TRUE)) ~ "Blood",
+    str_detect(procedure_name, regex("open field|light-dark|fear|startle|shirpa", ignore_case = TRUE)) ~ "Behaviour",
+    str_detect(procedure_name, regex("embryo|placenta", ignore_case = TRUE)) ~ "Embryo",
     .default = "Other"
-  ))
+  )) %>%
+  select(-procedure_name)
 
 parameter_clean$parameter_group <- as.factor(parameter_clean$parameter_group)
 summary(parameter_clean$parameter_group)
@@ -653,8 +667,8 @@ united_results <- permissible_values %>%
   )  %>% 
   left_join(parameter_clean %>% select(-parameter_name), by = "parameter_id" )  %>% 
   left_join(impc_proc_clean %>% rename(
-    original_description = description,
-    original_name = name,
+    procedure_description = description,
+    procedure_name = name,
     parameter_is_mandatory = isMandatory
   ), by = c("original_parameter_id" = "impcParameterOrigId" ))
 
@@ -664,11 +678,18 @@ dbAppendTable(MySQL, "mouse", mouse)
 
 
 
-# Next original parameter id. It is table impc_param_clean
+# Next procedure_info. It is built from impc_proc_clean (IMPC_procedure.txt).
+# Each original parameter ID is linked to the procedure it belongs to.
 
-original_parameter <- impc_param_clean %>% distinct( original_parameter_id = impcParameterOrigId,  original_name = name, original_description = description)
+procedure_info <- impc_proc_clean %>%
+  distinct(original_parameter_id = impcParameterOrigId, .keep_all = TRUE) %>%
+  select(original_parameter_id, procedure_name = name, procedure_description = description)
 
-dbAppendTable(MySQL, "original_parameter", original_parameter)
+# add original parameter IDs used in the data but missing from the procedure file, so the foreign key in parameter does not fail
+missing_ids <- setdiff(na.omit(united_results$original_parameter_id), procedure_info$original_parameter_id)
+procedure_info <- bind_rows(procedure_info, tibble(original_parameter_id = missing_ids))
+
+dbAppendTable(MySQL, "procedure_info", procedure_info)
 
 # Next mouse_mgi . 
 
