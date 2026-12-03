@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1924136
+gene_symbol,Fam81a
+mouse_strain,C57BL
+mouse_life_stage,Early adult
+parameter_id,CCP_IMM_028_002
+pvalue,0.1945348
+parameter_name,Effector CD4+ T helper cells - % of live leukocytes
+analysis_id,vs113p5vcsh07h7

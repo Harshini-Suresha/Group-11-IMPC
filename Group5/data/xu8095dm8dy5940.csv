@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1345633
+gene_symbol,Mars1
+mouse_strain,C57BL
+mouse_life_stage,Early adult
+parameter_id,IMPC_ABR_012_001
+pvalue,0.724984
+parameter_name,30kHz-evoked ABR Threshold
+analysis_id,xu8095dm8dy5940

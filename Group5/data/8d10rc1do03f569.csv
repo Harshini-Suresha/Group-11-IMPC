@@ -1,0 +1,8 @@
+parameter_name,% Pre-pulse inhibition - PPI3
+analysis_id,8d10rc1do03f569
+mouse_strain,C57BL
+parameter_id,IMPC_ACS_035_001
+mouse_life_stage,E9.5
+pvalue,0.8735874
+gene_symbol,Dlx3
+gene_accession_id,MGI:94903

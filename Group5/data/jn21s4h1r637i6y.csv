@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1929865
+gene_symbol,Nampt
+mouse_strain,C57BL
+mouse_life_stage,E9.5
+parameter_id,CCP_IMM_028_002
+pvalue,0.8821274
+parameter_name,Effector CD4+ T helper cells - % of live leukocytes
+analysis_id,jn21s4h1r637i6y

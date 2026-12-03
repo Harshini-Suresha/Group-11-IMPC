@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1913367
+gene_symbol,Fmc1
+mouse_strain,C57BL
+mouse_life_stage,E12.5
+parameter_id,CCP_IMM_032_002
+pvalue,0.5327694
+parameter_name,Effector CD8+ T cells - % of live leukocytes
+analysis_id,flhdwm19h9hs8n9

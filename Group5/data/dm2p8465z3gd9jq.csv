@@ -1,0 +1,8 @@
+gene_accession_id,MGI:107372
+gene_symbol,Pter
+mouse_strain,C57BL
+mouse_life_stage,Early adult
+parameter_id,IMPC_ABR_006_001
+pvalue,0.5677828
+parameter_name,12kHz-evoked ABR Threshold
+analysis_id,dm2p8465z3gd9jq

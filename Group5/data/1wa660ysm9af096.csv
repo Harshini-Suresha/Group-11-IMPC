@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1345633
+gene_symbol,Mars1
+mouse_strain,C57BL
+mouse_life_stage,E9.5
+parameter_id,IMPC_ABR_002_001
+pvalue,0.9190981
+parameter_name,Click-evoked ABR threshold
+analysis_id,1wa660ysm9af096

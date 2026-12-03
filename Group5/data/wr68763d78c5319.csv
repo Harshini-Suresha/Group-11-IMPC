@@ -1,0 +1,8 @@
+gene_accession_id,MGI:109242
+gene_symbol,Spin1
+mouse_strain,C57BL
+mouse_life_stage,E12.5
+parameter_id,IMPC_OFD_009_001
+pvalue,0.963266
+parameter_name,Whole arena average speed
+analysis_id,wr68763d78c5319

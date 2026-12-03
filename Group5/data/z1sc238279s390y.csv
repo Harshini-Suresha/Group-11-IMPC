@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1933169
+gene_symbol,Sacm1l
+mouse_strain,C57BL
+mouse_life_stage,E12.5
+parameter_id,CCP_IMM_032_002
+pvalue,0.9979434
+parameter_name,Effector CD8+ T cells - % of live leukocytes
+analysis_id,z1sc238279s390y

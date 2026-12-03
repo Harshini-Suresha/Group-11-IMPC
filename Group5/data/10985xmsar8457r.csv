@@ -1,0 +1,8 @@
+gene_accession_id,MGI:96743
+gene_symbol,Lamb1
+mouse_strain,C57BL
+mouse_life_stage,E9.5
+parameter_id,IMPC_ABR_010_001
+pvalue,0.7173193
+parameter_name,24kHz-evoked ABR Threshold
+analysis_id,10985xmsar8457r

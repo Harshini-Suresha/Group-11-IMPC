@@ -1,0 +1,8 @@
+gene_accession_id,MGI:109242
+gene_symbol,Spin1
+mouse_strain,C57BL
+mouse_life_stage,Early adult
+parameter_id,mgp_imm_100_001
+pvalue,0.07425977
+parameter_name,Resting NK cells - % of CD45+
+analysis_id,h18r52ov792f073

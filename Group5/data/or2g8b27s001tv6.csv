@@ -1,0 +1,8 @@
+gene_accession_id,MGI:1347354
+gene_symbol,Homer2
+mouse_strain,C57BL
+mouse_life_stage,Early adult
+parameter_id,IMPC_ABR_008_001
+pvalue,7.670928e-13
+parameter_name,18kHz-evoked ABR Threshold
+analysis_id,or2g8b27s001tv6
