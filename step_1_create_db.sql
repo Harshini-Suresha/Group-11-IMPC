@@ -16,11 +16,6 @@ CREATE TABLE IF NOT EXISTS mouse_mgi (
 );
 
 
-CREATE TABLE IF NOT EXISTS original_parameter (
-  original_parameter_id int PRIMARY KEY,
-  original_description TEXT,
-  original_name varchar(255)
-
   
 CREATE TABLE IF NOT EXISTS procedure_info (
   original_parameter_id int PRIMARY KEY,
@@ -37,11 +32,6 @@ CREATE TABLE IF NOT EXISTS parameter (
   original_parameter_id int UNIQUE,
   CONSTRAINT min_length_parameter_id CHECK (CHAR_LENGTH(parameter_id) >= 15),
   CONSTRAINT min_length_parameter_name CHECK (CHAR_LENGTH(parameter_name) >= 2),
-
-  CONSTRAINT fk_original_parameter
-    FOREIGN KEY (original_parameter_id)
-    REFERENCES original_parameter(original_parameter_id)
-    
   CONSTRAINT fk_procedure
     FOREIGN KEY (original_parameter_id)
     REFERENCES procedure_info(original_parameter_id)
