@@ -26,7 +26,11 @@ The Shiny app covers those three questions with bar charts and a heatmap.
 | `db_schema.png` | The DBeaver ER diagram built from the loaded `database5` database. |
 | `ER_diagram.svg` / `ER_diagram.png` | A compact rendered ER diagram for the database schema. |
 | `ER_diagram.mmd` | The Mermaid source used to generate the compact diagram. |
-| `My_SQL_query_commands` | Contains 4 SQL queries for collaborator to retieve data from the database related to the 4 selected genes |
+| `MySQL_query_commands/` | Four SQL queries for the collaborator: disease associations, phenotyping results and a combined query for the four genes of interest (Ica1, Dclk1, Lpcat1, Irag2), plus a count of parameters in each parameter group. |
+| `MySQL_query_commands/database_disease_info_query.sql` | Disease associations (DO disease and OMIM IDs) for the four genes of interest. |
+| `MySQL_query_commands/database_procedure_query.sql` | Phenotyping results for the four genes: every analysis with its parameter, procedure, parameter group and p-value. |
+| `MySQL_query_commands/database_query.sql` | Combined query: phenotyping results plus strain and linked diseases for the four genes, in one table. |
+| `MySQL_query_commands/parameter_groupings_query.sql` | Number of parameters in each parameter group. |
 
 
 The raw `data/` folder is not tracked in Git because it is large and was provided separately. If you want to rerun the cleaning from scratch, you will need the original `Group5.zip` / `data` folder.
